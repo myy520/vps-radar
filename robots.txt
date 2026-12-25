@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myy520.github.io/vps-radar/sitemap.xml
