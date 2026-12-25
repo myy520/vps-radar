@@ -4,6 +4,8 @@
 
 👉 在线页面：[VPS 雷达](https://myy520.github.io/vps-radar/)
 
+Telegram 频道：https://t.me/vpsradarcheck
+
 ---
 
 ## 搬瓦工阿姆斯特丹 $39 套餐是真的吗？我查了官网
