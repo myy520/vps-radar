@@ -1,5 +1,8 @@
 # VPS Radar
 
+[English](#english) | 中文
+
+
 帮中文用户核查 VPS 套餐的真实价格与库存，避开未证实的「隐藏套餐」说法，再决定买哪家。
 
 👉 在线页面：[VPS 雷达](https://myy520.github.io/vps-radar/)
@@ -67,6 +70,24 @@ Telegram 频道：https://t.me/vpsradarcheck
 ## 价格与库存说明
 
 本文的价格为核查时点官网公开页面的快照，**价格、库存、套餐规格与续费价格随时可能变化，一切以商家官网下单页显示为准**。本文不保证下单时仍有货，也不构成购买建议；是否购买请根据自己的实际需求决定。
+
+## English
+
+VPS Radar verifies real VPS prices and stock before you buy, and checks unconfirmed "hidden plan" claims against providers' official pages.
+
+- Live page: https://myy520.github.io/vps-radar/
+- Telegram: https://t.me/vpsradarcheck
+
+## In stock today (checked Dec 25, 2026)
+
+- RackNerd: $21.99/yr
+- HostDare: $5.99/mo
+- DMIT CN2 GIA: $11.90/mo
+
+> **Affiliate disclosure:** This README and the linked pages contain affiliate links. I may earn a commission if you buy through them, at no extra cost to you. Prices, stock, specs and renewal prices can change; always confirm on the provider's checkout page before ordering.
+
+---
+
 
 ## 更新记录
 
