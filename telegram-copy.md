@@ -23,7 +23,7 @@
 ## 文案二：HostDare
 
 ```text
-【HostDare CN2 GIA CSSD1 $60.99/年｜当前缺货】
+【HostDare CN2 GIA CSSD1 $60.99/年｜库存未核实】
 
 2026-12-22 官网核查：洛杉矶 CSSD1 为 $60.99 USD/年，但显示 0 可用，先别急着下单。
 配置：1 vCPU / 1 GB RAM / 25 GB NVMe / 500 GB 月流量 / 50 Mbps CN2 GIA 优化 / 1 个 IPv4，仅 Linux。
@@ -35,3 +35,9 @@
 
 推广披露：链接为 AFF 推广链接，通过它购买我可能获得佣金，你的购买价格不受影响。价格与库存以官网为准。
 ```
+
+## 纠错分发（2026-12-26）
+
+【纠错】HostDare CN2 GIA CSSD1 为 $60.99/年，库存未核实。此前错误月付价格已删除，请以官网下单页为准。
+全文：https://github.com/myy520/vps-radar
+
