@@ -1,5 +1,4 @@
 # VPS Radar
-
 [English](#english) | 中文
 
 
@@ -50,12 +49,13 @@ Telegram 频道：https://t.me/vpsradarcheck
 ## 最新核查（2026-12-22）
 
 - [RackNerd 1GB VPS 年付 $21.99 特价核查](racknerd-1gb-vps-2199.md)：1 vCPU / 1 GB RAM / 20 GB SSD / 3 TB 月流量，适合轻量建站与学习；非托管，需自行维护。
-- [HostDare CN2 GIA CSSD1：$60.99/年，当前缺货](hostdare-cn2-gia-cssd1-6099.md)：洛杉矶 CN2 GIA 入门款核查时显示 0 可用；同系列 CSSD2 $115.99/年当时显示 3 可用。
+- [HostDare CN2 GIA CSSD1：$60.99/年，库存未核实](hostdare-cn2-gia-cssd1-6099.md)：洛杉矶 CN2 GIA 入门款核查时显示 0 可用；同系列 CSSD2 $115.99/年当时显示 3 可用。
 - [Telegram 频道文案](telegram-copy.md)：@vpsradarcheck 的 RackNerd 与 HostDare 文案存档。
 
 > **推广披露（AFF）：** 上述文章与文案包含推广链接。你通过推广链接购买时，我可能获得佣金；这不会增加你的购买价格。价格与库存以商家官网下单页为准。
 
 - 2026-12-22：新增 RackNerd 与 HostDare 核查文章、Telegram 文案，并在 README 收录。
+- 2026-12-26 纠错：删除 HostDare 错误月付价格；正确为 $60.99/年，库存未核实。
 
 选 DMIT 还是搬瓦工，核心还是看你的使用场景：要欧洲机房选前者，要洛杉矶等线路看后者，先想清楚用途，再比价格，不要反过来。
 
@@ -78,10 +78,10 @@ VPS Radar verifies real VPS prices and stock before you buy, and checks unconfir
 - Live page: https://myy520.github.io/vps-radar/
 - Telegram: https://t.me/vpsradarcheck
 
-## In stock today (checked Dec 25, 2026)
+## Stock check (checked Dec 25, 2026; corrected Dec 26, 2026)
 
 - RackNerd: $21.99/yr
-- HostDare: $5.99/mo
+- HostDare: $60.99/yr, stock unverified (corrected 2026-12-26)
 - DMIT CN2 GIA: $11.90/mo
 
 > **Affiliate disclosure:** This README and the linked pages contain affiliate links. I may earn a commission if you buy through them, at no extra cost to you. Prices, stock, specs and renewal prices can change; always confirm on the provider's checkout page before ordering.
