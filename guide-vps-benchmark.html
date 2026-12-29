@@ -12,20 +12,28 @@
 <meta property="og:url" content="https://myy520.github.io/vps-radar/guide-vps-benchmark.html">
 <meta property="og:site_name" content="VPS 雷达">
 <style>
-:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454}
+:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454;--out:#ff9d8a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.7}
+a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1200px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:17px;font-weight:700;color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand:visited{color:var(--txt)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:var(--mut)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 8px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+.topnav{display:flex;gap:20px;font-size:14px}
+.topnav a{text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
-a{color:var(--acc)}
-header h1{font-size:28px;margin:8px 0 4px}
-header .sub{color:var(--mut);margin:0 0 6px}
+header h1{font-size:28px;margin:8px 0 4px;line-height:1.35}
+header .sub{color:var(--mut);margin:0 0 6px;font-size:15.5px}
 .note{color:var(--mut);font-size:13px}
 .topics{font-size:13px;color:var(--mut);margin:10px 0}
 section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0}
 section.box h2{margin-top:0;font-size:20px}
 section.box h3{margin-bottom:4px;font-size:16px}
 section.box p,section.box li{color:#c6d3e6;font-size:15px}
-pre{background:#0a1526;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.55;color:#dbe7fa}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 p code,li code{background:#0a1526;padding:1px 5px;border-radius:4px;font-size:13px;color:#dbe7fa}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;color:#c6d3e6}
@@ -33,59 +41,191 @@ th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-ali
 th{background:#0e1a30;color:var(--txt)}
 .btn{display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px;margin:6px 8px 6px 0}
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
-a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
+/* ===== 教程组件 ===== */
+.toc{background:#0e1a30;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0}
+.toc b{font-size:15px}
+.toc ol{margin:8px 0 2px;padding-left:22px;color:#c6d3e6;font-size:14.5px}
+.toc li{margin:3px 0}
+.step{display:flex;gap:14px;margin:20px 0}
+.step-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#5aa2ff,#3b82f6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step-body{flex:1;min-width:0}
+.step-body h3{margin:0 0 6px;font-size:16.5px;color:var(--txt)}
+.step-body p{margin:6px 0}
+.expect{font-size:13.5px;color:var(--ok);background:rgba(62,207,142,.08);border-left:3px solid var(--ok);padding:6px 10px;border-radius:0 8px 8px 0}
+.expect::before{content:"✔ 预期结果：";font-weight:600}
+.term{background:#0a1526;border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:6px;background:#0e1a30;padding:7px 12px;border-bottom:1px solid var(--line)}
+.tdot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+.term-title{font-size:12px;color:var(--mut);margin-left:8px}
+.copy-btn{margin-left:auto;background:#182741;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:3px 12px;font-size:12.5px;cursor:pointer}
+.copy-btn:hover{border-color:var(--acc);color:#9fd0ff}
+.copy-btn.ok{color:var(--ok);border-color:var(--ok)}
+.term pre{margin:0;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.6;color:#dbe7fa;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tip{border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14.5px;color:#dbe7fa;border:1px solid}
+.tip p{margin:4px 0;color:#dbe7fa;font-size:14.5px}
+.tip-warn{background:rgba(255,180,84,.10);border-color:rgba(255,180,84,.55)}
+.tip-warn b{color:var(--warn)}
+.tip-danger{background:rgba(255,120,100,.10);border-color:rgba(255,120,100,.55)}
+.tip-danger b{color:var(--out)}
+.tip-info{background:rgba(108,179,255,.10);border-color:rgba(108,179,255,.5)}
+.tip-info b{color:var(--acc)}
+figure.svgfig{margin:16px 0;text-align:center}
+figure.svgfig svg{max-width:100%;height:auto;background:#0e1a30;border:1px solid var(--line);border-radius:12px}
+figure.svgfig figcaption{font-size:13px;color:var(--mut);margin-top:7px}
+.series-nav{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.series-nav .sn{flex:1 1 260px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;text-decoration:none;display:block}
+.series-nav .sn:hover{border-color:var(--acc)}
+.series-nav .sn span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+.series-nav .sn b{font-size:15.5px;color:var(--txt)}
+.series-nav .sn.next{text-align:right}
+.checklist{list-style:none;padding-left:2px}
+.checklist li{margin:5px 0}
+.checklist li::before{content:"☐ ";color:var(--acc)}
+@media (max-width:640px){.topnav a.nav-hide{display:none}header h1{font-size:23px}.step{gap:10px}}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="topbar-in"><a class="brand" href="./">VPS 雷达<span class="live"><span class="pulse"></span>库存巡检中</span></a><nav class="topnav"><a class="nav-hide" href="cn2-gia.html">CN2 GIA 专题</a><a class="nav-hide" href="guide-buy-first-vps.html">教程与测评</a><a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">Telegram 频道</a></nav></div></div>
 <div class="wrap">
 <header>
   <p class="note"><a href="./">← 返回全部套餐目录</a></p>
   <h1>🧪 VPS 到手必做的测评清单</h1>
-  <p class="sub">退款窗口关闭之前，花二十分钟把规格、硬盘、网络、路由全部验一遍——这是保护自己的唯一办法。</p>
+  <p class="sub">退款窗口关闭之前，花二十分钟把规格、硬盘、网络、路由全部验一遍——每项都给真实命令和结果对照，这是保护自己的唯一办法。</p>
   <p class="note">披露：本文含推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
   <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
-  <p class="topics">教程与测评：<a href="guide-buy-first-vps.html">新手买 VPS 全流程</a> · <a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a> · <a href="guide-vps-benchmark.html">VPS 到手测评清单</a> · <a href="review-dmit.html">DMIT 选购测评</a> · <a href="review-bandwagonhost.html">搬瓦工选购测评</a></p>
+  <p class="topics">教程系列：<a href="guide-buy-first-vps.html">① 选购全流程</a> · <a href="setup-first-hour.html">② 安全初始化</a> · <a href="setup-1panel.html">③ 1Panel 面板</a> · <a href="setup-docker-services.html">④ Docker 搭服务</a> · <a href="setup-wordpress.html">⑤ WordPress 建站</a> · <a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a> · <a href="guide-vps-benchmark.html">VPS 到手测评清单</a> · <a href="review-dmit.html">DMIT 选购测评</a> · <a href="review-bandwagonhost.html">搬瓦工选购测评</a></p>
 </header>
+<nav class="toc"><b>本文目录</b>
+<ol>
+<li><a href="#spec">测评一：核对规格，看有没有缺斤短两</a></li>
+<li><a href="#cpu">测评二：CPU 跑分怎么测、怎么看</a></li>
+<li><a href="#disk">测评三：硬盘——顺序、4K 随机各测一遍</a></li>
+<li><a href="#net">测评四：网速、延迟与丢包</a></li>
+<li><a href="#route">测评五：回程路由，验线路有没有掺水</a></li>
+<li><a href="#ip">测评六：流媒体与 IP 属性自查</a></li>
+<li><a href="#verdict">测完之后：去留判断表</a></li>
+</ol>
+</nav>
 
 <section class="box">
 <h2>为什么到手第一件事是测，而不是装服务</h2>
-<p>绝大多数商家只给几天退款窗口，或者对特价款干脆不退款。机器到手先花二十分钟把配置、硬盘、网络、路由测一遍，发现货不对板立刻提工单或退款，这是唯一能保护自己的做法。等你把网站迁过去、数据堆上去再发现硬盘缩水或线路掺水，迁移成本就全是你的了。下面这份清单按顺序走，每一步都给出命令和读法；所有「经验参考」区间都是行业通用经验，不是本站对任何具体商家的实测数据。</p>
+<p>绝大多数商家只给几天退款窗口，或者对特价款干脆不退款。机器到手先花二十分钟把配置、硬盘、网络、路由测一遍，发现货不对板立刻提工单或退款，这是唯一能保护自己的做法。等你把网站迁过去、数据堆上去再发现硬盘缩水或线路掺水，迁移成本就全是你的了。下面六项按顺序走，每项都给真实命令和「结果怎么看」的对照；所有标注「经验参考」的区间都是行业通用经验，不是本站对任何商家的实测数据，也不要拿它们去和商家对线——它们的作用是帮你判断「离不离谱」。</p>
+<figure class="svgfig">
+<svg width="900" height="96" viewBox="0 0 900 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="测评流程示意图">
+<defs><marker id="arb" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6cb5ff"/></marker></defs>
+<g font-size="13" fill="#f4f8ff" text-anchor="middle">
+<rect x="4" y="24" width="128" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="68" y="52">① 核对规格</text>
+<rect x="156" y="24" width="128" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="220" y="52">② CPU 跑分</text>
+<rect x="308" y="24" width="128" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="372" y="52">③ 硬盘性能</text>
+<rect x="460" y="24" width="128" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="524" y="52">④ 网速丢包</text>
+<rect x="612" y="24" width="128" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="676" y="52">⑤ 回程路由</text>
+<rect x="764" y="24" width="128" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="828" y="52">⑥ IP 属性</text>
+</g>
+<g stroke="#6cb5ff" stroke-width="1.6">
+<line x1="134" y1="47" x2="152" y2="47" marker-end="url(#arb)"/><line x1="286" y1="47" x2="304" y2="47" marker-end="url(#arb)"/><line x1="438" y1="47" x2="456" y2="47" marker-end="url(#arb)"/><line x1="590" y1="47" x2="608" y2="47" marker-end="url(#arb)"/><line x1="742" y1="47" x2="760" y2="47" marker-end="url(#arb)"/>
+</g>
+</svg>
+<figcaption>示意图：到手测评的顺序——先验规格真伪，再验性能，最后验线路与 IP 属性。</figcaption>
+</figure>
 </section>
 
 <section class="box">
-<h2>第一步：核对规格，先看商家有没有缺斤短两</h2>
+<h2 id="spec">测评一：核对规格，看有没有缺斤短两</h2>
+<div class="step"><div class="step-num">1</div><div class="step-body">
+<h3>四条命令把家底看清</h3>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
 <pre>cat /etc/os-release
 lscpu
 free -h
-df -h /</pre>
-<p>逐项和下单页对：CPU 核数、内存总量（<code>free -h</code> 的 total）、硬盘容量（根分区可用空间要接近标称值，系统本身会占几个 GB 属正常）。内存还要留意是否给了 Swap、以及内存总量是否明显小于标称——比如标称 2GB 却只认出 1.8GB 上下是二进制换算的正常误差，但只认出一半就是有问题。核对完顺手记下 CPU 型号，不同型号单核性能差很多，这决定了后面跑分的合理预期。</p>
+df -h /</pre></div>
+<p class="expect">依次得到：系统版本、CPU 型号与核数、内存总量、根分区容量。</p>
+<p><b>结果怎么看：</b>逐项和下单页对。CPU 核数、内存总量（<code>free -h</code> 的 total）、硬盘容量（根分区大小接近标称值，系统本身占几个 GB 属正常）。内存要留意两点：一是标称 2GB 认出 1.8～1.9GB 是单位换算的正常误差，只认出一半就是问题；二是看有没有 Swap、Swap 多大。CPU 型号顺手记下来——不同型号单核性能差距很大，它决定了下一项跑分的合理预期，老型号的「4 核」可能跑不过新型号的「2 核」。</p>
+</div></div>
 </section>
 
 <section class="box">
-<h2>第二步：CPU 与硬盘性能</h2>
-<h3>CPU 怎么测</h3>
-<p>可以用 <code>sysbench cpu --threads=1 run</code> 看单核事件数、把 <code>--threads</code> 设成核数看多核总分（需先 <code>apt install -y sysbench</code>）。读法：单核分决定网页响应、加解密这类单线程任务的快慢；多核分决定并发吞吐。同一台机器在不同时段跑分浮动一两成很正常（邻居在抢资源），浮动超过三成、或长期只有标称机型合理水平的一半，才值得提工单。跑分类数字没有统一及格线，正确的用法是和同价位、同 CPU 型号的公开结果横向比，而不是迷信某个绝对值。</p>
-<h3>硬盘怎么测</h3>
-<p>先警告一个常见误测：<code>dd</code> 测的是顺序写入，还经常被系统缓存「美化」。想看个大概可以用：</p>
-<pre>dd if=/dev/zero of=/tmp/testfile bs=1G count=1 oflag=direct status=progress</pre>
-<p>测完记得 <code>rm /tmp/testfile</code>。更接近真实负载的是 fio 的 4K 随机读写，数据库、网站小文件读写考验的都是它：</p>
+<h2 id="cpu">测评二：CPU 跑分怎么测、怎么看</h2>
+<div class="step"><div class="step-num">2</div><div class="step-body">
+<h3>用 sysbench 测单核与多核</h3>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>apt install -y sysbench
+sysbench cpu --threads=1 run
+sysbench cpu --threads=$(nproc) run</pre></div>
+<p class="expect">每次运行结束会输出 <code>events per second</code>（每秒事件数），这就是分数；第二条的 <code>$(nproc)</code> 会自动取你的 CPU 核数。</p>
+<p><b>结果怎么看：</b>单核分决定网页响应、加解密这类单线程任务的快慢；多核总分决定并发吞吐。跑分类数字没有统一及格线，正确的用法是<b>和同价位、同 CPU 型号的公开结果横向比</b>，而不是迷信某个绝对值。同一台机器不同时段跑分浮动一两成很正常（同一母机上的「邻居」在抢资源）；浮动超过三成、或者长期只有该型号合理水平的一半，才值得拿着两次不同时段的结果去提工单。测的时候避开整点等高峰时刻连测三次取中间值，结论更可靠。</p>
+</div></div>
+</section>
+
+<section class="box">
+<h2 id="disk">测评三：硬盘——顺序、4K 随机各测一遍</h2>
+<div class="step"><div class="step-num">3</div><div class="step-body">
+<h3>先用 dd 看顺序写入（只作参考）</h3>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>dd if=/dev/zero of=/tmp/testfile bs=1G count=1 oflag=direct status=progress
+rm /tmp/testfile</pre></div>
+<p><code>oflag=direct</code> 绕开系统缓存，数字才接近真实；不加它，dd 经常测出比物理硬盘还快的「缓存速度」。测完立刻删测试文件，别占着磁盘。</p>
+</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-body">
+<h3>再用 fio 测 4K 随机读写（这才是日常体感）</h3>
+<p>数据库、网站小文件、程序日志考验的都是小块随机读写，fio 是测它的标准工具。随机读和随机写各测一遍：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
 <pre>apt install -y fio
-fio --name=randread --rw=randread --bs=4k --size=1G --numjobs=1 --runtime=30 --time_based --group_reporting</pre>
-<p>读法看两个数：顺序读写（MB/s）和 4K 随机读 IOPS。经验参考：普通云 SSD 顺序读在数百 MB/s 量级、4K 随机读 IOPS 在数千到数万量级，都算正常区间；如果顺序读写只有几十 MB/s、或者 4K IOPS 只有几百，那大概率是老旧机械盘或严重超售，可以直接考虑退款。再次强调，这些是经验区间，不是本站实测承诺，不同价位段的合理预期也不同。</p>
+fio --name=randread --rw=randread --bs=4k --size=1G --numjobs=1 --runtime=30 --time_based --group_reporting
+fio --name=randwrite --rw=randwrite --bs=4k --size=1G --numjobs=1 --runtime=30 --time_based --group_reporting</pre></div>
+<p class="expect">输出里找 <code>IOPS=</code> 和 <code>BW=</code> 两项：前者是每秒随机读写次数，后者是带宽。测完删除当前目录下生成的 randread / randwrite 测试文件。</p>
+<table>
+<tr><th>指标</th><th>经验参考（正常区间）</th><th>经验参考（明显异常）</th></tr>
+<tr><td>顺序读写（dd / 大块）</td><td>数百 MB/s 量级</td><td>只有几十 MB/s</td></tr>
+<tr><td>4K 随机读 IOPS</td><td>数千 ～ 数万</td><td>只有几百</td></tr>
+<tr><td>4K 随机写 IOPS</td><td>通常低于读，同量级</td><td>比读低两个数量级</td></tr>
+</table>
+<p><b>结果怎么看：</b>落在「明显异常」列，大概率是老旧机械盘冒充 SSD、或者母机严重超售。注意不同价位段预期不同：年付几美元的特价机和月付几十美元的精品机，不该用同一把尺子——异常判断的标准是「与它自己宣传的硬盘类型明显不符」。</p>
+<div class="tip tip-warn"><p><b>注意：</b>硬盘测速会在短时间内产生大量写入。偶尔测一两次没问题，不要把 fio / dd 写进定时任务天天跑，那是在真实消耗硬盘寿命，也会干扰同母机的邻居。</p></div>
+</div></div>
 </section>
 
 <section class="box">
-<h2>第三步：网络与回程路由</h2>
-<p>网络分三层测。<b>端口速率</b>：用测速工具（如 speedtest-cli 或商家提供的测速文件）看上下行峰值，注意套餐标称的 1Gbps、2.5Gbps 是端口上限不是保证值，共享端口跑不满很常见，别拿标称值当验收标准。<b>晚高峰表现</b>：在 20:00–23:00 从你本地 ping 服务器 IP 连续观察十分钟，看平均延迟和丢包，方法见《<a href="guide-cn2-gia-test.html">CN2 GIA / GT / 普通163 怎么分辨</a>》。<b>回程路由</b>：在 VPS 上对你本地公网 IP 跑 mtr，看路径里 59.43.* 节点出现的比例，确认商家宣传的线路名和实际路由对得上——这是最容易掺水、也最值得验的一项。</p>
+<h2 id="net">测评四：网速、延迟与丢包</h2>
+<div class="step"><div class="step-num">5</div><div class="step-body">
+<h3>下载速度：用 curl 拉一个大文件</h3>
+<p>在服务器上用 curl 拉取 Cloudflare 测速节点的大文件，看平均下载速度（这测的是服务器的入方向带宽）：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>curl -o /dev/null -s -w "平均速度: %{speed_download} B/s  总大小: %{size_download} B\n" "https://speed.cloudflare.com/__down?bytes=104857600"</pre></div>
+<p class="expect">输出平均速度，单位是字节/秒，除以 1048576 换算成 MB/s，再乘 8 是 Mbps。</p>
+<p><b>结果怎么看：</b>套餐标称的 1Gbps、2.5Gbps 是<b>端口上限不是保证值</b>，共享端口跑不满很常见，别拿标称值当验收标准。真正要警惕的是：非高峰时段也只能跑到标称的一两成、或者速度曲线剧烈跳动。另外这测的是「服务器从测速节点下载」，你实际使用时瓶颈往往在回程线路（服务器到你家），所以这一项达标不等于体感就快，必须结合下一项和测评五一起看。想测上传方向，可以用 Ookla 的 speedtest 命令行工具对照（按其官网文档安装），两个方向都测才完整。</p>
+</div></div>
+<div class="step"><div class="step-num">6</div><div class="step-body">
+<h3>延迟与丢包：在晚高峰从本地 ping</h3>
+<p>在<b>本地电脑</b>上，晚高峰（20:00–23:00）对服务器 IP 连续 ping 十分钟左右（Windows 用 <code>ping -t</code> 持续发包、Ctrl+C 停止；Mac / Linux 直接 ping，默认持续）：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">本地终端</span><button class="copy-btn" type="button">复制</button></div>
+<pre>ping 你的服务器IP</pre></div>
+<p><b>结果怎么看：</b>看三个数——平均延迟、延迟抖动（最大值与最小值的差）、丢包率。经验参考：美西到国内的正常延迟大致在 140～200ms 量级（物理距离决定，低不到哪里去，也别信「几十毫秒」的宣传图）；白天好、晚高峰丢包持续超过 3%，说明线路在拥堵时段扛不住，对晚高峰使用为主的人是硬伤。注意只测一两分钟没有意义，拥堵是时段性的，至少观察十分钟。</p>
+</div></div>
 </section>
 
 <section class="box">
-<h2>第四步：流媒体与 IP 属性自查</h2>
-<p>很多人买 VPS 是为了看流媒体，能不能解锁看的不是机器性能，而是<b>出口 IP 在流媒体平台眼中的归属地和信誉记录</b>。自查方法有三层：第一，用任意 IP 归属查询工具看你的 VPS IP 被标成哪个国家/地区、是机房 IP 还是住宅 IP；第二，在 VPS 的出口网络环境下（比如通过你自建的代理回本地浏览器）直接打开目标流媒体官网，看片库内容和网页提示是否与目标地区一致；第三，换不同平台各验一次，因为各家用的 IP 数据库和风控策略不同，A 平台可用不代表 B 平台可用。要提醒的是：机房 IP 被平台限制是普遍现象，这一项测不过通常不构成商家违约，下单前介意的话先问清商家是否提供测试 IP、能否先自查再买。</p>
+<h2 id="route">测评五：回程路由，验线路有没有掺水</h2>
+<div class="step"><div class="step-num">7</div><div class="step-body">
+<h3>用 mtr / traceroute 把回程路径抓出来</h3>
+<p>这是最容易被掺水、也最值得验的一项。在 <b>VPS 上</b>对你本地的公网 IP（在本地浏览器搜「我的 IP」即可看到）跑路由追踪：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>apt install -y mtr-tiny traceroute
+mtr --report --report-cycles=50 你的本地公网IP
+traceroute 你的本地公网IP</pre></div>
+<p class="expect">mtr 输出逐跳列表：每一跳的 IP、丢包率和平均延迟；traceroute 给出同样的路径但只有一轮采样。</p>
+<p><b>结果怎么看：</b>盯路径里出现的骨干网网段——回程经过 <code>59.43.*</code> 开头的节点，是电信 CN2 网络的特征，其中 GIA 与 GT 的区分、以及 202.97.*（普通 163）出现意味着什么，展开讲就是一整篇，本站的《<a href="guide-cn2-gia-test.html">CN2 GIA / GT / 普通163 怎么分辨</a>》里有完整对照表，建议对照着看。只记一条验收底线：<b>宣传什么线路，路径特征就要对得上</b>；宣传 CN2 GIA 而全程只有 202.97.*，就是线路掺水，拿着这份 mtr 输出去提工单，证据比吵架有用。mtr 中间跳的丢包如果最后一跳不丢，多半是该节点限制了 ICMP 回应，不算故障，看终点丢包即可。</p>
+<div class="tip tip-info"><p><b>小窍门：</b>测评要在两个方向、两个时段各测一遍：去程（本地 → 服务器）和回程（服务器 → 本地）路由经常不对称；白天和晚高峰的路径与表现也可能完全不同。四组结果都存下来，提工单时一并附上。</p></div>
+</div></div>
 </section>
 
 <section class="box">
-<h2>测完之后：去留判断表</h2>
+<h2 id="ip">测评六：流媒体与 IP 属性自查</h2>
+<p>很多人买 VPS 是为了看流媒体，能不能解锁看的不是机器性能，而是<b>出口 IP 在流媒体平台眼中的归属地和信誉记录</b>。自查方法有三层：第一，用任意 IP 归属查询工具看你的 VPS IP 被标成哪个国家 / 地区、是机房 IP 还是住宅 IP；第二，在 VPS 的出口网络环境下（比如通过你自建的代理回本地浏览器）直接打开目标流媒体官网，看片库内容和网页提示是否与目标地区一致；第三，换不同平台各验一次，因为各家用的 IP 数据库和风控策略不同，A 平台可用不代表 B 平台可用。要提醒的是：机房 IP 被平台限制是普遍现象，这一项测不过通常不构成商家违约，下单前介意的话先问清商家是否提供测试 IP、能否先自查再买。</p>
+</section>
+
+<section class="box">
+<h2 id="verdict">测完之后：去留判断表</h2>
 <table>
 <tr><th>测出的问题</th><th>性质判断</th><th>建议动作</th></tr>
 <tr><td>CPU 核数 / 内存 / 硬盘容量明显小于标称</td><td>货不对板</td><td>截图留证，先提工单要求纠正，不处理就退款</td></tr>
@@ -94,14 +234,32 @@ fio --name=randread --rw=randread --bs=4k --size=1G --numjobs=1 --runtime=30 --t
 <tr><td>晚高峰丢包持续超过 3%（经验参考）</td><td>线路或机房拥堵</td><td>换机房再测；全线如此则换商家</td></tr>
 <tr><td>流媒体不解锁，但规格线路都达标</td><td>IP 属性问题，一般不算违约</td><td>问商家能否换 IP，不能则自担或退（看条款）</td></tr>
 </table>
-<p>全部测完没问题，再回头把《<a href="guide-buy-first-vps.html">新手第一次买 VPS 全流程</a>》里的安全清单做完，这台机器才算真正交付到你手里。本站的<a href="./">套餐目录</a>每小时巡检各家库存与价格，测出问题要换机时，可以先在那里确认目标套餐有没有货再动手。</p>
+<p>全部测完没问题，再回头把《<a href="setup-first-hour.html">VPS 到手第一小时：安全初始化</a>》做完，这台机器才算真正交付到你手里。本站的<a href="./">套餐目录</a>持续巡检各家库存与价格，测出问题要换机时，先在那里确认目标套餐有没有货再动手。</p>
 </section>
 
+<nav class="series-nav">
+<a class="sn prev" href="guide-buy-first-vps.html"><span>← 相关阅读</span><b>新手第一次买 VPS 全流程</b></a>
+<a class="sn next" href="setup-first-hour.html"><span>测完去加固 →</span><b>VPS 到手第一小时：安全初始化</b></a>
+</nav>
+
 <footer>
-  <p><b>推广披露（AFF）：</b>本文出现的商家购买链接中，搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家为本站推广链接（链接含 aff 参数，rel="sponsored nofollow"）。通过链接购买我可能获得商家佣金，不增加你的价格；你也可以绕开本文链接、直接访问商家官网购买，价格与服务没有任何区别。</p>
-  <p><b>数据口径：</b>本文涉及的价格、规格与库存来自本站对商家官方目录与订购页的自动巡检，最近一次巡检为 2026-12-29，库存状态（有货 / 缺货 / 待核查）为巡检快照、不是秒级实时，下单前请以商家页面为准。本文不含本站实测的跑分、测速或延迟数据；文中标注「经验参考」的区间为行业通用经验，不是本站实测结果。</p>
+  <p><b>推广披露（AFF）：</b>本文出现的商家购买链接中，搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家为本站推广链接（链接含 aff 参数，rel="sponsored nofollow"）。通过链接购买我可能获得商家佣金，不增加你的价格；你也可以绕开本文链接、直接访问商家官网购买，价格与服务没有任何区别。本文提到的开源软件（1Panel、Docker、WordPress、Uptime Kuma、Vaultwarden、File Browser 等）与本站无推广关系，按官方文档引用。</p>
+  <p><b>数据口径：</b>本文涉及的价格、规格与库存来自本站对商家官方目录与订购页的自动巡检，最近一次巡检为 2026-12-29，库存状态（有货 / 缺货 / 待核查）为巡检快照、不是秒级实时，下单前请以商家页面为准。本文命令均引自 Debian / Ubuntu 与各项目官方文档的标准写法；文中标注「经验参考」的区间为行业通用经验，不是本站实测结果。</p>
   <p>实时目录：<a href="./">全部套餐</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · 补货播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a></p>
 </footer>
 </div>
+
+<script>
+document.querySelectorAll('.term').forEach(function(t){
+  var btn=t.querySelector('.copy-btn'),pre=t.querySelector('pre');
+  if(!btn||!pre)return;
+  function done(){btn.textContent='已复制';btn.classList.add('ok');setTimeout(function(){btn.textContent='复制';btn.classList.remove('ok');},1600);}
+  function fallback(){var ta=document.createElement('textarea');ta.value=pre.innerText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='复制失败';}document.body.removeChild(ta);}
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.innerText).then(done).catch(fallback);}else{fallback();}
+  });
+});
+</script>
+
 </body>
 </html>

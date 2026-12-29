@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 VPS 建自己的网站：WordPress 从域名解析到 HTTPS 上线全流程 | VPS 雷达</title>
+<link rel="canonical" href="https://myy520.github.io/vps-radar/setup-wordpress.html">
+<meta name="description" content="用自己的 VPS 建 WordPress 网站全流程：域名 A 记录解析与 dig 验证、1Panel 应用商店一键部署 WordPress、绑定域名、申请 Let's Encrypt 证书开启 HTTPS、完成安装向导，附 Docker 手动部署 compose 与后台基础设置清单。">
+<meta property="og:title" content="用 VPS 建自己的网站：WordPress 从域名解析到 HTTPS 上线全流程 | VPS 雷达">
+<meta property="og:description" content="用自己的 VPS 建 WordPress 网站全流程：域名 A 记录解析与 dig 验证、1Panel 应用商店一键部署 WordPress、绑定域名、申请 Let's Encrypt 证书开启 HTTPS、完成安装向导，附 Docker 手动部署 compose 与后台基础设置清单。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://myy520.github.io/vps-radar/setup-wordpress.html">
+<meta property="og:site_name" content="VPS 雷达">
+<style>
+:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454;--out:#ff9d8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.7}
+a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1200px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:17px;font-weight:700;color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand:visited{color:var(--txt)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:var(--mut)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 8px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+.topnav{display:flex;gap:20px;font-size:14px}
+.topnav a{text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:28px;margin:8px 0 4px;line-height:1.35}
+header .sub{color:var(--mut);margin:0 0 6px;font-size:15.5px}
+.note{color:var(--mut);font-size:13px}
+.topics{font-size:13px;color:var(--mut);margin:10px 0}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0}
+section.box h2{margin-top:0;font-size:20px}
+section.box h3{margin-bottom:4px;font-size:16px}
+section.box p,section.box li{color:#c6d3e6;font-size:15px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#0a1526;padding:1px 5px;border-radius:4px;font-size:13px;color:#dbe7fa}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;color:#c6d3e6}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#0e1a30;color:var(--txt)}
+.btn{display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px;margin:6px 8px 6px 0}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+/* ===== 教程组件 ===== */
+.toc{background:#0e1a30;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0}
+.toc b{font-size:15px}
+.toc ol{margin:8px 0 2px;padding-left:22px;color:#c6d3e6;font-size:14.5px}
+.toc li{margin:3px 0}
+.step{display:flex;gap:14px;margin:20px 0}
+.step-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#5aa2ff,#3b82f6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step-body{flex:1;min-width:0}
+.step-body h3{margin:0 0 6px;font-size:16.5px;color:var(--txt)}
+.step-body p{margin:6px 0}
+.expect{font-size:13.5px;color:var(--ok);background:rgba(62,207,142,.08);border-left:3px solid var(--ok);padding:6px 10px;border-radius:0 8px 8px 0}
+.expect::before{content:"✔ 预期结果：";font-weight:600}
+.term{background:#0a1526;border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:6px;background:#0e1a30;padding:7px 12px;border-bottom:1px solid var(--line)}
+.tdot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+.term-title{font-size:12px;color:var(--mut);margin-left:8px}
+.copy-btn{margin-left:auto;background:#182741;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:3px 12px;font-size:12.5px;cursor:pointer}
+.copy-btn:hover{border-color:var(--acc);color:#9fd0ff}
+.copy-btn.ok{color:var(--ok);border-color:var(--ok)}
+.term pre{margin:0;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.6;color:#dbe7fa;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tip{border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14.5px;color:#dbe7fa;border:1px solid}
+.tip p{margin:4px 0;color:#dbe7fa;font-size:14.5px}
+.tip-warn{background:rgba(255,180,84,.10);border-color:rgba(255,180,84,.55)}
+.tip-warn b{color:var(--warn)}
+.tip-danger{background:rgba(255,120,100,.10);border-color:rgba(255,120,100,.55)}
+.tip-danger b{color:var(--out)}
+.tip-info{background:rgba(108,179,255,.10);border-color:rgba(108,179,255,.5)}
+.tip-info b{color:var(--acc)}
+figure.svgfig{margin:16px 0;text-align:center}
+figure.svgfig svg{max-width:100%;height:auto;background:#0e1a30;border:1px solid var(--line);border-radius:12px}
+figure.svgfig figcaption{font-size:13px;color:var(--mut);margin-top:7px}
+.series-nav{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.series-nav .sn{flex:1 1 260px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;text-decoration:none;display:block}
+.series-nav .sn:hover{border-color:var(--acc)}
+.series-nav .sn span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+.series-nav .sn b{font-size:15.5px;color:var(--txt)}
+.series-nav .sn.next{text-align:right}
+.checklist{list-style:none;padding-left:2px}
+.checklist li{margin:5px 0}
+.checklist li::before{content:"☐ ";color:var(--acc)}
+@media (max-width:640px){.topnav a.nav-hide{display:none}header h1{font-size:23px}.step{gap:10px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><a class="brand" href="./">VPS 雷达<span class="live"><span class="pulse"></span>库存巡检中</span></a><nav class="topnav"><a class="nav-hide" href="cn2-gia.html">CN2 GIA 专题</a><a class="nav-hide" href="guide-buy-first-vps.html">教程与测评</a><a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">Telegram 频道</a></nav></div></div>
+<div class="wrap">
+<header>
+  <p class="note"><a href="./">← 返回全部套餐目录</a></p>
+  <h1>🌐 用 VPS 建自己的网站（WordPress）</h1>
+  <p class="sub">系列终点站：域名解析、1Panel 一键部署、HTTPS 证书、后台设置，一条链路全部接通，你的网站就正式挂上互联网了。附纯 Docker 手动路线要点。</p>
+  <p class="note">披露：本文含推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
+  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
+  <p class="topics">教程系列：<a href="guide-buy-first-vps.html">① 选购全流程</a> · <a href="setup-first-hour.html">② 安全初始化</a> · <a href="setup-1panel.html">③ 1Panel 面板</a> · <a href="setup-docker-services.html">④ Docker 搭服务</a> · <a href="setup-wordpress.html">⑤ WordPress 建站</a> · <a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a> · <a href="guide-vps-benchmark.html">VPS 到手测评清单</a> · <a href="review-dmit.html">DMIT 选购测评</a> · <a href="review-bandwagonhost.html">搬瓦工选购测评</a></p>
+</header>
+<nav class="toc"><b>本文目录</b>
+<ol>
+<li><a href="#dns">第一步：把域名解析到你的 VPS</a></li>
+<li><a href="#panel">主线：用 1Panel 一键部署 WordPress</a></li>
+<li><a href="#docker">备选路线：Docker 手动部署要点</a></li>
+<li><a href="#settings">装好之后：后台基础设置清单</a></li>
+<li><a href="#faq">常见问题速查</a></li>
+</ol>
+</nav>
+
+<section class="box">
+<h2>开工之前：成品长什么样，你要准备什么</h2>
+<p>这是教程系列的最后一篇。走完它，你会拥有一个完全属于自己的网站：域名是自己的、数据在自己服务器上、带 HTTPS 小锁、用 WordPress 后台写文章——不再寄居在任何平台的规则之下。WordPress 是全球使用量最大的建站程序，主题和插件生态成熟，遇到问题基本都能搜到现成答案，拿来做第一个站最稳妥。</p>
+<p>需要准备的东西只有两样：<b>一个域名</b>（在任何正规域名商处注册即可，本站不做域名推荐，选自己顺手的）和<b>一台已完成前三篇的 VPS</b>（做完安全初始化、装好 1Panel 并装了 OpenResty）。没有域名也能先用 IP 把站跑起来看效果，但 HTTPS 证书签发给域名不签给 IP，所以想一步到位，先把域名备好。整条链路是这样的：</p>
+<figure class="svgfig">
+<svg width="940" height="120" viewBox="0 0 940 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="网站访问链路示意图">
+<defs><marker id="ar4" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6cb5ff"/></marker></defs>
+<rect x="10" y="34" width="130" height="54" rx="10" fill="#182741" stroke="#3a5a8c"/>
+<text x="75" y="58" text-anchor="middle" fill="#f4f8ff" font-size="13.5">访客浏览器</text>
+<text x="75" y="77" text-anchor="middle" fill="#c9d9f2" font-size="11.5">输入你的域名</text>
+<rect x="196" y="34" width="150" height="54" rx="10" fill="#182741" stroke="#3a5a8c"/>
+<text x="271" y="58" text-anchor="middle" fill="#f4f8ff" font-size="13.5">DNS 解析</text>
+<text x="271" y="77" text-anchor="middle" fill="#c9d9f2" font-size="11.5">A 记录 → VPS 的 IP</text>
+<rect x="402" y="34" width="160" height="54" rx="10" fill="#182741" stroke="#3a5a8c"/>
+<text x="482" y="58" text-anchor="middle" fill="#f4f8ff" font-size="13.5">OpenResty :443</text>
+<text x="482" y="77" text-anchor="middle" fill="#c9d9f2" font-size="11.5">HTTPS 终结 · 转发请求</text>
+<rect x="618" y="34" width="140" height="54" rx="10" fill="#182741" stroke="#3a5a8c"/>
+<text x="688" y="58" text-anchor="middle" fill="#f4f8ff" font-size="13.5">WordPress</text>
+<text x="688" y="77" text-anchor="middle" fill="#c9d9f2" font-size="11.5">生成网页（PHP）</text>
+<rect x="814" y="34" width="116" height="54" rx="10" fill="#182741" stroke="#3a5a8c"/>
+<text x="872" y="58" text-anchor="middle" fill="#f4f8ff" font-size="13.5">MySQL</text>
+<text x="872" y="77" text-anchor="middle" fill="#c9d9f2" font-size="11.5">存文章与设置</text>
+<g stroke="#6cb5ff" stroke-width="1.6">
+<line x1="142" y1="61" x2="192" y2="61" marker-end="url(#ar4)"/><line x1="348" y1="61" x2="398" y2="61" marker-end="url(#ar4)"/><line x1="564" y1="61" x2="614" y2="61" marker-end="url(#ar4)"/><line x1="760" y1="61" x2="810" y2="61" marker-end="url(#ar4)"/>
+</g>
+</svg>
+<figcaption>示意图：一次访问的完整链路。后面每个步骤，都是在把这条链路的一节接通。</figcaption>
+</figure>
+</section>
+
+<section class="box">
+<h2 id="dns">第一步：把域名解析到你的 VPS</h2>
+<div class="step"><div class="step-num">1</div><div class="step-body">
+<h3>在域名商后台添加两条 A 记录</h3>
+<p>登录你买域名的平台，进入该域名的 DNS 解析管理，添加两条记录：类型都选 <b>A</b>，值都填<b>你 VPS 的公网 IP</b>；主机记录一条填 <code>@</code>（代表裸域名，如 example.com），另一条填 <code>www</code>（代表 www.example.com）。TTL 保持默认即可。解析生效需要几分钟到几十分钟不等，取决于原 TTL，别刚保存就急着验证。</p>
+<div class="tip tip-info"><p><b>小窍门：</b>如果你以前给这个域名设过其他解析（比如停放在域名商的广告页），把冲突的旧 A 记录删掉再加新的；一个主机记录同时有两条指向不同 IP 的 A 记录，访问会被随机分流，表现就是网站时好时坏，非常难查。</p></div>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-body">
+<h3>验证解析已经生效</h3>
+<p>在本地终端里查（Mac / Linux 自带 dig；Windows 用第二条 nslookup）：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">本地终端</span><button class="copy-btn" type="button">复制</button></div>
+<pre>dig +short 你的域名
+nslookup 你的域名</pre></div>
+<p class="expect">输出里能看到你 VPS 的 IP 地址。查不到就再等十分钟重试；半小时还不对，回去检查记录是不是填错了 IP 或选错了域名。</p>
+<p>顺带确认服务器的 80 / 443 已经在 ufw 里放行（第一篇教程里放行过；没放的现在补上），后面申请证书的 HTTP 验证要走 80 端口：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>sudo ufw status</pre></div>
+</div></div>
+</section>
+
+<section class="box">
+<h2 id="panel">主线：用 1Panel 一键部署 WordPress</h2>
+<div class="step"><div class="step-num">1</div><div class="step-body">
+<h3>在应用商店安装 WordPress</h3>
+<p>打开 1Panel，进入<b>应用商店</b>，搜索「WordPress」，点安装。安装表单里主要确认三件事：<b>版本</b>选最新稳定版即可；<b>数据库</b>让它随应用自动创建（1Panel 会一并装好 MySQL 容器并建库建号，不用你手工碰数据库）；<b>端口</b>是应用在服务器内部的访问端口，保持默认或记下你改的值，建站时要用到。提交后等一两分钟，状态变「已启动」就是装好了。1Panel 装应用的本质就是上一篇讲的 Docker 容器，所以在「容器」页面里能看到 wordpress 和它配套的 mysql 两个容器在跑——这也解释了为什么本系列要先讲面板、再讲 Docker：面板是皮，容器是骨。</p>
+<p class="expect">应用列表里 WordPress 状态为已启动；用 <code>http://服务器IP:应用端口</code> 能打开 WordPress 的语言选择 / 安装向导页面。</p>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-body">
+<h3>创建网站并绑定域名</h3>
+<p>进入<b>网站 → 创建网站</b>，类型选择已安装的应用（WordPress），在域名栏里把裸域名和 www 域名都填上（一行一个），其余选项保持默认创建。创建完成后，先用浏览器访问 <code>http://你的域名</code>，应该能看到和刚才 IP 访问相同的 WordPress 安装向导——看到它，说明「DNS → OpenResty → WordPress」前半条链路已经通了。</p>
+<p class="expect">用域名（http）能打开 WordPress 安装向导，而不是面板的默认页或 502 错误。若是 502，多半是应用没启动或建站时选错了应用，回应用商店确认状态。</p>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-body">
+<h3>申请 Let's Encrypt 证书并开启 HTTPS</h3>
+<p>在网站列表里点这个站的<b>设置 → HTTPS</b>。第一次用要先建证书账号：到「证书」页面申请一个 <b>ACME 账号</b>（填常用邮箱，证书颁发机构选 Let's Encrypt，免费）。回到网站的 HTTPS 设置里申请证书：选刚建的账号，验证方式选 <b>HTTP 验证</b>（前提正是第一步的解析已生效、80 端口通畅，这时就明白为什么顺序不能乱）。申请成功后，把证书部署到本站，打开<b>启用 HTTPS</b> 和<b>强制 HTTPS</b> 两个开关。</p>
+<p class="expect">浏览器访问 <code>http://你的域名</code> 会自动跳到 https，地址栏出现小锁，点开能看到证书颁发者为 Let's Encrypt、域名对得上。</p>
+<div class="tip tip-warn"><p><b>注意：</b>Let's Encrypt 证书只有 90 天有效期，1Panel 会在到期前自动续期，你不用手动管；但如果中途改了解析、关了 80 端口或换了域名，续期就会失败。养成习惯：每次动解析和防火墙后，顺手到证书页面看一眼到期时间是否正常往后延。</p></div>
+</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-body">
+<h3>完成 WordPress 五分钟安装向导</h3>
+<p>打开 <code>https://你的域名</code>，向导会让你填：站点标题（以后能改，先认真写）、管理员用户名、管理员密码、你的邮箱。两个安全要点：<b>管理员用户名不要用 admin</b>（这是爆破机器人第一个试的名字），用一个只有你知道的名字；<b>密码用密码管理器生成并保存</b>，它就是你网站的最高权限。提交后点登录，用刚建的账号进入 <code>https://你的域名/wp-admin</code> 后台。</p>
+<p class="expect">能登录后台，左侧菜单完整；打开网站首页，能看到 WordPress 默认主题下的一篇示例文章。</p>
+</div></div>
+</section>
+
+<section class="box">
+<h2 id="docker">备选路线：Docker 手动部署要点</h2>
+<p>不用面板、纯手工派可以走这条：WordPress 官方镜像自带一份标准 compose（WordPress + MySQL 两个服务），这也是理解它结构的最好材料：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">docker-compose.yml（改掉三处密码再用）</span><button class="copy-btn" type="button">复制</button></div>
+<pre>services:
+  db:
+    image: mysql:8.0
+    container_name: wp-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: 改成强密码A
+      MYSQL_ROOT_PASSWORD: 改成强密码B
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:latest
+    container_name: wp-app
+    depends_on:
+      - db
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: 改成强密码A
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+
+volumes:
+  db_data:
+  wp_data:</pre></div>
+<p>要点就四条：① 两处 <code>MYSQL_PASSWORD</code> 与 <code>WORDPRESS_DB_PASSWORD</code> 必须完全一致，且和 root 密码区分开；② 数据分别落在 <code>db_data</code>（数据库）和 <code>wp_data</code>（网站文件）两个卷里，备份要两个都备；③ <code>docker compose up -d</code> 后用 <code>http://IP:8080</code> 走安装向导；④ 绑域名与 HTTPS 要自己再套一层反向代理——现成的选择是回到 1Panel 建一个反向代理站点指向 <code>127.0.0.1:8080</code> 并在那里申请证书，等于两条路线最后汇合。纯手工路线可控性最高，但证书、续期、日志这些活都要自己惦记，新手建议先走主线把站建起来，再拿测试机练这条。</p>
+<p>还有个细节别踩：这份 compose 里的 MySQL 没有映射任何对外端口，这是对的——数据库只和 WordPress 在容器网络里内部通信，外界根本碰不到它。网上有些教程把 3306 也映射到公网图省事，等于把数据库大门开在街上等爆破，千万别学。</p>
+</section>
+
+<section class="box">
+<h2 id="settings">装好之后：后台基础设置清单</h2>
+<ul class="checklist">
+<li><b>设置 → 常规</b>：站点标题与副标题写正式版；时区选上海（UTC+8）；站点语言简体中文。时区不对，定时发布和日志时间会全乱。</li>
+<li><b>设置 → 固定链接</b>：选「文章名」结构，网址短且对搜索引擎友好。这项要在写第一篇文章之前定好，事后改结构会让旧链接全部失效。</li>
+<li><b>设置 → 评论</b>：打开「评论必须经人工批准」，新站是垃圾评论机器人的重点目标，先审后发能省很多清理时间。</li>
+<li><b>清理默认内容</b>：删掉示例文章、示例页面和自带的无用插件，后台保持干净。</li>
+<li><b>备份（最重要）</b>：双保险——其一，装备份插件（如 UpdraftPlus）设置每周自动备份到你的网盘或对象存储；其二，用 1Panel 的计划任务定期备份网站目录与数据库。备份没做过恢复演练等于没备份：找个测试目录试着恢复一次，确认文件能解开、数据在。</li>
+<li><b>更新习惯</b>：WordPress 核心小版本默认自动更新；主题与插件更新前先看一眼备份是否新鲜，再点更新。长期不更新的插件是入侵的主要入口，不用的插件直接删掉而不是停用。</li>
+<li><b>监控接上</b>：把新站加进上一篇装的 Uptime Kuma 监控项，顺带打开它的证书到期提醒——站挂了或证书快过期，你要比访客先知道。</li>
+</ul>
+</section>
+
+<section class="box">
+<h2 id="faq">常见问题速查</h2>
+<h3>装了证书，页面还提示「不安全」或样式错乱</h3>
+<p>多半是混合内容：页面里还引用着 http 的图片或脚本地址。先到 WordPress 后台「设置 → 常规」确认站点地址（URL）已经是 https 开头；历史文章里的旧图片地址，可以用批量替换类插件统一改成 https。改地址前先备份，填错 URL 会导致后台进不去。</p>
+<h3>忘了管理员密码</h3>
+<p>登录页有「忘记密码」走邮箱重置，这是首选；邮箱也收不到时，还可以在服务器上用 WP-CLI 工具或直接改数据库里的用户记录来重置（属于进阶操作，先备份数据库再动，照 WordPress 官方文档的密码重置章节一步步来）。</p>
+<h3>还没买域名，能不能先拿 IP 练一遍</h3>
+<p>完全可以，而且推荐新手先这么干：用 1Panel 按 IP 加应用端口的方式把 WordPress 装起来（主线第 1、2 步里把域名换成 IP 即可），把安装向导、后台设置、写文章删文章都摸一遍，练废了删掉重装毫无成本。唯一做不了的是正式 HTTPS——证书只签给域名。等域名到位后，不要在练手站上改绑域名继续用（站点地址、文章里的图片链接都要迁移，容易留一堆历史问题），正确做法是按主线重新部署一个正式站，再把练手时写的文字内容导过去。多花二十分钟，换后面几个月清爽。</p>
+<h3>网站打开很慢</h3>
+<p>先分清慢在哪：用上一篇的测评思路看服务器负载（面板概览或 <code>htop</code>），1GB 内存的小机器同时跑面板、MySQL 和 WordPress 会比较吃紧，内存长期打满就该升级配置或给 MySQL 做限额；内容层面装一个缓存插件、压缩图片，是见效最快的两招。再往后就是 CDN 的话题了，等流量真起来再考虑不迟。</p>
+<p>还有一个常被忽略的点：慢的可能不是你的服务器，而是访客到服务器的<b>线路</b>。国内访客为主的站，选一台回程线路好的机器（下单前先按《<a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a>》验一遍），比在差线路上堆配置管用得多——页面再轻，包在路上堵着也快不起来。</p>
+<p>到这里，教程系列五篇全部走完：从挑机器、做安全、装面板、用 Docker，到把自己的网站挂上互联网。剩下的就是持续产出内容和定期回来看一眼监控与备份——服务器运维的日常，本质上就是这两件事。</p>
+</section>
+
+<nav class="series-nav">
+<a class="sn prev" href="setup-docker-services.html"><span>← 上一篇 · 教程系列 ④</span><b>Docker 实战：给自己搭三个实用服务</b></a>
+<a class="sn next" href="guide-vps-benchmark.html"><span>系列之外 · 延伸阅读 →</span><b>VPS 到手必做的测评清单：给你的机器验验货</b></a>
+</nav>
+
+<footer>
+  <p><b>推广披露（AFF）：</b>本文出现的商家购买链接中，搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家为本站推广链接（链接含 aff 参数，rel="sponsored nofollow"）。通过链接购买我可能获得商家佣金，不增加你的价格；你也可以绕开本文链接、直接访问商家官网购买，价格与服务没有任何区别。本文提到的开源软件（1Panel、Docker、WordPress、Uptime Kuma、Vaultwarden、File Browser 等）与本站无推广关系，按官方文档引用。</p>
+  <p><b>数据口径：</b>本文涉及的价格、规格与库存来自本站对商家官方目录与订购页的自动巡检，最近一次巡检为 2026-12-29，库存状态（有货 / 缺货 / 待核查）为巡检快照、不是秒级实时，下单前请以商家页面为准。本文命令均引自 Debian / Ubuntu 与各项目官方文档的标准写法；文中标注「经验参考」的区间为行业通用经验，不是本站实测结果。</p>
+  <p>实时目录：<a href="./">全部套餐</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · 补货播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a></p>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.term').forEach(function(t){
+  var btn=t.querySelector('.copy-btn'),pre=t.querySelector('pre');
+  if(!btn||!pre)return;
+  function done(){btn.textContent='已复制';btn.classList.add('ok');setTimeout(function(){btn.textContent='复制';btn.classList.remove('ok');},1600);}
+  function fallback(){var ta=document.createElement('textarea');ta.value=pre.innerText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='复制失败';}document.body.removeChild(ta);}
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.innerText).then(done).catch(fallback);}else{fallback();}
+  });
+});
+</script>
+
+</body>
+</html>

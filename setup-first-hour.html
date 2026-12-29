@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 到手第一小时：安全初始化全步骤——密钥登录、禁用密码、ufw 防火墙 | VPS 雷达</title>
+<link rel="canonical" href="https://myy520.github.io/vps-radar/setup-first-hour.html">
+<meta name="description" content="VPS 开通后第一小时照着做完：root 首登、系统更新、新建 sudo 用户、ssh-copy-id 上传密钥、验证后再禁用密码登录、ufw 只放行 22/80/443、时区与主机名。每步带真实命令与预期结果，含防锁死顺序与救援通道。">
+<meta property="og:title" content="VPS 到手第一小时：安全初始化全步骤——密钥登录、禁用密码、ufw 防火墙 | VPS 雷达">
+<meta property="og:description" content="VPS 开通后第一小时照着做完：root 首登、系统更新、新建 sudo 用户、ssh-copy-id 上传密钥、验证后再禁用密码登录、ufw 只放行 22/80/443、时区与主机名。每步带真实命令与预期结果，含防锁死顺序与救援通道。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://myy520.github.io/vps-radar/setup-first-hour.html">
+<meta property="og:site_name" content="VPS 雷达">
+<style>
+:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454;--out:#ff9d8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.7}
+a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1200px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:17px;font-weight:700;color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand:visited{color:var(--txt)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:var(--mut)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 8px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+.topnav{display:flex;gap:20px;font-size:14px}
+.topnav a{text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:28px;margin:8px 0 4px;line-height:1.35}
+header .sub{color:var(--mut);margin:0 0 6px;font-size:15.5px}
+.note{color:var(--mut);font-size:13px}
+.topics{font-size:13px;color:var(--mut);margin:10px 0}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0}
+section.box h2{margin-top:0;font-size:20px}
+section.box h3{margin-bottom:4px;font-size:16px}
+section.box p,section.box li{color:#c6d3e6;font-size:15px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#0a1526;padding:1px 5px;border-radius:4px;font-size:13px;color:#dbe7fa}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;color:#c6d3e6}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#0e1a30;color:var(--txt)}
+.btn{display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px;margin:6px 8px 6px 0}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+/* ===== 教程组件 ===== */
+.toc{background:#0e1a30;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0}
+.toc b{font-size:15px}
+.toc ol{margin:8px 0 2px;padding-left:22px;color:#c6d3e6;font-size:14.5px}
+.toc li{margin:3px 0}
+.step{display:flex;gap:14px;margin:20px 0}
+.step-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#5aa2ff,#3b82f6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step-body{flex:1;min-width:0}
+.step-body h3{margin:0 0 6px;font-size:16.5px;color:var(--txt)}
+.step-body p{margin:6px 0}
+.expect{font-size:13.5px;color:var(--ok);background:rgba(62,207,142,.08);border-left:3px solid var(--ok);padding:6px 10px;border-radius:0 8px 8px 0}
+.expect::before{content:"✔ 预期结果：";font-weight:600}
+.term{background:#0a1526;border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:6px;background:#0e1a30;padding:7px 12px;border-bottom:1px solid var(--line)}
+.tdot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+.term-title{font-size:12px;color:var(--mut);margin-left:8px}
+.copy-btn{margin-left:auto;background:#182741;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:3px 12px;font-size:12.5px;cursor:pointer}
+.copy-btn:hover{border-color:var(--acc);color:#9fd0ff}
+.copy-btn.ok{color:var(--ok);border-color:var(--ok)}
+.term pre{margin:0;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.6;color:#dbe7fa;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tip{border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14.5px;color:#dbe7fa;border:1px solid}
+.tip p{margin:4px 0;color:#dbe7fa;font-size:14.5px}
+.tip-warn{background:rgba(255,180,84,.10);border-color:rgba(255,180,84,.55)}
+.tip-warn b{color:var(--warn)}
+.tip-danger{background:rgba(255,120,100,.10);border-color:rgba(255,120,100,.55)}
+.tip-danger b{color:var(--out)}
+.tip-info{background:rgba(108,179,255,.10);border-color:rgba(108,179,255,.5)}
+.tip-info b{color:var(--acc)}
+figure.svgfig{margin:16px 0;text-align:center}
+figure.svgfig svg{max-width:100%;height:auto;background:#0e1a30;border:1px solid var(--line);border-radius:12px}
+figure.svgfig figcaption{font-size:13px;color:var(--mut);margin-top:7px}
+.series-nav{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.series-nav .sn{flex:1 1 260px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;text-decoration:none;display:block}
+.series-nav .sn:hover{border-color:var(--acc)}
+.series-nav .sn span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+.series-nav .sn b{font-size:15.5px;color:var(--txt)}
+.series-nav .sn.next{text-align:right}
+.checklist{list-style:none;padding-left:2px}
+.checklist li{margin:5px 0}
+.checklist li::before{content:"☐ ";color:var(--acc)}
+@media (max-width:640px){.topnav a.nav-hide{display:none}header h1{font-size:23px}.step{gap:10px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><a class="brand" href="./">VPS 雷达<span class="live"><span class="pulse"></span>库存巡检中</span></a><nav class="topnav"><a class="nav-hide" href="cn2-gia.html">CN2 GIA 专题</a><a class="nav-hide" href="guide-buy-first-vps.html">教程与测评</a><a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">Telegram 频道</a></nav></div></div>
+<div class="wrap">
+<header>
+  <p class="note"><a href="./">← 返回全部套餐目录</a></p>
+  <h1>🔐 VPS 到手第一小时：安全初始化</h1>
+  <p class="sub">机器刚开通时是最脆弱的。这一小时按顺序做完八步：密钥登录、焊死密码大门、打开防火墙——每步都有命令和验收标准，跟着做不会锁死自己。</p>
+  <p class="note">披露：本文含推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
+  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
+  <p class="topics">教程系列：<a href="guide-buy-first-vps.html">① 选购全流程</a> · <a href="setup-first-hour.html">② 安全初始化</a> · <a href="setup-1panel.html">③ 1Panel 面板</a> · <a href="setup-docker-services.html">④ Docker 搭服务</a> · <a href="setup-wordpress.html">⑤ WordPress 建站</a> · <a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a> · <a href="guide-vps-benchmark.html">VPS 到手测评清单</a> · <a href="review-dmit.html">DMIT 选购测评</a> · <a href="review-bandwagonhost.html">搬瓦工选购测评</a></p>
+</header>
+<nav class="toc"><b>本文目录</b>
+<ol>
+<li><a href="#prep">开工前：把三样东西放在手边</a></li>
+<li><a href="#steps">八个步骤：从裸机到安全基线</a></li>
+<li><a href="#verify">收尾验证清单</a></li>
+<li><a href="#rescue">万一锁死了：救援通道</a></li>
+</ol>
+</nav>
+
+<section class="box">
+<h2 id="prep">开工前：把三样东西放在手边</h2>
+<p>上一篇《<a href="guide-buy-first-vps.html">新手第一次买 VPS 全流程</a>》讲完了选购和下单。这篇接上：机器已经开通，你手里有商家邮件里的三件套——<b>服务器 IP、SSH 端口（多为 22）、root 初始密码</b>。接下来一小时要做的事，是把这台裸机从「谁有密码谁能进」改造成「只有拿着你密钥的人能进、其余端口全关」的正常状态。公网上的服务器从开通第一分钟起就会被自动化机器人扫描爆破，这不是吓唬人：任何一台新开的机器，系统日志里几小时内就能看到成百上千次陌生 IP 的登录尝试。初始化拖得越久，裸奔的时间越长。</p>
+<p>本篇适用于 <b>Debian 12 与 Ubuntu 22.04 / 24.04</b>（本站目录里商家默认提供的两大主流系统）。命令都在两个地方执行，注意区分：标了「在服务器上」的命令，是 SSH 登录进去之后敲的；标了「在本地电脑上」的，是在你自己的 Windows / Mac 终端里敲的。搞混执行地点是新手最常见的卡点。另外准备一个记事本（或密码管理器），过程中产生的新密码、密钥口令都要当场记下来。</p>
+<figure class="svgfig">
+<svg width="1020" height="92" viewBox="0 0 1020 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="初始化流程示意图">
+<defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#6cb5ff"/></marker></defs>
+<g font-size="13.5" fill="#f4f8ff" text-anchor="middle">
+<rect x="5" y="22" width="118" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="64" y="50">① root 首登</text>
+<rect x="153" y="22" width="118" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="212" y="50">② 更新系统</text>
+<rect x="301" y="22" width="118" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="360" y="50">③ 建普通用户</text>
+<rect x="449" y="22" width="118" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="508" y="50">④ 上传密钥</text>
+<rect x="597" y="22" width="118" height="46" rx="9" fill="#182741" stroke="#ff7864"/><text x="656" y="50">⑤ 禁用密码</text>
+<rect x="745" y="22" width="118" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="804" y="50">⑥ 开防火墙</text>
+<rect x="893" y="22" width="118" height="46" rx="9" fill="#182741" stroke="#3a5a8c"/><text x="952" y="50">⑦ 时区主机名</text>
+</g>
+<g stroke="#6cb5ff" stroke-width="1.6">
+<line x1="125" y1="45" x2="149" y2="45" marker-end="url(#ar1)"/><line x1="273" y1="45" x2="297" y2="45" marker-end="url(#ar1)"/><line x1="421" y1="45" x2="445" y2="45" marker-end="url(#ar1)"/><line x1="569" y1="45" x2="593" y2="45" marker-end="url(#ar1)"/><line x1="717" y1="45" x2="741" y2="45" marker-end="url(#ar1)"/><line x1="865" y1="45" x2="889" y2="45" marker-end="url(#ar1)"/>
+</g>
+</svg>
+<figcaption>示意图：本篇的执行顺序。红框的第 ⑤ 步是全篇唯一有锁死风险的步骤，务必按文中顺序验证后再动手。</figcaption>
+</figure>
+</section>
+
+<section class="box">
+<h2 id="steps">八个步骤：从裸机到安全基线</h2>
+
+<div class="step"><div class="step-num">1</div><div class="step-body">
+<h3>用 root 首次登录</h3>
+<p>在本地电脑打开终端（Windows 用 PowerShell 或「终端」应用，Mac 用「终端」），执行：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">本地终端</span><button class="copy-btn" type="button">复制</button></div>
+<pre>ssh root@你的服务器IP</pre></div>
+<p>端口不是 22 时改成 <code>ssh -p 端口号 root@你的服务器IP</code>。第一次连接会问是否信任服务器指纹，输入 <code>yes</code>；随后输入邮件里的 root 初始密码。</p>
+<p class="expect">登录成功，提示符变成 <code>root@主机名:~#</code>。</p>
+<div class="tip tip-info"><p><b>小窍门：</b>输密码时屏幕完全不显示字符（连星号都没有），这是 SSH 的正常设计，盲打完直接回车即可，不要以为键盘失灵反复乱敲。</p></div>
+</div></div>
+
+<div class="step"><div class="step-num">2</div><div class="step-body">
+<h3>把系统更新到最新</h3>
+<p>商家镜像往往是几个月前的快照，带着一堆已知漏洞。在服务器上执行：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>apt update &amp;&amp; apt upgrade -y</pre></div>
+<p><code>apt update</code> 刷新软件源索引，<code>apt upgrade -y</code> 把已装软件全部升级。<code>&amp;&amp;</code> 表示前一条成功才执行后一条。整个过程几分钟，取决于镜像有多旧。如果输出里提示内核已更新（kernel upgraded），升级完执行一次 <code>reboot</code> 重启生效，断开后等半分钟再重新 SSH 登录。</p>
+<p class="expect"><code>apt update</code> 结尾显示软件包列表已是最新；<code>apt upgrade</code> 显示 <code>0 upgraded, 0 newly installed</code> 或升级完成后无报错。</p>
+<div class="tip tip-warn"><p><b>注意：</b>升级过程中不要关闭终端窗口、不要断网。中途强杀有可能把软件包管理器留在半配置状态，后续装什么都会报错。</p></div>
+</div></div>
+
+<div class="step"><div class="step-num">3</div><div class="step-body">
+<h3>新建普通用户，并给它 sudo</h3>
+<p>长期用 root 直接登录是坏习惯：root 权限无上限，手滑一条命令就能删掉系统，而且爆破机器人最爱盯的就是 root 账号。正确做法是建一个日常使用的普通用户，需要管理员权限时临时用 <code>sudo</code> 提权。用户名本文用 <code>deploy</code> 示范，你可以换成任何自己喜欢的名字：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器（root 身份）</span><button class="copy-btn" type="button">复制</button></div>
+<pre>adduser deploy
+usermod -aG sudo deploy</pre></div>
+<p><code>adduser</code> 会交互式地让你给新用户设密码（设一个和 root 不同的强密码，当场记进密码管理器），后面的姓名、电话等资料项全部直接回车跳过，最后问是否正确时输 <code>Y</code>。第二条命令把 <code>deploy</code> 加入 <code>sudo</code> 组，这样它就能用 sudo 执行管理员命令了（Debian / Ubuntu 的管理员组就叫 sudo）。</p>
+<p class="expect">执行 <code>id deploy</code>，输出的 groups 里能看到 <code>sudo</code>。</p>
+<p>验证一下新用户能用：新开一个本地终端窗口，用新用户登录并测试提权：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">本地终端 → 新开窗口测试</span><button class="copy-btn" type="button">复制</button></div>
+<pre>ssh deploy@你的服务器IP
+sudo whoami</pre></div>
+<p class="expect">第二条命令在输入 deploy 的密码后输出 <code>root</code>，说明 sudo 提权正常。</p>
+</div></div>
+
+<div class="step"><div class="step-num">4</div><div class="step-body">
+<h3>在本地生成密钥对，把公钥传上服务器</h3>
+<p>密钥登录的原理：一对钥匙，私钥留在你电脑上（相当于印章，谁有谁能进），公钥放到服务器上（相当于锁孔）。私钥文件绝不能外传、不能发给任何人。这一步全部在<b>本地电脑</b>执行：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">本地终端（Mac / Linux）</span><button class="copy-btn" type="button">复制</button></div>
+<pre>ssh-keygen -t ed25519 -C "my-vps"
+ssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@你的服务器IP</pre></div>
+<p><code>ssh-keygen</code> 会问保存路径（一路回车用默认的 <code>~/.ssh/id_ed25519</code>）和密钥口令 passphrase（<b>强烈建议设一个</b>：这样私钥文件就算被拷贝走，也还有一道口令保护）。第二条命令把公钥追加到服务器上 deploy 用户的授权列表里，执行时需要输入一次 deploy 的登录密码。</p>
+<p class="expect">输出 <code>Number of key(s) added: 1</code>；随后执行 <code>ssh deploy@你的服务器IP</code>，不再要求服务器密码（只会要求密钥口令，如果你设了的话）。</p>
+<div class="tip tip-info"><p><b>Windows 用户：</b>PowerShell 里同样可以 <code>ssh-keygen -t ed25519</code> 生成密钥，但没有 <code>ssh-copy-id</code> 命令，改用这一条把公钥送上去（在 PowerShell 里执行，会要求输入 deploy 的密码）：</p></div>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">本地 PowerShell（Windows）</span><button class="copy-btn" type="button">复制</button></div>
+<pre>type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh deploy@你的服务器IP "mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"</pre></div>
+<p>如果你是手动上传的公钥（或以后遇到密钥明明传了却登不上），多半是服务器端权限不对：<code>.ssh</code> 目录必须是 700、<code>authorized_keys</code> 文件必须是 600，所有权属于 deploy 用户，SSH 对权限的检查非常严格，多一分都不认。</p>
+</div></div>
+
+<div class="step"><div class="step-num">5</div><div class="step-body">
+<h3>先验证密钥能登，再做任何关闭动作</h3>
+<p>在动 SSH 配置之前，把当前状态验死：<b>保持现在这个已登录的窗口不要关</b>，另外新开两个终端窗口，分别测试密钥登录 deploy、以及用 deploy 提权：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">本地终端 → 新窗口</span><button class="copy-btn" type="button">复制</button></div>
+<pre>ssh deploy@你的服务器IP
+sudo -i</pre></div>
+<p class="expect">不输服务器密码就能登入；<code>sudo -i</code> 后提示符变成 <code>root@主机名:~#</code>，说明密钥 + 提权这条命脉是通的。</p>
+<div class="tip tip-danger"><p><b>危险：</b>这一步没通过之前，绝对不要进行下一步。先关密码登录、再发现密钥不好使，等于亲手把自己锁在服务器门外，只能走商家面板的救援流程。整个初始化过程中，「保留一个已登录的窗口」是保命习惯，配置改坏了还能从这个窗口改回来。</p></div>
+</div></div>
+
+<div class="step"><div class="step-num">6</div><div class="step-body">
+<h3>禁用密码登录与 root 直登</h3>
+<p>在服务器上（用第 5 步保留的窗口，或 deploy 的 sudo）编辑 SSH 服务配置：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>sudo nano /etc/ssh/sshd_config</pre></div>
+<p>找到并修改（没有就新增）这三行：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">sshd_config 里要确认的三行</span><button class="copy-btn" type="button">复制</button></div>
+<pre>PubkeyAuthentication yes
+PasswordAuthentication no
+PermitRootLogin no</pre></div>
+<p>含义：只认密钥、不认密码、root 不许直接远程登录（以后先以 deploy 登录再 sudo）。保存退出后，<b>先检查语法再重启服务</b>：</p>
+<p>多说一句 <code>PermitRootLogin</code> 的取舍：本文直接设为 <code>no</code>，是最干净的做法；如果你的某些自动化脚本暂时还依赖 root 密钥直连，有一个过渡档位 <code>prohibit-password</code>——root 只能用密钥登录、密码一律拒绝。过渡可以，别长期停在那儿：root 账号名是公开的，爆破机器人会把火力全倾在它身上，能不用就不用。反过来，<code>PasswordAuthentication no</code> 这一项没有过渡可言：只要还开着密码登录，机器人就会日夜不停地试，弱口令迟早被撞开，强口令也架不住你哪天在别处复用了同一个密码——关掉它，等于把这条攻击面整个拆掉。</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>sudo sshd -t
+sudo systemctl restart ssh</pre></div>
+<p><code>sshd -t</code> 没有任何输出就是语法正确；有报错就先改对再重启，千万别带着错误配置重启。重启后<b>仍然不要关旧窗口</b>，新开窗口做三项验收：① <code>ssh deploy@IP</code> 密钥能登；② 强制只用密码试一次，应该被拒；③ 确认生效配置和文件里写的一致：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">本地终端 + 服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>ssh -o PubkeyAuthentication=no deploy@你的服务器IP
+sudo sshd -T | grep -iE 'passwordauthentication|permitrootlogin'</pre></div>
+<p class="expect">第一条返回 <code>Permission denied (publickey)</code>（密码的大门已经焊死）；第二条输出 <code>passwordauthentication no</code> 与 <code>permitrootlogin no</code>。</p>
+<div class="tip tip-warn"><p><b>注意（Ubuntu 云镜像常见坑）：</b>部分 Ubuntu 镜像在 <code>/etc/ssh/sshd_config.d/50-cloud-init.conf</code> 里单独写了 <code>PasswordAuthentication yes</code>，而 sshd 对同一参数取「先读到的值」，这个目录里的文件优先级高于主配置——表现就是你明明改了主配置，密码照样能登。用上面的 <code>sshd -T</code> 一看便知；若中招，把那个文件里的这一行改成 no（或删掉该行）再重启 ssh。</p></div>
+</div></div>
+
+<div class="step"><div class="step-num">7</div><div class="step-body">
+<h3>打开防火墙：只放行你用得到的端口</h3>
+<p>Ubuntu / Debian 上最省事的防火墙工具是 ufw。先确认装没装，没装就装上；然后<b>先放行、再启用</b>，顺序反了会把自己关在外面：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>sudo apt install -y ufw
+sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status verbose</pre></div>
+<p>22 是 SSH，80 / 443 是后面建网站用的 HTTP / HTTPS。<code>ufw enable</code> 会提示「可能会中断现有 SSH 连接」，输入 <code>y</code> 确认——因为你已经先放行了 22，当前连接不会断。</p>
+<p class="expect"><code>ufw status verbose</code> 显示 <code>Status: active</code>，默认策略 Default 为 incoming deny，列表里有 22、80、443 三条 ALLOW 规则。</p>
+<div class="tip tip-danger"><p><b>危险：</b>如果你的商家给的 SSH 端口不是 22（开通邮件里写了别的端口），第一条放行命令必须写那个端口，写错了又抢先 <code>ufw enable</code>，SSH 立刻断联。以后每新增一个对外服务（比如后面教程里的面板端口），都记得回来补一条 <code>ufw allow 端口/tcp</code>。</p></div>
+</div></div>
+
+<div class="step"><div class="step-num">8</div><div class="step-body">
+<h3>时区与主机名：两个小设置，一次设好</h3>
+<p>服务器默认时区多为 UTC，日志时间戳和你本地时间对不上，排查问题时非常折磨人。改成北京时间，并顺手给机器起个能认出来的主机名：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>sudo timedatectl set-timezone Asia/Shanghai
+sudo hostnamectl set-hostname vps-la
+timedatectl
+hostnamectl</pre></div>
+<p class="expect"><code>timedatectl</code> 输出里 <code>Time zone: Asia/Shanghai (CST, +0800)</code>，且 Local time 与你本地时间一致；重新登录后提示符里的主机名变成新名字。</p>
+<p>主机名建议用「用途-机房」的规律命名（如 vps-la、blog-hk），以后机器多了，看到提示符就知道自己在哪台上，不容易在错的机器上敲命令。</p>
+</div></div>
+</section>
+
+<section class="box">
+<h2 id="verify">收尾验证清单</h2>
+<ul class="checklist">
+<li>新开窗口，<code>ssh deploy@IP</code> 只用密钥（或密钥口令）就能登录</li>
+<li>强制密码登录被拒，返回 Permission denied (publickey)</li>
+<li><code>sudo -i</code> 能正常提到 root</li>
+<li><code>sudo ufw status</code> 为 active，只放行了 22 / 80 / 443</li>
+<li><code>timedatectl</code> 时区为 Asia/Shanghai，时间正确</li>
+<li>新密码、密钥口令都已存进密码管理器；私钥文件只在本地电脑上</li>
+</ul>
+<p>六项全过，这台机器的安全基线就立住了。接下来两个方向：想图形化管理服务器、少敲命令，去下一篇装 1Panel 面板；想先验货，去《<a href="guide-vps-benchmark.html">VPS 到手必做的测评清单</a>》把规格和线路测一遍——退款窗口还在的话，先测再折腾。</p>
+</section>
+
+<section class="box">
+<h2 id="rescue">万一锁死了：救援通道</h2>
+<p>真把自己锁在门外也别慌，还有三条后路，按成本从低到高：一是<b>商家面板的网页控制台（VNC / Console）</b>，搬瓦工、DMIT 等商家后台都提供，它相当于直接坐在服务器跟前插显示器，不走 SSH，登进去把 <code>sshd_config</code> 改回来、重启 ssh 即可；二是在面板里<b>重置 root 密码</b>（但注意：密码登录已被你关掉时，光重置密码没用，还得配合控制台改配置）；三是<b>重装系统</b>，一切归零重来——所以初始化阶段先练手、别急着往上搬重要数据，就是这个道理。把这一节的存在记住，动手时胆子就能大一点，但第 5 步的验证顺序还是不能省。</p>
+</section>
+
+<nav class="series-nav">
+<a class="sn prev" href="guide-buy-first-vps.html"><span>← 上一篇 · 教程系列 ①</span><b>新手第一次买 VPS 全流程</b></a>
+<a class="sn next" href="setup-1panel.html"><span>下一篇 · 教程系列 ③ →</span><b>装 1Panel 面板：把服务器变成可视化后台</b></a>
+</nav>
+
+<footer>
+  <p><b>推广披露（AFF）：</b>本文出现的商家购买链接中，搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家为本站推广链接（链接含 aff 参数，rel="sponsored nofollow"）。通过链接购买我可能获得商家佣金，不增加你的价格；你也可以绕开本文链接、直接访问商家官网购买，价格与服务没有任何区别。本文提到的开源软件（1Panel、Docker、WordPress、Uptime Kuma、Vaultwarden、File Browser 等）与本站无推广关系，按官方文档引用。</p>
+  <p><b>数据口径：</b>本文涉及的价格、规格与库存来自本站对商家官方目录与订购页的自动巡检，最近一次巡检为 2026-12-29，库存状态（有货 / 缺货 / 待核查）为巡检快照、不是秒级实时，下单前请以商家页面为准。本文命令均引自 Debian / Ubuntu 与各项目官方文档的标准写法；文中标注「经验参考」的区间为行业通用经验，不是本站实测结果。</p>
+  <p>实时目录：<a href="./">全部套餐</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · 补货播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a></p>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.term').forEach(function(t){
+  var btn=t.querySelector('.copy-btn'),pre=t.querySelector('pre');
+  if(!btn||!pre)return;
+  function done(){btn.textContent='已复制';btn.classList.add('ok');setTimeout(function(){btn.textContent='复制';btn.classList.remove('ok');},1600);}
+  function fallback(){var ta=document.createElement('textarea');ta.value=pre.innerText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='复制失败';}document.body.removeChild(ta);}
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.innerText).then(done).catch(fallback);}else{fallback();}
+  });
+});
+</script>
+
+</body>
+</html>

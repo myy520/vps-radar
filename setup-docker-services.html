@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker 实战教程：Uptime Kuma、Vaultwarden、File Browser 三个自建服务 | VPS 雷达</title>
+<link rel="canonical" href="https://myy520.github.io/vps-radar/setup-docker-services.html">
+<meta name="description" content="Docker 与 Compose 实战：官方脚本安装 Docker，用 docker compose 部署 Uptime Kuma 网站监控、Vaultwarden 自建密码库（含 HTTPS 与关闭注册）、File Browser 私人网盘，每个案例给完整 compose、数据卷说明与访问验证。">
+<meta property="og:title" content="Docker 实战教程：Uptime Kuma、Vaultwarden、File Browser 三个自建服务 | VPS 雷达">
+<meta property="og:description" content="Docker 与 Compose 实战：官方脚本安装 Docker，用 docker compose 部署 Uptime Kuma 网站监控、Vaultwarden 自建密码库（含 HTTPS 与关闭注册）、File Browser 私人网盘，每个案例给完整 compose、数据卷说明与访问验证。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://myy520.github.io/vps-radar/setup-docker-services.html">
+<meta property="og:site_name" content="VPS 雷达">
+<style>
+:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454;--out:#ff9d8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.7}
+a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1200px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:17px;font-weight:700;color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand:visited{color:var(--txt)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:var(--mut)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 8px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+.topnav{display:flex;gap:20px;font-size:14px}
+.topnav a{text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:28px;margin:8px 0 4px;line-height:1.35}
+header .sub{color:var(--mut);margin:0 0 6px;font-size:15.5px}
+.note{color:var(--mut);font-size:13px}
+.topics{font-size:13px;color:var(--mut);margin:10px 0}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0}
+section.box h2{margin-top:0;font-size:20px}
+section.box h3{margin-bottom:4px;font-size:16px}
+section.box p,section.box li{color:#c6d3e6;font-size:15px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#0a1526;padding:1px 5px;border-radius:4px;font-size:13px;color:#dbe7fa}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;color:#c6d3e6}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#0e1a30;color:var(--txt)}
+.btn{display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px;margin:6px 8px 6px 0}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+/* ===== 教程组件 ===== */
+.toc{background:#0e1a30;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0}
+.toc b{font-size:15px}
+.toc ol{margin:8px 0 2px;padding-left:22px;color:#c6d3e6;font-size:14.5px}
+.toc li{margin:3px 0}
+.step{display:flex;gap:14px;margin:20px 0}
+.step-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#5aa2ff,#3b82f6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step-body{flex:1;min-width:0}
+.step-body h3{margin:0 0 6px;font-size:16.5px;color:var(--txt)}
+.step-body p{margin:6px 0}
+.expect{font-size:13.5px;color:var(--ok);background:rgba(62,207,142,.08);border-left:3px solid var(--ok);padding:6px 10px;border-radius:0 8px 8px 0}
+.expect::before{content:"✔ 预期结果：";font-weight:600}
+.term{background:#0a1526;border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:6px;background:#0e1a30;padding:7px 12px;border-bottom:1px solid var(--line)}
+.tdot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+.term-title{font-size:12px;color:var(--mut);margin-left:8px}
+.copy-btn{margin-left:auto;background:#182741;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:3px 12px;font-size:12.5px;cursor:pointer}
+.copy-btn:hover{border-color:var(--acc);color:#9fd0ff}
+.copy-btn.ok{color:var(--ok);border-color:var(--ok)}
+.term pre{margin:0;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.6;color:#dbe7fa;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tip{border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14.5px;color:#dbe7fa;border:1px solid}
+.tip p{margin:4px 0;color:#dbe7fa;font-size:14.5px}
+.tip-warn{background:rgba(255,180,84,.10);border-color:rgba(255,180,84,.55)}
+.tip-warn b{color:var(--warn)}
+.tip-danger{background:rgba(255,120,100,.10);border-color:rgba(255,120,100,.55)}
+.tip-danger b{color:var(--out)}
+.tip-info{background:rgba(108,179,255,.10);border-color:rgba(108,179,255,.5)}
+.tip-info b{color:var(--acc)}
+figure.svgfig{margin:16px 0;text-align:center}
+figure.svgfig svg{max-width:100%;height:auto;background:#0e1a30;border:1px solid var(--line);border-radius:12px}
+figure.svgfig figcaption{font-size:13px;color:var(--mut);margin-top:7px}
+.series-nav{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.series-nav .sn{flex:1 1 260px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;text-decoration:none;display:block}
+.series-nav .sn:hover{border-color:var(--acc)}
+.series-nav .sn span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+.series-nav .sn b{font-size:15.5px;color:var(--txt)}
+.series-nav .sn.next{text-align:right}
+.checklist{list-style:none;padding-left:2px}
+.checklist li{margin:5px 0}
+.checklist li::before{content:"☐ ";color:var(--acc)}
+@media (max-width:640px){.topnav a.nav-hide{display:none}header h1{font-size:23px}.step{gap:10px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><a class="brand" href="./">VPS 雷达<span class="live"><span class="pulse"></span>库存巡检中</span></a><nav class="topnav"><a class="nav-hide" href="cn2-gia.html">CN2 GIA 专题</a><a class="nav-hide" href="guide-buy-first-vps.html">教程与测评</a><a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">Telegram 频道</a></nav></div></div>
+<div class="wrap">
+<header>
+  <p class="note"><a href="./">← 返回全部套餐目录</a></p>
+  <h1>🐳 Docker 实战：给自己搭三个实用服务</h1>
+  <p class="sub">监控、密码库、网盘——三个装完立刻用得上的服务，全部用 Docker Compose 部署。每步给完整配置文件和验证方法，顺带把 Docker 基本功练齐。</p>
+  <p class="note">披露：本文含推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
+  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
+  <p class="topics">教程系列：<a href="guide-buy-first-vps.html">① 选购全流程</a> · <a href="setup-first-hour.html">② 安全初始化</a> · <a href="setup-1panel.html">③ 1Panel 面板</a> · <a href="setup-docker-services.html">④ Docker 搭服务</a> · <a href="setup-wordpress.html">⑤ WordPress 建站</a> · <a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a> · <a href="guide-vps-benchmark.html">VPS 到手测评清单</a> · <a href="review-dmit.html">DMIT 选购测评</a> · <a href="review-bandwagonhost.html">搬瓦工选购测评</a></p>
+</header>
+<nav class="toc"><b>本文目录</b>
+<ol>
+<li><a href="#install">第一步：装好 Docker 与 Compose</a></li>
+<li><a href="#rules">动手前先立三条规矩</a></li>
+<li><a href="#kuma">案例一：Uptime Kuma 监控自己的站</a></li>
+<li><a href="#vault">案例二：Vaultwarden 自建密码库</a></li>
+<li><a href="#filebrowser">案例三：File Browser 私人网盘</a></li>
+<li><a href="#ops">日常运维：更新、备份与端口安全</a></li>
+</ol>
+</nav>
+
+<section class="box">
+<h2>为什么用 Docker 搭服务</h2>
+<p>上一篇装 1Panel 时，脚本已经顺带把 Docker 装上了（没装过面板的，这一篇第一步会补上）。Docker 的价值一句话：<b>每个服务连同它的运行环境一起打包成容器</b>，装的时候一条命令拉起来，卸的时候删容器删数据卷就干净了，不会像传统安装那样把依赖撒得满系统都是，也不会出现「A 软件要旧版库、B 软件要新版库」的打架。对个人玩家还有一个隐藏好处：整套服务的定义就写在一个 <code>docker-compose.yml</code> 文件里，哪天换服务器，把这个文件和数据卷拷过去重新拉起，服务就整体搬完家了。</p>
+<p>本篇挑三个「装完立刻用得上」的真实服务练手：<b>Uptime Kuma</b> 帮你 7×24 盯着自己的网站和服务器，挂了立刻发通知；<b>Vaultwarden</b> 是自托管的密码库，Bitwarden 官方客户端可以直接连；<b>File Browser</b> 给你一个网页版私人网盘，随时随地取文件。三个都装完，你对 Docker 的基本功（写 compose、起停、看日志、管数据卷）也就齐了。</p>
+<figure class="svgfig">
+<svg width="920" height="230" viewBox="0 0 920 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Docker 部署结构示意图">
+<rect x="15" y="15" width="890" height="200" rx="14" fill="none" stroke="#3a5a8c"/>
+<text x="35" y="42" fill="#f4f8ff" font-size="14.5" font-weight="bold">你的 VPS（宿主机）</text>
+<rect x="35" y="58" width="850" height="56" rx="10" fill="#182741" stroke="#6cb5ff"/>
+<text x="460" y="82" text-anchor="middle" fill="#f4f8ff" font-size="14">Docker 引擎（统一管理所有容器）</text>
+<text x="460" y="102" text-anchor="middle" fill="#c9d9f2" font-size="12">docker compose up -d 一条命令拉起整套服务</text>
+<rect x="35" y="130" width="262" height="66" rx="10" fill="#182741" stroke="#3a5a8c"/>
+<text x="166" y="156" text-anchor="middle" fill="#f4f8ff" font-size="13.5">容器：Uptime Kuma</text>
+<text x="166" y="176" text-anchor="middle" fill="#c9d9f2" font-size="12">端口 3001 · 数据卷 kuma-data</text>
+<rect x="329" y="130" width="262" height="66" rx="10" fill="#182741" stroke="#3a5a8c"/>
+<text x="460" y="156" text-anchor="middle" fill="#f4f8ff" font-size="13.5">容器：Vaultwarden</text>
+<text x="460" y="176" text-anchor="middle" fill="#c9d9f2" font-size="12">端口 8080 · 数据目录 vw-data</text>
+<rect x="623" y="130" width="262" height="66" rx="10" fill="#182741" stroke="#3a5a8c"/>
+<text x="754" y="156" text-anchor="middle" fill="#f4f8ff" font-size="13.5">容器：File Browser</text>
+<text x="754" y="176" text-anchor="middle" fill="#c9d9f2" font-size="12">端口 8082 · 挂载你的文件目录</text>
+</svg>
+<figcaption>示意图：三个服务各自跑在独立容器里，互不干扰；数据都存在容器外的数据卷 / 目录中，删容器不丢数据。</figcaption>
+</figure>
+</section>
+
+<section class="box">
+<h2 id="install">第一步：装好 Docker 与 Compose</h2>
+<div class="step"><div class="step-num">1</div><div class="step-body">
+<h3>用 Docker 官方脚本安装</h3>
+<p>Docker 官方提供了一个便捷安装脚本，这是官方文档里给 Debian / Ubuntu 的标准装法之一（另一个是手动配置 apt 仓库，步骤多，新手先用脚本）：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh</pre></div>
+<p>装完把你的日常用户加入 docker 组，这样不用每条命令都加 sudo（装过 1Panel 且 Docker 已就绪的，跳过脚本、只做这一步的后半段即可）：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>sudo usermod -aG docker $USER
+docker --version
+docker compose version</pre></div>
+<p class="expect">后两条分别输出 Docker 与 Docker Compose 的版本号（如 <code>Docker version 2x.x</code>、<code>Docker Compose version v2.x</code>）。注意加组后要<b>退出 SSH 重新登录</b>才生效。</p>
+<div class="tip tip-warn"><p><b>注意：</b>docker 组的权限约等于 root（能启动容器的人就能挂载整个磁盘）。这也是上一篇为什么先建普通用户、关掉 root 直登——给日常用户加 docker 组是便利与安全的折中，前提是这台机器只有你一个人用。</p></div>
+</div></div>
+</section>
+
+<section class="box">
+<h2 id="rules">动手前先立三条规矩</h2>
+<p><b>规矩一：一个服务一个目录。</b>统一放在 <code>~/services/</code> 下，每个服务一个子目录，目录里只放它的 <code>docker-compose.yml</code> 和它自己的数据。以后找配置、做备份都按这个结构走，不会乱。</p>
+<p><b>规矩二：数据必须落在容器外。</b>容器本身是「一次性」的，删掉重建是家常便饭；数据要写在 compose 里声明的<b>数据卷（volume）</b>或<b>绑定目录</b>里，这两处都在容器之外，删容器不丢数据。本篇每个案例都会把数据落点写清楚，备份时拷的就是它们。</p>
+<p><b>规矩三：四条命令走天下。</b>在服务的目录里：<code>docker compose up -d</code> 后台启动、<code>docker compose ps</code> 看状态、<code>docker compose logs -f</code> 看日志（排障全靠它）、<code>docker compose down</code> 停止并删容器（不删数据卷）。先把这四条记住，后面每个案例都是这个节奏。</p>
+</section>
+
+<section class="box">
+<h2 id="kuma">案例一：Uptime Kuma——监控自己的站</h2>
+<p>Uptime Kuma 是一个自托管的监控面板：你把自己在乎的网址、端口、服务器填进去，它每隔几十秒探活一次，挂了就通过邮件、Telegram 等渠道喊你。自己的博客、面板、甚至商家主页都可以盯，服务器半夜挂掉不用等访客来告诉你。</p>
+<div class="step"><div class="step-num">1</div><div class="step-body">
+<h3>写 compose 并启动</h3>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>mkdir -p ~/services/uptime-kuma &amp;&amp; cd ~/services/uptime-kuma
+nano docker-compose.yml</pre></div>
+<p>把下面这份官方示例改写的 compose 粘进去保存（镜像名 <code>louislam/uptime-kuma:1</code> 是项目官方仓库的发布镜像）：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">docker-compose.yml</span><button class="copy-btn" type="button">复制</button></div>
+<pre>services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - kuma-data:/app/data
+
+volumes:
+  kuma-data:</pre></div>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>docker compose up -d
+docker compose ps</pre></div>
+<p class="expect"><code>docker compose ps</code> 显示 uptime-kuma 状态为 Up，端口映射 <code>0.0.0.0:3001-&gt;3001/tcp</code>。</p>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-body">
+<h3>放行端口、建管理员、加第一个监控项</h3>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>sudo ufw allow 3001/tcp</pre></div>
+<p>浏览器打开 <code>http://你的服务器IP:3001</code>，第一次访问会让你创建管理员账号（强密码，别偷懒）。建好后点「添加监控项」：类型选 HTTP(s)，地址填你自己的网站或本站目录页 <code>https://myy520.github.io/vps-radar/</code> 都行，心跳间隔默认 60 秒。再到设置里绑一个通知渠道（Telegram 机器人或邮件），点测试确认能收到消息。</p>
+<p class="expect">监控项状态变绿显示正常，响应时间曲线开始有数据；手动把监控地址改错一次，能收到故障通知，说明告警链路是通的。</p>
+<div class="tip tip-info"><p><b>小窍门：</b>监控有个天生的盲区——监控程序和被监控的机器在同一台服务器上时，整机宕机它自己也喊不出来。所以 Uptime Kuma 更适合盯「服务级」故障（网站打不开、证书过期、某个容器挂了）；整机存活可以再让它顺带 ping 另一台机器对照，或用商家面板的状态页交叉确认。</p></div>
+</div></div>
+</section>
+
+<section class="box">
+<h2 id="vault">案例二：Vaultwarden——自建密码库</h2>
+<p>Vaultwarden 是用 Rust 重写的轻量版 Bitwarden 服务端，和官方全套客户端（手机 App、浏览器插件、桌面端）完全兼容。密码这种最核心的数据，放在自己服务器上、由自己备份，是很多 VPS 玩家搭的第一个「正经服务」。它对资源要求极低，老机器也能跑。</p>
+<div class="step"><div class="step-num">1</div><div class="step-body">
+<h3>写 compose 并启动</h3>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>mkdir -p ~/services/vaultwarden &amp;&amp; cd ~/services/vaultwarden
+nano docker-compose.yml</pre></div>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">docker-compose.yml</span><button class="copy-btn" type="button">复制</button></div>
+<pre>services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vault.你的域名"
+    volumes:
+      - ./vw-data:/data
+    ports:
+      - "8080:80"</pre></div>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>docker compose up -d
+sudo ufw allow 8080/tcp</pre></div>
+<p><code>DOMAIN</code> 填你准备给密码库用的域名（下一步要给它配 HTTPS 反向代理）；<code>./vw-data</code> 是数据落点：数据库、附件、密钥文件全在这个目录里，备份时整个拷走即可。</p>
+<p class="expect"><code>docker compose ps</code> 显示 vaultwarden 为 Up；<code>curl http://127.0.0.1:8080/alive</code> 返回一个时间戳 JSON，说明服务活着。</p>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-body">
+<h3>配 HTTPS，再注册第一个账号</h3>
+<p>顺序不能反：<b>先给它套上域名和 HTTPS，再注册</b>。原因在下面的危险提示里。套 HTTPS 最省事的路径是用上一篇的 1Panel：在「网站」里新建一个反向代理站点，绑 <code>vault.你的域名</code>，代理目标填 <code>http://127.0.0.1:8080</code>，再按面板的证书流程申请 Let's Encrypt 证书（域名解析记得先指到这台机）。完成后浏览器打开 <code>https://vault.你的域名</code> 就能看到 Bitwarden 的网页版登录页。</p>
+<div class="tip tip-danger"><p><b>危险：</b>Vaultwarden 的网页端<b>必须</b>在 HTTPS（或 localhost）环境下才能注册和登录——浏览器的加密接口只对安全上下文开放，用 http 裸 IP 打开页面，点注册只会报错。另外两个生死攸关的点：① <b>主密码</b>是你所有密码的最后一道锁，必须是没在任何地方用过的强密码，并开启两步验证；主密码忘了，库里的数据没有任何人能帮你恢复（包括你自己）。② <code>vw-data</code> 里的 <code>rsa_key.pem</code> 等文件丢了，所有已登录的客户端令牌会失效，所以备份必须包含整个数据目录。</p></div>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-body">
+<h3>注册完立刻关掉公开注册</h3>
+<p>自己的账号注册成功后，第一件事就是把注册入口焊死，不然全网的机器人会来你这儿开小号。在 compose 的 <code>environment</code> 下加一行再重启：</p>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">docker-compose.yml 增改一行</span><button class="copy-btn" type="button">复制</button></div>
+<pre>      SIGNUPS_ALLOWED: "false"</pre></div>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>docker compose up -d</pre></div>
+<p class="expect">重新打开注册页提交会提示注册已关闭；已注册的账号登录不受影响。</p>
+<p>之后在手机和浏览器上装 Bitwarden 官方客户端，登录界面里把服务器地址改成你的 <code>https://vault.你的域名</code>（自托管选项），就能像用官方服务一样同步了。可选进阶：官方 Wiki 还提供了 <code>ADMIN_TOKEN</code> 管理后台（地址 <code>/admin</code>），能集中管理用户与邀请；开启时务必按 Wiki 的说明把令牌做哈希后再写入配置，不要用明文短口令。</p>
+</div></div>
+</section>
+
+<section class="box">
+<h2 id="filebrowser">案例三：File Browser——私人网盘</h2>
+<p>File Browser 是个单文件级的轻量网盘程序：把一个目录共享成网页版文件管理器，上传、下载、在线预览、生成分享链接都齐了。临时在手机和电脑之间倒文件、给朋友发个大文件，比来回插 U 盘顺手得多。</p>
+<div class="step"><div class="step-num">1</div><div class="step-body">
+<h3>写 compose 并启动</h3>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>mkdir -p ~/services/filebrowser/files
+cd ~/services/filebrowser
+nano docker-compose.yml</pre></div>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">docker-compose.yml</span><button class="copy-btn" type="button">复制</button></div>
+<pre>services:
+  filebrowser:
+    image: filebrowser/filebrowser
+    container_name: filebrowser
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    volumes:
+      - ./files:/srv
+      - fb-config:/config
+      - fb-db:/database
+
+volumes:
+  fb-config:
+  fb-db:</pre></div>
+<div class="term"><div class="term-bar"><span class="tdot d1"></span><span class="tdot d2"></span><span class="tdot d3"></span><span class="term-title">服务器</span><button class="copy-btn" type="button">复制</button></div>
+<pre>docker compose up -d
+docker compose logs filebrowser
+sudo ufw allow 8082/tcp</pre></div>
+<p><code>/srv</code> 是网盘的根目录，对应宿主机上的 <code>./files</code>——你放进去的文件就是网盘里能看到的文件；配置和用户数据库放在另外两个数据卷里。<b>首次启动的管理员密码看日志</b>：新版本会在日志里打印生成的初始密码（旧版本默认账号密码都是 admin），以你拉到的镜像版本日志输出为准。</p>
+<p class="expect">浏览器打开 <code>http://你的服务器IP:8082</code> 能看到登录页，用日志里的初始凭据能登进去。</p>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-body">
+<h3>登录后三件事</h3>
+<p><b>第一，立刻改管理员密码</b>（设置 → 个人资料），初始密码在日志里躺着，等于半公开。<b>第二，理解作用域</b>：每个用户能看到的范围以 <code>/srv</code> 为根，不要把系统目录、更不要把其他服务的数据库目录挂进来当共享盘。<b>第三，长期使用就上 HTTPS</b>：和 Vaultwarden 一样，用 1Panel 反代绑个域名加证书，登录凭据和文件传输才有加密。</p>
+<div class="tip tip-warn"><p><b>注意：</b>网盘本质上是把你的一部分磁盘开到公网上。弱密码的网盘是机器人爆破的重点目标之一：强密码、不给陌生人开账号、分享链接设过期时间，这三条做到，风险就可控。重要文件在网盘里放的只能算「副本」，原件请另存。</p></div>
+</div></div>
+</section>
+
+<section class="box">
+<h2 id="ops">日常运维：更新、备份与端口安全</h2>
+<p><b>更新服务</b>：在服务目录里执行 <code>docker compose pull &amp;&amp; docker compose up -d</code>，就会拉新镜像并用新容器替换旧的，数据在卷里不受影响。更新前先备份数据目录，更新后 <code>docker compose ps</code> 和打开页面各验一次。<b>备份</b>：要备份的是三样东西——每个服务的 <code>docker-compose.yml</code>、绑定目录（如 <code>vw-data</code>、<code>files</code>）、命名卷（用 <code>docker volume ls</code> 能列出来，备份时把卷对应的数据导出或整目录打包）。图省事可以直接用 1Panel 的计划任务，每周把 <code>~/services</code> 整个打包一次。<b>端口安全</b>：本篇为了讲解直观，把 3001 / 8080 / 8082 直接对公网放行了；更稳妥的做法是让管理类页面只走反向代理：把 compose 里的端口改成 <code>"127.0.0.1:3001:3001"</code> 这种只绑本机的写法，外界只能经带 HTTPS 和域名的反代进来，ufw 里对应的直连放行也可以撤掉。三个案例都适用这条改造，建议在熟悉流程后逐个换掉。</p>
+<p><b>磁盘别被日志和旧镜像吃光</b>：小硬盘机器最常见的「突然满了」，元凶多半是容器日志无限增长和历次更新留下的旧镜像。养成两个习惯：隔段时间跑一次 <code>docker system df</code> 看 Docker 占了多少、都是什么占的；确认无用后再清理悬空镜像（<code>docker image prune</code>，执行前它会列出要删什么，看清楚再确认）。正在运行的容器和数据卷不会被这类清理误伤，但「先看清单、再动手」这个顺序不要省。日志方面，如果某个服务特别能写日志，优先在应用自身设置里调低日志级别，而不是粗暴地删日志文件。</p>
+<p>到这里，你手里已经有监控、有密码库、有网盘了。最后一篇，我们把最经典的用途落地：用这台 VPS 建一个真正属于自己的网站。</p>
+</section>
+
+<nav class="series-nav">
+<a class="sn prev" href="setup-1panel.html"><span>← 上一篇 · 教程系列 ③</span><b>装 1Panel 面板：把服务器变成可视化后台</b></a>
+<a class="sn next" href="setup-wordpress.html"><span>下一篇 · 教程系列 ⑤ →</span><b>用 VPS 建自己的网站（WordPress）</b></a>
+</nav>
+
+<footer>
+  <p><b>推广披露（AFF）：</b>本文出现的商家购买链接中，搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家为本站推广链接（链接含 aff 参数，rel="sponsored nofollow"）。通过链接购买我可能获得商家佣金，不增加你的价格；你也可以绕开本文链接、直接访问商家官网购买，价格与服务没有任何区别。本文提到的开源软件（1Panel、Docker、WordPress、Uptime Kuma、Vaultwarden、File Browser 等）与本站无推广关系，按官方文档引用。</p>
+  <p><b>数据口径：</b>本文涉及的价格、规格与库存来自本站对商家官方目录与订购页的自动巡检，最近一次巡检为 2026-12-29，库存状态（有货 / 缺货 / 待核查）为巡检快照、不是秒级实时，下单前请以商家页面为准。本文命令均引自 Debian / Ubuntu 与各项目官方文档的标准写法；文中标注「经验参考」的区间为行业通用经验，不是本站实测结果。</p>
+  <p>实时目录：<a href="./">全部套餐</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · 补货播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a></p>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.term').forEach(function(t){
+  var btn=t.querySelector('.copy-btn'),pre=t.querySelector('pre');
+  if(!btn||!pre)return;
+  function done(){btn.textContent='已复制';btn.classList.add('ok');setTimeout(function(){btn.textContent='复制';btn.classList.remove('ok');},1600);}
+  function fallback(){var ta=document.createElement('textarea');ta.value=pre.innerText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='复制失败';}document.body.removeChild(ta);}
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.innerText).then(done).catch(fallback);}else{fallback();}
+  });
+});
+</script>
+
+</body>
+</html>
