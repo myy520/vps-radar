@@ -42,8 +42,9 @@ footer a{color:var(--acc)}
 <div class="wrap">
 <header>
   <h1>📡 VPS 雷达</h1>
-  <p class="sub">可筛选的 VPS 套餐目录：只收录我们逐条核查过的套餐，价格与状态均为快照，不搞实时假数据。</p>
-  <p class="meta">最后核查日期：2026-12-29 · 共 7 条套餐 / 4 家商家</p>
+  <p class="sub">可筛选的 VPS 套餐目录：只收录我们逐条核查过的套餐，库存由脚本每小时自动巡检商家公开页更新，不搞假数据。</p>
+  <p class="meta">共 7 条套餐 / 4 家商家</p>
+  <p class="meta" id="updated">最后更新：2026-12-29（静态快照） · 每小时自动巡检，库存为巡检快照、以商家页为准</p>
   <p class="note">披露：本页按钮含四家推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
 </header>
 
@@ -90,7 +91,7 @@ footer a{color:var(--acc)}
 
 <footer>
   <p><b>推广披露（AFF）：</b>本页含搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家推广链接，均标注 AFF 并加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页为核查快照，不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。不保证任何套餐有货或适合你。</p>
-  <p><b>数据口径：</b>本页价格与状态为 2026-12-29 对商家公开页面的核查快照，不是实时库存；年价换算仅用于排序，实际付款以商家页面标示的原价与周期为准。下单前请到商家页面再次确认。</p>
+  <p><b>数据口径：</b>本页价格与状态由脚本每小时自动巡检商家公开页面生成，是巡检快照、不是秒级实时库存；年价换算仅用于排序，实际付款以商家页面标示的原价与周期为准。下单前请到商家页面再次确认。</p>
   <p>库存与价格变化播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a> · 项目仓库 <a href="https://github.com/myy520/vps-radar" target="_blank" rel="noopener">GitHub</a></p>
   <p>最后更新：2026-12-29</p>
 </footer>
@@ -158,7 +159,7 @@ function render(){
       '<span class="vendor">' + esc(p.vendorName) + '</span>' +
       '<h2>' + esc(p.name) + '</h2>' +
       '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
-      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b><br>状态：<span class="' + badgeCls + '">' + esc(p.statusName) + '</span><br>' + SNAPSHOT + '</div>' +
+      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b><br>状态：<span class="' + badgeCls + '">' + esc(p.statusName) + '</span>' + stockLine(p) + '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : SNAPSHOT) + '</div>' +
       '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
       '</article>';
   }).join('');
@@ -168,8 +169,26 @@ function render(){
 }
 Object.keys(sel).forEach(function(k){ sel[k].addEventListener('change', render); });
 window.addEventListener('hashchange', function(){ applyHash(); render(); });
+function stockLine(p){
+  if (!p.stock) return '';
+  var label = p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '库存未核实');
+  var cls = p.stock === 'in_stock' ? 'badge' : 'badge warn';
+  return '<br>巡检库存：<span class="' + cls + '">' + label + '</span>';
+}
 applyHash();
 render();
+fetch('plans.json', {cache: 'no-store'}).then(function(r){
+  if (!r.ok) throw new Error('plans.json ' + r.status);
+  return r.json();
+}).then(function(data){
+  if (data && data.plans && data.plans.length){
+    PLANS = data.plans;
+    var u = document.getElementById('updated');
+    if (u && data.generated_at) u.textContent = '最后更新：' + data.generated_at + ' · 每小时自动巡检，库存为巡检快照、以商家页为准';
+    applyHash();
+    render();
+  }
+}).catch(function(){ /* fetch 失败：保留内嵌快照数据 */ });
 </script>
 </body>
 </html>
