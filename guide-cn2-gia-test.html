@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CN2 GIA、CN2 GT、普通 163 怎么分辨：回程路由自测方法 | VPS 雷达</title>
+<meta name="description" content="CN2 GIA、CN2 GT 与普通 163 的区别一次讲清：用 mtr/traceroute 看回程路由里的 59.43 与 202.97 节点判断线路真伪，为什么必须在晚高峰 20:00–23:00 测，ping 与测速的正确读法。">
+<meta property="og:title" content="CN2 GIA、CN2 GT、普通 163 怎么分辨：回程路由自测方法 | VPS 雷达">
+<meta property="og:description" content="CN2 GIA、CN2 GT 与普通 163 的区别一次讲清：用 mtr/traceroute 看回程路由里的 59.43 与 202.97 节点判断线路真伪，为什么必须在晚高峰 20:00–23:00 测，ping 与测速的正确读法。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://myy520.github.io/vps-radar/guide-cn2-gia-test.html">
+<meta property="og:site_name" content="VPS 雷达">
+<style>
+:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--acc)}
+header h1{font-size:28px;margin:8px 0 4px}
+header .sub{color:var(--mut);margin:0 0 6px}
+.note{color:var(--mut);font-size:13px}
+.topics{font-size:13px;color:var(--mut);margin:10px 0}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0}
+section.box h2{margin-top:0;font-size:20px}
+section.box h3{margin-bottom:4px;font-size:16px}
+section.box p,section.box li{color:#c6d3e6;font-size:15px}
+pre{background:#0a1526;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.55;color:#dbe7fa}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#0a1526;padding:1px 5px;border-radius:4px;font-size:13px;color:#dbe7fa}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;color:#c6d3e6}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#0e1a30;color:var(--txt)}
+.btn{display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px;margin:6px 8px 6px 0}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note"><a href="./">← 返回全部套餐目录</a></p>
+  <h1>🔍 CN2 GIA / GT / 普通163 怎么分辨</h1>
+  <p class="sub">不看商家嘴，看路由节点：教你亲手测回程，59.43.* 与 202.97.* 一眼分清 GIA、GT 和普通 163。</p>
+  <p class="note">披露：本文含推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
+  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
+  <p class="topics">教程与测评：<a href="guide-buy-first-vps.html">新手买 VPS 全流程</a> · <a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a> · <a href="guide-vps-benchmark.html">VPS 到手测评清单</a> · <a href="review-dmit.html">DMIT 选购测评</a> · <a href="review-bandwagonhost.html">搬瓦工选购测评</a></p>
+</header>
+
+<section class="box">
+<h2>一句话先说清三者区别</h2>
+<p>163、CN2 GT、CN2 GIA 都是中国电信的网络，只是档次不同。普通 163 是电信的公众互联网骨干（AS4134），承载了绝大多数普通流量，便宜、容量大，但晚高峰国际出口拥堵是常态。CN2 是电信的下一代承载网（AS4809），定位高端，节点 IP 以 59.43 开头；其中 GT（Global Transit）是 CN2 的入门档：国内段仍走 163，只在国际段接入 CN2；GIA（Global Internet Access）是 CN2 的最高档，去程和回程全程走 CN2，容量小、价格高，晚高峰表现也是三者里最稳的。一句话总结：163 是经济舱，GT 是超级经济舱，GIA 是商务舱——票价差几倍，坐的不是同一架飞机。</p>
+</section>
+
+<section class="box">
+<h2>为什么重点看「回程」</h2>
+<p>你访问 VPS 时，请求数据走「去程」，网页内容、文件下载走「回程」，而回程的数据量通常是去程的几倍到几十倍，所以体感速度主要由回程决定。商家宣传时爱写「CN2 线路」「双向 CN2」这类模糊话术，有的只在去程走 CN2、回程绕普通线路，有的去回程都只在省级出口混一段。判断一台机器的线路成色，核心就是自己测回程路由，而不是看商品标题。本站的 <a href="cn2-gia.html">CN2 GIA 专题</a>收录了各家标注 GIA 的套餐，但标注归标注，买之前仍建议按本文方法亲手验证。</p>
+</section>
+
+<section class="box">
+<h2>自测方法：在 VPS 上看回程路由</h2>
+<p>最可靠的办法是登录 VPS，从服务器往你本地宽带的方向打一条路由跟踪。目标 IP 用你自己宽带的公网 IP（在本地打开任意「IP 查询」页面就能看到），或者用你所在城市运营商的公开测速节点 IP。先装工具，再运行：</p>
+<pre>apt install -y mtr-tiny traceroute
+mtr -rwzbc 100 你的目标IP</pre>
+<p>mtr 会跑 100 个探测包，给出每一跳的 IP、丢包率和延迟。看回程路径时只抓一个重点：<b>路径里出现的骨干网节点 IP 是 59.43.* 还是 202.97.*</b>。59.43.* 是 CN2 的节点段，202.97.* 是普通 163 的节点段，据此判断：</p>
+<table>
+<tr><th>回程路径特征</th><th>大概率的线路类型</th></tr>
+<tr><td>从第一跳骨干节点开始全程 59.43.*，直到进入你本地运营商</td><td>CN2 GIA</td></tr>
+<tr><td>前段是 202.97.*（省内/国内段走 163），出国段换成 59.43.*</td><td>CN2 GT</td></tr>
+<tr><td>全程 202.97.*，没有任何 59.43.* 节点</td><td>普通 163</td></tr>
+</table>
+<p>没有 VPS 在手、还在选购阶段时，就用商家提供的测试 IP 反过来测去程：在本地 Windows 用 <code>tracert 测试IP</code>、Mac 用 <code>traceroute 测试IP</code>，同样看路径中 59.43.* 出现的位置和比例。去程结果只能作参考，因为去回程可能不对称，最终仍以到手后在机器上测的回程为准。联通用户可以顺带留意路径是否出现 218.105.*（联通 A 网）或 9929 的相关节点，移动用户留意是否直连 CMI 香港入口——原理相同：先认节点段，再谈线路名。</p>
+</section>
+
+<section class="box">
+<h2>测试时间：不在晚高峰测，等于没测</h2>
+<p>这是最容易被忽略的一点。普通线路凌晨测速人人都是满速，因为出口根本不堵；线路之间的差距只在每天 20:00–23:00 的晚高峰才暴露出来：163 可能出现延迟翻倍、丢包 5% 以上，GIA 通常只是延迟小幅上升。所以自测请至少覆盖一个晚高峰，最好连续两三天在同一时段各测一次再下结论。商家页面上贴的测速截图如果没写测试时间，参考价值要打对折。另外，不同省份、不同运营商测同一台机器结果可能差很多，电信宽带测着好不代表联通手机测着也好，条件允许时用两个网络各测一遍。</p>
+</section>
+
+<section class="box">
+<h2>ping 和测速的正确读法</h2>
+<p><b>ping 只回答两个问题：延迟和丢包。</b>洛杉矶到国内的物理延迟下限就在 130ms 上下（光速决定，这是经验参考值），看到商家宣称洛杉矶「延迟 80ms」之类的说法可以直接判定不实。ping 值低不等于下载快，ping 测的是小包往返，带宽是另一回事。<b>测速要看单线程。</b>很多在线测速默认多线程并发，能把端口跑满，但你实际下载、看视频大多是单连接，能反映真实体验的是单线程速度；晚高峰单线程速度还能保持在可用区间，才算线路合格。判断顺序建议是：先看晚高峰丢包（超过 3% 就明显影响体验，这是经验参考），再看单线程速度，最后才看 ping 的绝对值。</p>
+<p>最后提醒一句：线路类型只是下限保障，不是一切。同是 GIA，商家超售程度不同、机房不同，体验也会分层。下单前用测试 IP 按本文方法验一遍，到手后在退款窗口内再验一遍，两次都对得上，才算没买错。验完想比价，可以回本站 <a href="cn2-gia.html">CN2 GIA 专题</a>按库存和年价横向对比各家在售的 GIA 套餐。</p>
+</section>
+
+<footer>
+  <p><b>推广披露（AFF）：</b>本文出现的商家购买链接中，搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家为本站推广链接（链接含 aff 参数，rel="sponsored nofollow"）。通过链接购买我可能获得商家佣金，不增加你的价格；你也可以绕开本文链接、直接访问商家官网购买，价格与服务没有任何区别。</p>
+  <p><b>数据口径：</b>本文涉及的价格、规格与库存来自本站对商家官方目录与订购页的自动巡检，最近一次巡检为 2026-12-29，库存状态（有货 / 缺货 / 待核查）为巡检快照、不是秒级实时，下单前请以商家页面为准。本文不含本站实测的跑分、测速或延迟数据；文中标注「经验参考」的区间为行业通用经验，不是本站实测结果。</p>
+  <p>实时目录：<a href="./">全部套餐</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · 补货播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a></p>
+</footer>
+</div>
+</body>
+</html>

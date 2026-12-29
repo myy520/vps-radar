@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 到手必做的测评清单：CPU、硬盘、网络、回程与流媒体自查 | VPS 雷达</title>
+<meta name="description" content="VPS 到手先测再用：核对 CPU/内存/硬盘规格，用 fio 测 4K 随机读写，测端口速率与晚高峰丢包，验回程路由是否掺水，自查流媒体与 IP 属性，附测出问题后的去留判断表。">
+<meta property="og:title" content="VPS 到手必做的测评清单：CPU、硬盘、网络、回程与流媒体自查 | VPS 雷达">
+<meta property="og:description" content="VPS 到手先测再用：核对 CPU/内存/硬盘规格，用 fio 测 4K 随机读写，测端口速率与晚高峰丢包，验回程路由是否掺水，自查流媒体与 IP 属性，附测出问题后的去留判断表。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://myy520.github.io/vps-radar/guide-vps-benchmark.html">
+<meta property="og:site_name" content="VPS 雷达">
+<style>
+:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--acc)}
+header h1{font-size:28px;margin:8px 0 4px}
+header .sub{color:var(--mut);margin:0 0 6px}
+.note{color:var(--mut);font-size:13px}
+.topics{font-size:13px;color:var(--mut);margin:10px 0}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0}
+section.box h2{margin-top:0;font-size:20px}
+section.box h3{margin-bottom:4px;font-size:16px}
+section.box p,section.box li{color:#c6d3e6;font-size:15px}
+pre{background:#0a1526;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.55;color:#dbe7fa}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#0a1526;padding:1px 5px;border-radius:4px;font-size:13px;color:#dbe7fa}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;color:#c6d3e6}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#0e1a30;color:var(--txt)}
+.btn{display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px;margin:6px 8px 6px 0}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note"><a href="./">← 返回全部套餐目录</a></p>
+  <h1>🧪 VPS 到手必做的测评清单</h1>
+  <p class="sub">退款窗口关闭之前，花二十分钟把规格、硬盘、网络、路由全部验一遍——这是保护自己的唯一办法。</p>
+  <p class="note">披露：本文含推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
+  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
+  <p class="topics">教程与测评：<a href="guide-buy-first-vps.html">新手买 VPS 全流程</a> · <a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a> · <a href="guide-vps-benchmark.html">VPS 到手测评清单</a> · <a href="review-dmit.html">DMIT 选购测评</a> · <a href="review-bandwagonhost.html">搬瓦工选购测评</a></p>
+</header>
+
+<section class="box">
+<h2>为什么到手第一件事是测，而不是装服务</h2>
+<p>绝大多数商家只给几天退款窗口，或者对特价款干脆不退款。机器到手先花二十分钟把配置、硬盘、网络、路由测一遍，发现货不对板立刻提工单或退款，这是唯一能保护自己的做法。等你把网站迁过去、数据堆上去再发现硬盘缩水或线路掺水，迁移成本就全是你的了。下面这份清单按顺序走，每一步都给出命令和读法；所有「经验参考」区间都是行业通用经验，不是本站对任何具体商家的实测数据。</p>
+</section>
+
+<section class="box">
+<h2>第一步：核对规格，先看商家有没有缺斤短两</h2>
+<pre>cat /etc/os-release
+lscpu
+free -h
+df -h /</pre>
+<p>逐项和下单页对：CPU 核数、内存总量（<code>free -h</code> 的 total）、硬盘容量（根分区可用空间要接近标称值，系统本身会占几个 GB 属正常）。内存还要留意是否给了 Swap、以及内存总量是否明显小于标称——比如标称 2GB 却只认出 1.8GB 上下是二进制换算的正常误差，但只认出一半就是有问题。核对完顺手记下 CPU 型号，不同型号单核性能差很多，这决定了后面跑分的合理预期。</p>
+</section>
+
+<section class="box">
+<h2>第二步：CPU 与硬盘性能</h2>
+<h3>CPU 怎么测</h3>
+<p>可以用 <code>sysbench cpu --threads=1 run</code> 看单核事件数、把 <code>--threads</code> 设成核数看多核总分（需先 <code>apt install -y sysbench</code>）。读法：单核分决定网页响应、加解密这类单线程任务的快慢；多核分决定并发吞吐。同一台机器在不同时段跑分浮动一两成很正常（邻居在抢资源），浮动超过三成、或长期只有标称机型合理水平的一半，才值得提工单。跑分类数字没有统一及格线，正确的用法是和同价位、同 CPU 型号的公开结果横向比，而不是迷信某个绝对值。</p>
+<h3>硬盘怎么测</h3>
+<p>先警告一个常见误测：<code>dd</code> 测的是顺序写入，还经常被系统缓存「美化」。想看个大概可以用：</p>
+<pre>dd if=/dev/zero of=/tmp/testfile bs=1G count=1 oflag=direct status=progress</pre>
+<p>测完记得 <code>rm /tmp/testfile</code>。更接近真实负载的是 fio 的 4K 随机读写，数据库、网站小文件读写考验的都是它：</p>
+<pre>apt install -y fio
+fio --name=randread --rw=randread --bs=4k --size=1G --numjobs=1 --runtime=30 --time_based --group_reporting</pre>
+<p>读法看两个数：顺序读写（MB/s）和 4K 随机读 IOPS。经验参考：普通云 SSD 顺序读在数百 MB/s 量级、4K 随机读 IOPS 在数千到数万量级，都算正常区间；如果顺序读写只有几十 MB/s、或者 4K IOPS 只有几百，那大概率是老旧机械盘或严重超售，可以直接考虑退款。再次强调，这些是经验区间，不是本站实测承诺，不同价位段的合理预期也不同。</p>
+</section>
+
+<section class="box">
+<h2>第三步：网络与回程路由</h2>
+<p>网络分三层测。<b>端口速率</b>：用测速工具（如 speedtest-cli 或商家提供的测速文件）看上下行峰值，注意套餐标称的 1Gbps、2.5Gbps 是端口上限不是保证值，共享端口跑不满很常见，别拿标称值当验收标准。<b>晚高峰表现</b>：在 20:00–23:00 从你本地 ping 服务器 IP 连续观察十分钟，看平均延迟和丢包，方法见《<a href="guide-cn2-gia-test.html">CN2 GIA / GT / 普通163 怎么分辨</a>》。<b>回程路由</b>：在 VPS 上对你本地公网 IP 跑 mtr，看路径里 59.43.* 节点出现的比例，确认商家宣传的线路名和实际路由对得上——这是最容易掺水、也最值得验的一项。</p>
+</section>
+
+<section class="box">
+<h2>第四步：流媒体与 IP 属性自查</h2>
+<p>很多人买 VPS 是为了看流媒体，能不能解锁看的不是机器性能，而是<b>出口 IP 在流媒体平台眼中的归属地和信誉记录</b>。自查方法有三层：第一，用任意 IP 归属查询工具看你的 VPS IP 被标成哪个国家/地区、是机房 IP 还是住宅 IP；第二，在 VPS 的出口网络环境下（比如通过你自建的代理回本地浏览器）直接打开目标流媒体官网，看片库内容和网页提示是否与目标地区一致；第三，换不同平台各验一次，因为各家用的 IP 数据库和风控策略不同，A 平台可用不代表 B 平台可用。要提醒的是：机房 IP 被平台限制是普遍现象，这一项测不过通常不构成商家违约，下单前介意的话先问清商家是否提供测试 IP、能否先自查再买。</p>
+</section>
+
+<section class="box">
+<h2>测完之后：去留判断表</h2>
+<table>
+<tr><th>测出的问题</th><th>性质判断</th><th>建议动作</th></tr>
+<tr><td>CPU 核数 / 内存 / 硬盘容量明显小于标称</td><td>货不对板</td><td>截图留证，先提工单要求纠正，不处理就退款</td></tr>
+<tr><td>宣传 CN2 GIA，回程全程 202.97.* 无 59.43.*</td><td>线路掺水</td><td>附 mtr 结果提工单；在退款窗口内优先退款</td></tr>
+<tr><td>硬盘顺序读写几十 MB/s、4K IOPS 只有几百</td><td>大概率老旧盘或严重超售（经验判断）</td><td>要求迁移母机，无效则退款</td></tr>
+<tr><td>晚高峰丢包持续超过 3%（经验参考）</td><td>线路或机房拥堵</td><td>换机房再测；全线如此则换商家</td></tr>
+<tr><td>流媒体不解锁，但规格线路都达标</td><td>IP 属性问题，一般不算违约</td><td>问商家能否换 IP，不能则自担或退（看条款）</td></tr>
+</table>
+<p>全部测完没问题，再回头把《<a href="guide-buy-first-vps.html">新手第一次买 VPS 全流程</a>》里的安全清单做完，这台机器才算真正交付到你手里。本站的<a href="./">套餐目录</a>每小时巡检各家库存与价格，测出问题要换机时，可以先在那里确认目标套餐有没有货再动手。</p>
+</section>
+
+<footer>
+  <p><b>推广披露（AFF）：</b>本文出现的商家购买链接中，搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家为本站推广链接（链接含 aff 参数，rel="sponsored nofollow"）。通过链接购买我可能获得商家佣金，不增加你的价格；你也可以绕开本文链接、直接访问商家官网购买，价格与服务没有任何区别。</p>
+  <p><b>数据口径：</b>本文涉及的价格、规格与库存来自本站对商家官方目录与订购页的自动巡检，最近一次巡检为 2026-12-29，库存状态（有货 / 缺货 / 待核查）为巡检快照、不是秒级实时，下单前请以商家页面为准。本文不含本站实测的跑分、测速或延迟数据；文中标注「经验参考」的区间为行业通用经验，不是本站实测结果。</p>
+  <p>实时目录：<a href="./">全部套餐</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · 补货播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a></p>
+</footer>
+</div>
+</body>
+</html>
