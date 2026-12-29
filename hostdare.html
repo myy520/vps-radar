@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostDare 套餐大全 · CN2 GIA 与便宜洛杉矶 VPS 库存巡检 | VPS 雷达</title>
+<meta name="description" content="HostDare 全部在售套餐一页看全：CSSD/CAMD/CKVM 三个 CN2 GIA 产品组与洛杉矶便宜年付 SSD 系列的区别，库存数字每小时巡检官网商店页更新。含推广链接披露。">
+<meta property="og:title" content="HostDare 套餐大全 · CN2 GIA 与便宜洛杉矶 VPS 库存巡检 | VPS 雷达">
+<meta property="og:description" content="HostDare 全部在售套餐一页看全：CSSD/CAMD/CKVM 三个 CN2 GIA 产品组与洛杉矶便宜年付 SSD 系列的区别，库存数字每小时巡检官网商店页更新。含推广链接披露。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myy520.github.io/vps-radar/hostdare.html">
+<meta property="og:site_name" content="VPS 雷达">
+<style>
+:root{--bg:#0b1220;--card:#131e33;--line:#22345a;--txt:#e8eef8;--mut:#93a7c4;--acc:#4da3ff;--ok:#3ecf8e;--warn:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--acc)}
+header h1{font-size:28px;margin:8px 0 4px}
+header .sub{color:var(--mut);margin:0 0 6px}
+header .meta{color:var(--mut);font-size:13px}
+.note{color:var(--mut);font-size:13px}
+.topics{font-size:13px;color:var(--mut);margin:10px 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:140px}
+.stat b{font-size:24px;display:block}
+.stat span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .vendor{font-size:13px;color:var(--acc);font-weight:600}
+.card h2{font-size:18px;margin:0}
+.price{font-size:22px;font-weight:700}
+.price small{font-size:13px;color:var(--mut);font-weight:400}
+.rows{font-size:14px;color:var(--mut)}
+.rows b{color:var(--txt);font-weight:500}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ok)}
+.badge.warn{color:var(--warn)}
+.btn{margin-top:auto;display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0}
+section.box h2{margin-top:0;font-size:20px}
+section.box h3{margin-bottom:4px;font-size:16px}
+section.box p,section.box li{color:#c6d3e6;font-size:15px}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:20px 0}
+.pager button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 13px;cursor:pointer;font-size:14px}
+.pager button.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+.pager button:disabled{opacity:.35;cursor:default}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note"><a href="./">← 返回全部套餐目录</a></p>
+  <h1>🏠 HostDare 套餐大全</h1>
+  <p class="sub">本页只收录 HostDare 官网商店页在售的套餐，库存数字每小时自动巡检更新，是巡检快照、以商家页为准。</p>
+  <p class="meta" id="updated">最后更新：加载中…</p>
+  <p class="note">披露：本页按钮含推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
+  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b id="st-total">–</b><span>本站收录的 HostDare 套餐</span></div>
+  <div class="stat"><b id="st-in">–</b><span>巡检有货</span></div>
+  <div class="stat"><b id="st-out">–</b><span>巡检缺货</span></div>
+</div>
+
+<main class="grid" id="grid"></main>
+<nav class="pager" id="pager"></nav>
+<p class="note" id="empty" style="display:none">暂无 HostDare 套餐数据（plans.json 加载失败时会出现此提示）。</p>
+
+<section class="box">
+  <h2>HostDare 的两副面孔</h2>
+  <p>HostDare 的产品线是四家里铺得最广的：既有洛杉矶 CN2 GIA 的高端系列，也有年付几十美元的便宜洛杉矶套餐，还有日本 Softbank、保加利亚等小众机房。本站把其官网商店页在售的套餐全部收录在这一页，卡片上的库存数字就是商店页标注的「X 可用」，每小时巡检更新。</p>
+  <h3>CN2 GIA 系列：CSSD / CAMD / CKVM</h3>
+  <p>名字以 <b>C</b> 开头的三个产品组都是洛杉矶 CN2 GIA：CSSD、CAMD、CKVM，区别在硬件平台和配置梯度（磁盘、内存、流量配比不同），线路本身都是 CN2 GIA，下单前直接对比卡片规格列即可。这三个组因为 GIA 带宽紧俏，巡检时经常整组缺货，看到有货的档位基本就是当下能买的。</p>
+  <h3>便宜洛杉矶系列：SSD / HDD</h3>
+  <p><b>SSD</b> 组是洛杉矶普通国际线路的 NVMe 年付款（年付 $39.99 起），<b>HDD</b> 组是大硬盘低价款，适合存储型用途。它们走普通线路，晚高峰体验不如 GIA，但价格只有 GIA 的零头，建站、备份、练手足够。另外 <b>JSSD</b> 是日本 Softbank 线路、<b>BGSSD</b> 是保加利亚机房，想要小众机房的可以留意。</p>
+  <h3>常见问题</h3>
+  <p><b>卡片上的「X 可用」是什么意思？</b>是 HostDare 官网商店页自己标注的剩余可用数量，巡检原样抓取；显示 0 可用就是缺货。注意缺货时商店页的订购按钮有时还能点，但提交后无法开通，以库存数字为准。</p>
+  <p><b>CN2 GIA 组全缺货怎么办？</b>可以先看本页有货的洛杉矶 SSD 组顶着用，或者去 <a href="cn2-gia.html">CN2 GIA 专题页</a> 看搬瓦工等其他家的 GIA 库存；也可以订阅 Telegram 频道等巡检补货播报。</p>
+  <p><b>本页库存准吗？</b>每小时巡检商店页一次，是快照不是实时；下单前请以官网页面为准。</p>
+</section>
+
+<footer>
+  <p><b>推广披露（AFF）：</b>本页含搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家推广链接，均加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页为巡检快照，不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。不保证任何套餐有货或适合你。</p>
+  <p><b>数据口径：</b>本页价格与状态由脚本每小时自动巡检商家公开页面生成（plans.json），是巡检快照、不是秒级实时库存；年价换算仅用于排序与筛选，实际付款以商家页面标示的原价与周期为准。下单前请到商家页面再次确认。</p>
+  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
+  <p>库存与价格变化播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a> · 项目仓库 <a href="https://github.com/myy520/vps-radar" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+</div>
+
+<script>
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function stockBadge(p){
+  if (!p.stock) return '';
+  var label = p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '待核查');
+  var cls = p.stock === 'in_stock' ? 'badge' : 'badge warn';
+  return '<br>库存：<span class="' + cls + '">' + label + '</span>';
+}
+fetch('plans.json', {cache: 'no-store'}).then(function(r){
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}).then(function(data){
+  var plans = (data.plans || []).filter(function(p){ return p.vendor === 'hostdare'; });
+  plans.sort(function(a,b){
+    var rank = function(p){ return p.stock === 'in_stock' ? 0 : (p.stock === 'out_of_stock' ? 2 : 1); };
+    return (rank(a) - rank(b)) || (a.yearly - b.yearly);
+  });
+  document.getElementById('st-total').textContent = plans.length;
+  document.getElementById('st-in').textContent = plans.filter(function(p){ return p.stock === 'in_stock'; }).length;
+  document.getElementById('st-out').textContent = plans.filter(function(p){ return p.stock === 'out_of_stock'; }).length;
+  var u = document.getElementById('updated');
+  if (u && data.generated_at) u.textContent = '最后更新：' + data.generated_at + ' · 每小时自动巡检，库存为巡检快照、以商家页为准';
+  var PAGE_SIZE = 60, curPage = 1;
+  function drawPage(){
+    var totalPages = Math.max(1, Math.ceil(plans.length / PAGE_SIZE));
+    if (curPage > totalPages) curPage = totalPages;
+    if (curPage < 1) curPage = 1;
+    var items = plans.slice((curPage - 1) * PAGE_SIZE, curPage * PAGE_SIZE);
+    document.getElementById('grid').innerHTML = items.map(function(p){
+    return '<article class="card">' +
+      '<span class="vendor">' + esc(p.vendorName) + '</span>' +
+      '<h2>' + esc(p.name) + '</h2>' +
+      '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
+      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b>' +
+      (p.specs ? '<br>规格：<b>' + esc(p.specs) + '</b>' : '') +
+      stockBadge(p) +
+      '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : '') + '</div>' +
+      '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
+      '</article>';
+    }).join('');
+    var el = document.getElementById('pager');
+    if (totalPages <= 1){ el.innerHTML = ''; }
+    else {
+      var nums = [];
+      for (var i = 1; i <= totalPages; i++){
+        if (i === 1 || i === totalPages || Math.abs(i - curPage) <= 2) nums.push(i);
+        else if (nums[nums.length - 1] !== '…') nums.push('…');
+      }
+      var h = '<button data-pg="prev"' + (curPage === 1 ? ' disabled' : '') + '>上一页</button>';
+      nums.forEach(function(n){
+        if (n === '…') h += '<span>…</span>';
+        else h += '<button data-pg="' + n + '"' + (n === curPage ? ' class="on"' : '') + '>' + n + '</button>';
+      });
+      h += '<button data-pg="next"' + (curPage === totalPages ? ' disabled' : '') + '>下一页</button>';
+      el.innerHTML = h;
+    }
+  }
+  document.getElementById('pager').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    var v = b.getAttribute('data-pg');
+    if (v === 'prev') curPage--; else if (v === 'next') curPage++; else curPage = parseInt(v, 10);
+    drawPage();
+    document.getElementById('grid').scrollIntoView({block: 'start'});
+  });
+  drawPage();
+  if (!plans.length) document.getElementById('empty').style.display = 'block';
+}).catch(function(){
+  document.getElementById('empty').style.display = 'block';
+});
+</script>
+</body>
+</html>
