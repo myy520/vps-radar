@@ -8,47 +8,93 @@
 <meta property="og:title" content="VPS 雷达 — VPS 套餐库存与价格导航">
 <meta property="og:description" content="按商家、线路、状态筛选 VPS 套餐，库存自动巡检，价格以官网为准。">
 <style>
-:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454}
+:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454;--out:#ff9d8a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.6}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
-header h1{font-size:28px;margin:8px 0 4px}
-header .sub{color:var(--mut);margin:0 0 6px}
-header .meta{color:var(--mut);font-size:13px}
-.note{color:var(--mut);font-size:13px}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0}
-.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:4px}
-.filters select,.filters input{background:#0e1830;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px;min-width:130px}
-.filters input{min-width:170px}
-.count{margin-left:auto;font-size:13px;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.card .vendor{font-size:13px;color:var(--acc);font-weight:600;letter-spacing:.02em}
-.card h2{font-size:18px;margin:0}
-.price{font-size:22px;font-weight:700}
-.price small{font-size:13px;color:var(--mut);font-weight:400}
-.rows{font-size:14px;color:var(--mut)}
-.rows b{color:var(--txt);font-weight:500}
-.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ok)}
-.badge.warn{color:var(--warn)}
-.btn{margin-top:auto;display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px}
-.btn:hover{filter:brightness(1.1)}
-.empty{color:var(--mut);text-align:center;padding:32px 0;display:none}
-footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
-footer a{color:var(--acc)}
-@media (max-width:560px){.filters select{min-width:108px}.count{margin-left:0}}
-
-.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:20px 0}
-.pager button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 13px;cursor:pointer;font-size:14px}
-.pager button.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
-.pager button:disabled{opacity:.35;cursor:default}
-
 a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1200px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:17px;font-weight:700;color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand:visited{color:var(--txt)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:var(--mut)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 8px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+.topnav{display:flex;gap:20px;font-size:14px}
+.topnav a{text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 48px}
+.hero h1{font-size:30px;font-weight:700;margin:6px 0 8px}
+.hero .sub{color:var(--mut);margin:0 0 12px;font-size:15px}
+.hero .meta,.cap-line{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--mut);margin:0 8px 8px 0}
+.note{color:var(--mut);font-size:13px}
+.topics{font-size:13px;color:var(--mut);margin:10px 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;display:inline-flex;align-items:baseline;gap:8px}
+.stat b{font-size:19px;font-weight:700}
+.stat span{color:var(--mut);font-size:13px}
+.filters{position:sticky;top:56px;z-index:50;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:4px}
+.filters select,.filters input{background:#0e1830;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+.filters select{appearance:none;-webkit-appearance:none;padding-right:32px;min-width:132px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236cb5ff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.filters .f-search{flex:1 1 220px}
+.filters .f-search input{width:100%}
+.toggle{display:inline-flex;align-items:center;gap:7px;background:#0e1830;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer}
+.toggle .dot{width:8px;height:8px;border-radius:50%;background:#5b6b84}
+.toggle.on{border-color:var(--ok);color:var(--ok);background:rgba(62,207,142,.13)}
+.toggle.on .dot{background:var(--ok)}
+.count{margin-left:auto;font-size:13px;color:var(--mut);padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:7px;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vendor{font-size:12px;font-weight:600;color:var(--acc);background:rgba(108,179,255,.12);border:1px solid rgba(108,179,255,.35);border-radius:999px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stock{font-size:12px;display:inline-flex;align-items:center;gap:6px;border:1px solid;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.stock .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-in{color:var(--ok);background:rgba(62,207,142,.12);border-color:rgba(62,207,142,.45)}
+.st-out{color:var(--out);background:rgba(255,120,100,.10);border-color:rgba(255,120,100,.35)}
+.st-unk{color:var(--warn);background:rgba(255,180,84,.12);border-color:rgba(255,180,84,.45)}
+.card h2{font-size:17px;font-weight:600;margin:0;line-height:1.45}
+.price{font-size:24px;font-weight:800;color:#fff}
+.price small{font-size:13px;color:var(--mut);font-weight:400}
+.rows{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.row{display:flex;gap:8px}
+.row .k{color:var(--mut);flex:0 0 auto}
+.row b{color:var(--txt);font-weight:500}
+.checked{color:var(--mut);font-size:12px}
+.btn{margin-top:auto;display:block;text-align:center;background:linear-gradient(180deg,#5aa2ff,#3b82f6);color:#fff;font-weight:600;text-decoration:none;border-radius:10px;padding:10px 14px}
+.btn:visited{color:#fff}
+.btn:hover{filter:brightness(1.12);color:#fff}
+.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:22px 0}
+.pager button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;font-size:14px}
+.pager button:hover{border-color:var(--acc)}
+.pager button.on{background:linear-gradient(180deg,#5aa2ff,#3b82f6);color:#fff;border-color:transparent;font-weight:600}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager span{color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:44px 0;font-size:17px;display:none}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:22px 0}
+section.box h2{margin-top:0;font-size:20px}
+section.box h3{margin-bottom:4px;font-size:16px}
+section.box p,section.box li{color:#c6d3e6;font-size:15px}
+ul.restock{list-style:none;padding:0;margin:8px 0}
+ul.restock li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+#restock{list-style:none;padding:0;margin:0;font-size:14px;color:var(--mut)}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;line-height:1.8;color:var(--mut)}
+footer a{color:var(--acc)}
+@media (max-width:640px){
+.topnav a.nav-hide{display:none}
+.hero h1{font-size:24px}
+.filters{flex-direction:column;align-items:stretch}
+.filters select{width:100%}
+.filters .f-search{flex:none}
+.count{margin-left:0;padding-bottom:0}
+.grid{grid-template-columns:1fr}
+.stat{padding:6px 13px}
+}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="topbar-in"><a class="brand" href="./">VPS 雷达<span class="live"><span class="pulse"></span>库存巡检中</span></a><nav class="topnav"><a class="nav-hide" href="cn2-gia.html">CN2 GIA 专题</a><a class="nav-hide" href="guide-buy-first-vps.html">教程与测评</a><a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">Telegram 频道</a></nav></div></div>
 <div class="wrap">
-<header>
+<header class="hero">
   <h1>📡 VPS 雷达</h1>
   <p class="sub">可筛选的 VPS 套餐目录：四家商家的全量在售套餐，库存由脚本自动巡检商家公开页更新，不搞假数据。</p>
   <p class="meta" id="stats">共 – 条套餐</p>
@@ -59,6 +105,9 @@ a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
 </header>
 
 <div class="filters" id="filters">
+  <label class="f-search">搜索
+    <input id="f-q" type="search" placeholder="套餐名 / 商家">
+  </label>
   <label>商家
     <select id="f-vendor">
       <option value="all">全部商家</option>
@@ -92,9 +141,7 @@ a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
       <option value="desc">年价换算 ↓ 贵在前</option>
     </select>
   </label>
-  <label>搜索
-    <input id="f-q" type="search" placeholder="套餐名 / 商家">
-  </label>
+  <button type="button" id="instock-toggle" class="toggle" aria-pressed="false"><span class="dot"></span>只看有货</button>
   <span class="count" id="count"></span>
 </div>
 
@@ -102,9 +149,9 @@ a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
 <nav class="pager" id="pager"></nav>
 <p class="empty" id="empty">没有符合当前筛选条件的套餐，换个筛选试试。</p>
 
-<section style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:22px 0">
-  <h2 style="margin:0 0 8px;font-size:19px">📦 最近补货</h2>
-  <ul id="restock" style="list-style:none;padding:0;margin:0;font-size:14px;color:var(--mut)"><li>暂无补货记录，巡检积累中</li></ul>
+<section class="box">
+  <h2>📦 最近补货</h2>
+  <ul id="restock"><li>暂无补货记录，巡检积累中</li></ul>
 </section>
 
 <footer>
@@ -183,10 +230,10 @@ function render(){
   var pageItems = list.slice((curPage - 1) * PAGE_SIZE, curPage * PAGE_SIZE);
   grid.innerHTML = pageItems.map(function(p){
     return '<article class="card">' +
-      '<span class="vendor">' + esc(p.vendorName) + '</span>' +
+      '<div class="card-top"><span class="vendor">' + esc(p.vendorName) + '</span>' + stockLine(p) + '</div>' +
       '<h2>' + esc(p.name) + '</h2>' +
       '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
-      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b>' + (p.specs ? '<br>规格：<b>' + esc(p.specs) + '</b>' : '') + stockLine(p) + '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : SNAPSHOT) + '</div>' +
+      '<div class="rows"><div class="row"><span class="k">线路</span><b>' + esc(p.routeName) + '</b></div>' + (p.specs ? '<div class="row"><span class="k">规格</span><b>' + esc(p.specs) + '</b></div>' : '') + '<div class="checked">' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : SNAPSHOT) + '</div></div>' +
       '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
       '</article>';
   }).join('');
@@ -207,8 +254,8 @@ function updateStats(){
 function stockLine(p){
   if (!p.stock) return '';
   var label = p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '待核查');
-  var cls = p.stock === 'in_stock' ? 'badge' : 'badge warn';
-  return '<br>库存：<span class="' + cls + '">' + label + '</span>';
+  var cls = p.stock === 'in_stock' ? 'stock st-in' : (p.stock === 'out_of_stock' ? 'stock st-out' : 'stock st-unk');
+  return '<span class="' + cls + '"><span class="dot"></span>' + label + '</span>';
 }
 function renderPager(totalPages){
   var el = document.getElementById('pager');
@@ -264,6 +311,21 @@ fetch('restock_log.json', {cache: 'no-store'}).then(function(r){
     }).join('');
   }
 }).catch(function(){});
+</script>
+<script>
+(function(){
+  var t = document.getElementById('instock-toggle');
+  var st = document.getElementById('f-status');
+  if (!t || !st) return;
+  function sync(){ var on = st.value === 'in_stock'; t.setAttribute('aria-pressed', on ? 'true' : 'false'); t.classList.toggle('on', on); }
+  t.addEventListener('click', function(){
+    st.value = (st.value === 'in_stock') ? 'all' : 'in_stock';
+    st.dispatchEvent(new Event('change'));
+    sync();
+  });
+  st.addEventListener('change', sync);
+  sync();
+})();
 </script>
 </body>
 </html>
