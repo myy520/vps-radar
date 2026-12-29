@@ -83,7 +83,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-si
   <h3>常见问题</h3>
   <p><b>CN2 GIA 就一定快吗？</b>不一定。它解决的是「电信国际段拥堵」这一段，如果你的宽带是联通/移动，或者服务器本身性能弱，体感提升会打折。联通用户可看 9929 线路，移动用户可看 CMIN2 线路。</p>
   <p><b>为什么 GIA 套餐老是缺货？</b>GIA 带宽成本高，商家放出的量有限，热门机房经常售罄，补货时间不固定。把本页加书签或订阅下面的 Telegram 频道，巡检发现状态变化会播报。</p>
-  <p><b>本页库存准吗？</b>每小时巡检一次商家公开页面，是快照不是实时；个别商家页面有机器人验证、脚本抓不到时会标「库存未核实」，下单前请以商家页面为准。</p>
+  <p><b>本页库存准吗？</b>每小时巡检一次商家公开页面，是快照不是实时；个别商家页面有机器人验证、脚本抓不到时会标「待核查」，下单前请以商家页面为准。</p>
 </section>
 
 <footer>
@@ -97,9 +97,9 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-si
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function stockBadge(p){
   if (!p.stock) return '';
-  var label = p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '库存未核实');
+  var label = p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '待核查');
   var cls = p.stock === 'in_stock' ? 'badge' : 'badge warn';
-  return '<br>巡检库存：<span class="' + cls + '">' + label + '</span>';
+  return '<br>库存：<span class="' + cls + '">' + label + '</span>';
 }
 fetch('plans.json', {cache: 'no-store'}).then(function(r){
   if (!r.ok) throw new Error(r.status);
@@ -118,7 +118,7 @@ fetch('plans.json', {cache: 'no-store'}).then(function(r){
       '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
       '<div class="rows">线路：<b>' + esc(p.routeName) + '</b>' +
       (p.specs ? '<br>规格：<b>' + esc(p.specs) + '</b>' : '') +
-      '<br>状态：<span class="badge">' + esc(p.statusName) + '</span>' + stockBadge(p) +
+      stockBadge(p) +
       '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : '') + '</div>' +
       '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
       '</article>';
@@ -134,7 +134,7 @@ fetch('restock_log.json', {cache: 'no-store'}).then(function(r){
   var evs = (log.events || []).slice().reverse();
   if (evs.length){
     document.getElementById('restock').innerHTML = evs.map(function(e){
-      return '<li>🔔 ' + esc(e.time) + ' · ' + esc(e.vendor) + '「' + esc(e.plan) + '」补货（巡检由缺货/未核实变为有货）</li>';
+      return '<li>🔔 ' + esc(e.time) + ' · ' + esc(e.vendor) + '「' + esc(e.plan) + '」补货（巡检由缺货/待核查变为有货）</li>';
     }).join('');
   }
 }).catch(function(){});
