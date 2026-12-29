@@ -46,6 +46,7 @@ footer a{color:var(--acc)}
   <p class="meta">共 7 条套餐 / 4 家商家</p>
   <p class="meta" id="updated">最后更新：2026-12-29（静态快照） · 每小时自动巡检，库存为巡检快照、以商家页为准</p>
   <p class="note">披露：本页按钮含四家推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
+  <p class="note">线路专题：<a href="cn2-gia.html">CN2 GIA 专题页（库存巡检 + 挑选指南）→</a></p>
 </header>
 
 <div class="filters" id="filters">
@@ -88,6 +89,11 @@ footer a{color:var(--acc)}
 
 <main class="grid" id="grid"></main>
 <p class="empty" id="empty">没有符合当前筛选条件的套餐，换个筛选试试。</p>
+
+<section style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:22px 0">
+  <h2 style="margin:0 0 8px;font-size:19px">📦 最近补货</h2>
+  <ul id="restock" style="list-style:none;padding:0;margin:0;font-size:14px;color:var(--mut)"><li>暂无补货记录，巡检积累中</li></ul>
+</section>
 
 <footer>
   <p><b>推广披露（AFF）：</b>本页含搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家推广链接，均标注 AFF 并加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页为核查快照，不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。不保证任何套餐有货或适合你。</p>
@@ -159,7 +165,7 @@ function render(){
       '<span class="vendor">' + esc(p.vendorName) + '</span>' +
       '<h2>' + esc(p.name) + '</h2>' +
       '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
-      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b><br>状态：<span class="' + badgeCls + '">' + esc(p.statusName) + '</span>' + stockLine(p) + '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : SNAPSHOT) + '</div>' +
+      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b>' + (p.specs ? '<br>规格：<b>' + esc(p.specs) + '</b>' : '') + '<br>状态：<span class="' + badgeCls + '">' + esc(p.statusName) + '</span>' + stockLine(p) + '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : SNAPSHOT) + '</div>' +
       '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
       '</article>';
   }).join('');
@@ -189,6 +195,17 @@ fetch('plans.json', {cache: 'no-store'}).then(function(r){
     render();
   }
 }).catch(function(){ /* fetch 失败：保留内嵌快照数据 */ });
+fetch('restock_log.json', {cache: 'no-store'}).then(function(r){
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}).then(function(log){
+  var evs = (log.events || []).slice().reverse();
+  if (evs.length){
+    document.getElementById('restock').innerHTML = evs.map(function(e){
+      return '<li style="padding:5px 0;border-bottom:1px dashed var(--line)">🔔 ' + esc(e.time) + ' · ' + esc(e.vendor) + '「' + esc(e.plan) + '」补货（巡检由缺货/未核实变为有货）</li>';
+    }).join('');
+  }
+}).catch(function(){});
 </script>
 </body>
 </html>
