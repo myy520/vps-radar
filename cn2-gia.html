@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CN2 GIA 线路 VPS 专题 — 库存巡检与挑选指南 · VPS 雷达</title>
+<meta name="description" content="VPS 雷达 CN2 GIA 专题：每小时自动巡检在列的 CN2 GIA 套餐库存（DMIT、HostDare 等），附 CN2 GIA 是什么、与 CN2 GT/普通 163 的区别、挑选要点与常见问题。含推广链接披露。">
+<style>
+:root{--bg:#0b1220;--card:#131e33;--line:#22345a;--txt:#e8eef8;--mut:#93a7c4;--acc:#4da3ff;--ok:#3ecf8e;--warn:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--acc)}
+header h1{font-size:28px;margin:8px 0 4px}
+header .sub{color:var(--mut);margin:0 0 6px}
+header .meta{color:var(--mut);font-size:13px}
+.note{color:var(--mut);font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:140px}
+.stat b{font-size:24px;display:block}
+.stat span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .vendor{font-size:13px;color:var(--acc);font-weight:600}
+.card h2{font-size:18px;margin:0}
+.price{font-size:22px;font-weight:700}
+.price small{font-size:13px;color:var(--mut);font-weight:400}
+.rows{font-size:14px;color:var(--mut)}
+.rows b{color:var(--txt);font-weight:500}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ok)}
+.badge.warn{color:var(--warn)}
+.btn{margin-top:auto;display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0}
+section.box h2{margin-top:0;font-size:20px}
+section.box h3{margin-bottom:4px;font-size:16px}
+section.box p,section.box li{color:#c6d3e6;font-size:15px}
+ul.restock{list-style:none;padding:0;margin:8px 0}
+ul.restock li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note"><a href="./">← 返回全部套餐目录</a></p>
+  <h1>🛰️ CN2 GIA 线路专题</h1>
+  <p class="sub">本页只收录 CN2 GIA 线路的套餐，库存由脚本每小时自动巡检商家公开页面更新，是巡检快照、以商家页为准。</p>
+  <p class="meta" id="updated">最后更新：加载中…</p>
+  <p class="note">披露：本页按钮含推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b id="st-total">–</b><span>监控中的 GIA 套餐</span></div>
+  <div class="stat"><b id="st-in">–</b><span>巡检有货</span></div>
+  <div class="stat"><b id="st-out">–</b><span>巡检缺货</span></div>
+</div>
+
+<main class="grid" id="grid"></main>
+<p class="note" id="empty" style="display:none">暂无 CN2 GIA 套餐数据（plans.json 加载失败时会出现此提示）。</p>
+
+<section class="box">
+  <h2>📦 最近补货</h2>
+  <ul class="restock" id="restock"><li>暂无补货记录，巡检积累中</li></ul>
+</section>
+
+<section class="box">
+  <h2>什么是 CN2 GIA？</h2>
+  <p>CN2 是中国电信的下一代承载网，GIA（Global Internet Access）是其中面向国际方向的高端产品。普通国际线路晚高峰容易拥堵、绕路，CN2 GIA 的特点是全程走电信优质节点、回程也走 CN2（路由里能看到 59.43 开头的节点），去程回程都优先保障，所以国内访问的延迟和晚高峰稳定性通常明显好于普通线路。</p>
+  <h3>和 CN2 GT、普通 163 的区别</h3>
+  <ul>
+    <li><b>普通 163 骨干网</b>：最常见的国际出口，成本低，晚高峰（20:00–23:00）容易拥堵、丢包。</li>
+    <li><b>CN2 GT</b>：CN2 的中端产品，国际段走 CN2、国内段仍走 163，价格适中，体验介于两者之间。</li>
+    <li><b>CN2 GIA</b>：全程 CN2、双向保障，价格最高、带宽资源最紧俏，所以经常缺货——这也是本页要做库存巡检的原因。</li>
+  </ul>
+  <h3>挑选要点</h3>
+  <ul>
+    <li><b>看回程</b>：商家标注 GIA 时确认是否双向 GIA，有些只去程优化、回程走普通线路。</li>
+    <li><b>看机房</b>：洛杉矶是 GIA 最常见的机房，到国内延迟约 130–180ms；香港、日本更近但 GIA 资源更少、价格更高。</li>
+    <li><b>看流量与端口</b>：GIA 套餐普遍流量小、端口速率有限，重流量用途先算清楚每月流量够不够。</li>
+    <li><b>晚高峰实测优先</b>：有测试 IP/测速文件的话，在 21 点左右自己 ping 一次再下单。</li>
+    <li><b>确认退款政策</b>：GIA 套餐溢价高，下单前看清商家是否支持退款、周期多长。</li>
+  </ul>
+  <h3>常见问题</h3>
+  <p><b>CN2 GIA 就一定快吗？</b>不一定。它解决的是「电信国际段拥堵」这一段，如果你的宽带是联通/移动，或者服务器本身性能弱，体感提升会打折。联通用户可看 9929 线路，移动用户可看 CMIN2 线路。</p>
+  <p><b>为什么 GIA 套餐老是缺货？</b>GIA 带宽成本高，商家放出的量有限，热门机房经常售罄，补货时间不固定。把本页加书签或订阅下面的 Telegram 频道，巡检发现状态变化会播报。</p>
+  <p><b>本页库存准吗？</b>每小时巡检一次商家公开页面，是快照不是实时；个别商家页面有机器人验证、脚本抓不到时会标「库存未核实」，下单前请以商家页面为准。</p>
+</section>
+
+<footer>
+  <p><b>推广披露（AFF）：</b>本页含 DMIT、HostDare 等商家推广链接，均加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。</p>
+  <p><b>数据口径：</b>库存与价格由脚本每小时自动巡检商家公开页面生成（plans.json），是巡检快照、不是秒级实时库存；年价换算仅用于排序。</p>
+  <p>库存与价格变化播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a> · <a href="./">全部套餐目录</a> · 项目仓库 <a href="https://github.com/myy520/vps-radar" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+</div>
+
+<script>
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function stockBadge(p){
+  if (!p.stock) return '';
+  var label = p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '库存未核实');
+  var cls = p.stock === 'in_stock' ? 'badge' : 'badge warn';
+  return '<br>巡检库存：<span class="' + cls + '">' + label + '</span>';
+}
+fetch('plans.json', {cache: 'no-store'}).then(function(r){
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}).then(function(data){
+  var plans = (data.plans || []).filter(function(p){ return p.route === 'gia'; });
+  document.getElementById('st-total').textContent = plans.length;
+  document.getElementById('st-in').textContent = plans.filter(function(p){ return p.stock === 'in_stock'; }).length;
+  document.getElementById('st-out').textContent = plans.filter(function(p){ return p.stock === 'out_of_stock'; }).length;
+  var u = document.getElementById('updated');
+  if (u && data.generated_at) u.textContent = '最后更新：' + data.generated_at + ' · 每小时自动巡检，库存为巡检快照、以商家页为准';
+  document.getElementById('grid').innerHTML = plans.map(function(p){
+    return '<article class="card">' +
+      '<span class="vendor">' + esc(p.vendorName) + '</span>' +
+      '<h2>' + esc(p.name) + '</h2>' +
+      '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
+      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b>' +
+      (p.specs ? '<br>规格：<b>' + esc(p.specs) + '</b>' : '') +
+      '<br>状态：<span class="badge">' + esc(p.statusName) + '</span>' + stockBadge(p) +
+      '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : '') + '</div>' +
+      '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
+      '</article>';
+  }).join('');
+  if (!plans.length) document.getElementById('empty').style.display = 'block';
+}).catch(function(){
+  document.getElementById('empty').style.display = 'block';
+});
+fetch('restock_log.json', {cache: 'no-store'}).then(function(r){
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}).then(function(log){
+  var evs = (log.events || []).slice().reverse();
+  if (evs.length){
+    document.getElementById('restock').innerHTML = evs.map(function(e){
+      return '<li>🔔 ' + esc(e.time) + ' · ' + esc(e.vendor) + '「' + esc(e.plan) + '」补货（巡检由缺货/未核实变为有货）</li>';
+    }).join('');
+  }
+}).catch(function(){});
+</script>
+</body>
+</html>
