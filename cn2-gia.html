@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CN2 GIA 线路 VPS 专题 — 库存巡检与挑选指南 · VPS 雷达</title>
+<link rel="canonical" href="https://myy520.github.io/vps-radar/cn2-gia.html">
 <meta name="description" content="VPS 雷达 CN2 GIA 专题：每小时自动巡检在列的 CN2 GIA 套餐库存（DMIT、HostDare 等），附 CN2 GIA 是什么、与 CN2 GT/普通 163 的区别、挑选要点与常见问题。含推广链接披露。">
+<meta property="og:title" content="CN2 GIA 线路 VPS 专题 — 库存巡检与挑选指南 · VPS 雷达">
+<meta property="og:description" content="VPS 雷达 CN2 GIA 专题：每小时自动巡检在列的 CN2 GIA 套餐库存（DMIT、HostDare 等），附 CN2 GIA 是什么、与 CN2 GT/普通 163 的区别、挑选要点与常见问题。含推广链接披露。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myy520.github.io/vps-radar/cn2-gia.html">
+<meta property="og:site_name" content="VPS 雷达">
 <style>
 :root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454;--out:#ff9d8a}
 *{box-sizing:border-box}
@@ -88,6 +94,7 @@ footer a{color:var(--acc)}
 .stat{padding:6px 13px}
 }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "CN2 GIA 线路 VPS 专题 — 库存巡检与挑选指南 · VPS 雷达", "numberOfItems": 68}</script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in"><a class="brand" href="./">VPS 雷达<span class="live"><span class="pulse"></span>库存巡检中</span></a><nav class="topnav"><a class="nav-hide" href="cn2-gia.html">CN2 GIA 专题</a><a class="nav-hide" href="guide-buy-first-vps.html">教程与测评</a><a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">Telegram 频道</a></nav></div></div>
@@ -103,7 +110,7 @@ footer a{color:var(--acc)}
   <div class="stat"><b id="st-in">–</b><span>巡检有货</span></div>
   <div class="stat"><b id="st-out">–</b><span>巡检缺货</span></div>
 </div>
-<p class="cap-line" id="updated">最后更新：加载中…</p>
+<p class="cap-line" id="updated">最近一次数据变化：加载中…</p>
 
 <main class="grid" id="grid"></main>
 <nav class="pager" id="pager"></nav>
@@ -147,10 +154,16 @@ footer a{color:var(--acc)}
 
 <script>
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function isStale(p){
+  if (!p || (p.vendor !== 'dmit' && p.vendor !== 'hostdare') || !p.checked_at) return false;
+  var t = new Date(String(p.checked_at).replace(' ', 'T') + '+08:00').getTime();
+  return isFinite(t) && (Date.now() - t > 2 * 3600 * 1000);
+}
 function stockBadge(p){
   if (!p.stock) return '';
-  var label = p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '待核查');
-  var cls = p.stock === 'in_stock' ? 'stock st-in' : (p.stock === 'out_of_stock' ? 'stock st-out' : 'stock st-unk');
+  var stale = isStale(p);
+  var label = stale ? '待核查' : (p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '待核查'));
+  var cls = stale ? 'stock st-unk' : (p.stock === 'in_stock' ? 'stock st-in' : (p.stock === 'out_of_stock' ? 'stock st-out' : 'stock st-unk'));
   return '<span class="' + cls + '"><span class="dot"></span>' + label + '</span>';
 }
 fetch('plans.json', {cache: 'no-store'}).then(function(r){
@@ -166,7 +179,7 @@ fetch('plans.json', {cache: 'no-store'}).then(function(r){
   document.getElementById('st-in').textContent = plans.filter(function(p){ return p.stock === 'in_stock'; }).length;
   document.getElementById('st-out').textContent = plans.filter(function(p){ return p.stock === 'out_of_stock'; }).length;
   var u = document.getElementById('updated');
-  if (u && data.generated_at) u.textContent = '最后更新：' + data.generated_at + ' · 每小时自动巡检，库存为巡检快照、以商家页为准';
+  if (u && data.generated_at) u.textContent = '最近一次数据变化：' + data.generated_at + ' · 每 15 分钟巡检，有变化才更新';
   var GIA_PAGE_SIZE = 24, giaPage = 1;
   function drawGiaPage(){
     var totalPages = Math.max(1, Math.ceil(plans.length / GIA_PAGE_SIZE));
@@ -180,7 +193,7 @@ fetch('plans.json', {cache: 'no-store'}).then(function(r){
       '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
       '<div class="rows"><div class="row"><span class="k">线路</span><b>' + esc(p.routeName) + '</b></div>' +
       (p.specs ? '<div class="row"><span class="k">规格</span><b>' + esc(p.specs) + '</b></div>' : '') +
-      '<div class="checked">' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : '') + '</div></div>' +
+      '<div class="checked">' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准' + (isStale(p) ? '（数据待刷新）' : '')) : '') + '</div></div>' +
       '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
       '</article>';
     }).join('');
