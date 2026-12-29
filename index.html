@@ -2,97 +2,174 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026便宜VPS怎么选？RackNerd $21.99/年、DMIT CN2 GIA $11.90/月、搬瓦工与HostDare对比｜VPS Radar</title>
-<meta name="description" content="按场景选VPS：预算练手选RackNerd $21.99/年，国内访问选DMIT洛杉矶Pro $11.90/月起，欧洲机房看搬瓦工，CN2 GIA年付看HostDare。价格库存为2026-12-28核查快照（搬瓦工价格为12-24快照），含推广链接披露，以官网下单页为准。">
-<link rel="canonical" href="https://myy520.github.io/vps-radar/">
-<meta property="og:title" content="便宜VPS别乱买：先按场景选，再比价格">
-<meta property="og:description" content="RackNerd $21.99/年 vs DMIT $11.90/月 vs 搬瓦工 vs HostDare，30秒选对。">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 雷达 — VPS 套餐库存与价格导航</title>
+<meta name="description" content="VPS 雷达：可筛选的 VPS 套餐目录——RackNerd $21.99/年、DMIT 洛杉矶 CN2 GIA $11.90/月起、HostDare CN2 GIA 年付、搬瓦工多机房。价格库存为2026-12-29核查快照，含推广链接披露，以官网下单页为准。">
+<meta property="og:title" content="VPS 雷达 — VPS 套餐库存与价格导航">
+<meta property="og:description" content="按商家、线路、状态筛选 7 条已核查 VPS 套餐，价格为 2026-12-29 快照。">
 <style>
-:root{--bg:#0b1220;--card:#fff;--ink:#14213d;--mut:#5b6b82;--acc:#f59e0b;--blue:#2563eb;--green:#059669;--red:#dc2626;--line:#e5eaf2}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f4f7fb;line-height:1.65}
-.wrap{max-width:1080px;margin:auto;padding:0 18px}
-.hero{background:linear-gradient(135deg,#0b1220,#17335f);color:#fff;padding:42px 0 30px}
-.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:8px 0}
-.hero p{color:#cbd8ec;max-width:760px}
-.badge{display:inline-block;background:#f59e0b;color:#111;font-weight:700;border-radius:999px;padding:3px 12px;font-size:13px}
-.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:-6px auto 24px}
-.pick{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 28px rgba(20,33,61,.08)}
-.pick.hot{border-color:var(--acc)}
-.pick h2{font-size:19px;margin:4px 0}.price{font-size:30px;font-weight:800}.price small{font-size:14px;color:var(--mut);font-weight:400}
-.tag{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.04em}
-.cta{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:13px;margin-top:14px}
-.cta:hover{filter:brightness(1.1)}.cta.amber{background:var(--acc);color:#111}.cta.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
-.note{font-size:13px;color:var(--mut)}
-section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px auto}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;vertical-align:top}
-th{background:#f8fafc}.ok{color:var(--green);font-weight:700}.out{color:var(--red);font-weight:700}.warn{color:#b45309;font-weight:700}
-.btn{display:inline-block;background:var(--blue);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;white-space:nowrap}
-.check{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;padding-left:20px}
-footer{color:var(--mut);font-size:13px;padding:24px 0 90px}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:#0b1220;color:#fff;padding:10px 14px;display:none;gap:10px;align-items:center;justify-content:space-between}
-.tgbtn{display:inline-block;background:#229ED9;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 20px;margin:10px 8px 4px 0}.tgbtn:hover{filter:brightness(1.1)}.tgbox{background:linear-gradient(135deg,#0b2a3f,#229ED9);color:#fff;border-radius:16px;padding:24px;margin:18px auto;text-align:center}.tgbox p{color:#dff3ff}.sticky a{background:var(--acc);color:#111;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:9px}
-@media(max-width:820px){.picks{grid-template-columns:1fr}.check{grid-template-columns:1fr}table{font-size:13px}.sticky{display:flex}section{overflow-x:auto}}
+:root{--bg:#0b1220;--card:#131e33;--line:#22345a;--txt:#e8eef8;--mut:#93a7c4;--acc:#4da3ff;--ok:#3ecf8e;--warn:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:28px;margin:8px 0 4px}
+header .sub{color:var(--mut);margin:0 0 6px}
+header .meta{color:var(--mut);font-size:13px}
+.note{color:var(--mut);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:4px}
+.filters select{background:#0e1830;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px;min-width:130px}
+.count{margin-left:auto;font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .vendor{font-size:13px;color:var(--acc);font-weight:600;letter-spacing:.02em}
+.card h2{font-size:18px;margin:0}
+.price{font-size:22px;font-weight:700}
+.price small{font-size:13px;color:var(--mut);font-weight:400}
+.rows{font-size:14px;color:var(--mut)}
+.rows b{color:var(--txt);font-weight:500}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ok)}
+.badge.warn{color:var(--warn)}
+.btn{margin-top:auto;display:inline-block;text-align:center;background:var(--acc);color:#04122b;font-weight:600;text-decoration:none;border-radius:9px;padding:10px 14px}
+.btn:hover{filter:brightness(1.1)}
+.empty{color:var(--mut);text-align:center;padding:32px 0;display:none}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+footer a{color:var(--acc)}
+@media (max-width:560px){.filters select{min-width:108px}.count{margin-left:0}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"最便宜的VPS是哪家？","acceptedAnswer":{"@type":"Answer","text":"本页快照中RackNerd 1GB特价$21.99/年标价最低，适合练手和海外访客，普通线路。"}},{"@type":"Question","name":"国内访问选哪家VPS？","acceptedAnswer":{"@type":"Answer","text":"优先看明确标注回国线路的DMIT洛杉矶Pro或HostDare CSSD系列，下单前在官网核对库存与总价。"}}]}</script>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-<span class="badge">2026-12-28 核查快照 · 价格库存以官网下单页为准</span>
-<h1>便宜 VPS 别乱买：<br>先按场景选，再比价格</h1>
-<p>30 秒结论：练手/海外访客 → <b>RackNerd $21.99/年</b>；国内访问要线路 → <b>DMIT 洛杉矶 Pro $11.90/月起</b>；要欧洲机房 → <b>搬瓦工阿姆斯特丹</b>。HostDare 入门款 CSSD1 $60.99/年，库存未核实，下单前查官网。</p>
-<p class="note" style="color:#93a7c4">披露：本页按钮含四家推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
-<p><a class="tgbtn" href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">✈️ 订阅 Telegram 补货提醒 @vpsradarcheck</a></p><p class="note" style="color:#93a7c4">只在补货/售罄/变价时发，无变化不刷屏。补货结论以官网核实为准，未核实会标明。</p>
-</div></header>
+<div class="wrap">
+<header>
+  <h1>📡 VPS 雷达</h1>
+  <p class="sub">可筛选的 VPS 套餐目录：只收录我们逐条核查过的套餐，价格与状态均为快照，不搞实时假数据。</p>
+  <p class="meta">最后核查日期：2026-12-29 · 共 7 条套餐 / 4 家商家</p>
+  <p class="note">披露：本页按钮含四家推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
+</header>
 
-<main class="wrap">
-<div class="picks">
-<article class="pick hot"><div class="tag">💰 预算优先 · 主推</div><h2>RackNerd 1GB 特价</h2>
-<div class="price">$21.99<small>/年（约 $1.83/月）</small></div>
-<p>1核 / 1GB / 20GB SSD / 3TB流量 · KVM<br>适合：学 Linux、练手、海外访客小站、备用机<br><span class="warn">代价：普通线路，非托管自己维护</span></p>
-<a class="cta amber" rel="sponsored nofollow" href="https://my.racknerd.com/aff.php?aff=23124">去官网看 $21.99/年 →</a>
-<p class="note">推广链接 AFF · 2026-12-28 复核特价页仍在，库存以官网为准</p></article>
-
-<article class="pick"><div class="tag">🇨🇳 国内访问 · 线路优先</div><h2>DMIT 洛杉矶 Pro TINY</h2>
-<div class="price">$11.90<small>/月起</small></div>
-<p>Premium 线路（含 CN2 GIA，官网口径）<br>适合：国内访客为主、晚高峰也要稳<br>省钱档：T1.WEE $36.90/年（无中国优化）</p>
-<a class="cta" rel="sponsored nofollow" href="https://www.dmit.io/aff.php?aff=32996">去官网查库存 →</a>
-<p class="note">推广链接 AFF · 2026-12-28 定价页复核 $11.90/月一致，库存未核实</p></article>
-
-<article class="pick"><div class="tag">🇪🇺 欧洲机房</div><h2>搬瓦工阿姆斯特丹 Basic</h2>
-<div class="price">$52.99<small>/6个月起</small></div>
-<p>3核 / 2GB / 40GB SSD / 2TB流量<br>适合：欧洲出口、跨境业务测试<br><span class="warn">传闻 $39/年款官网未证实，别按传闻下单</span></p>
-<a class="cta ghost" rel="sponsored nofollow" href="https://bandwagonhost.com/aff.php?aff=86747">去官网核对 →</a>
-<p class="note">推广链接 AFF · 官网公开在售口径，周期与总价下单页复核</p></article>
+<div class="filters" id="filters">
+  <label>商家
+    <select id="f-vendor">
+      <option value="all">全部商家</option>
+      <option value="bandwagonhost">BandwagonHost（搬瓦工）</option>
+      <option value="dmit">DMIT</option>
+      <option value="racknerd">RackNerd</option>
+      <option value="hostdare">HostDare</option>
+    </select>
+  </label>
+  <label>线路
+    <select id="f-route">
+      <option value="all">全部线路</option>
+      <option value="gia">CN2 GIA</option>
+      <option value="as3">AS3</option>
+      <option value="intl">普通国际</option>
+      <option value="multi">多机房</option>
+    </select>
+  </label>
+  <label>状态
+    <select id="f-status">
+      <option value="all">全部状态</option>
+      <option value="orderable">可下单字样</option>
+      <option value="notsoldout">未示售罄</option>
+      <option value="orderentry">有 Order 入口</option>
+      <option value="unverified">实际库存未核实</option>
+    </select>
+  </label>
+  <label>排序
+    <select id="f-sort">
+      <option value="default">默认排序</option>
+      <option value="asc">年价换算 ↑ 便宜在前</option>
+      <option value="desc">年价换算 ↓ 贵在前</option>
+    </select>
+  </label>
+  <span class="count" id="count"></span>
 </div>
 
-<section id="compare"><h2>四家对比表（只放核查过的数字）</h2>
-<table><thead><tr><th>商家/套餐</th><th>价格</th><th>配置/线路</th><th>状态</th><th>适合谁</th><th>入口</th></tr></thead><tbody>
-<tr><td><b>RackNerd 1GB</b></td><td><b>$21.99/年</b></td><td>1核1GB/20GB/3TB，普通线路</td><td class="ok">12-28 特价页在</td><td>练手、海外、备用</td><td><a class="btn" rel="sponsored nofollow" href="https://my.racknerd.com/aff.php?aff=23124">官网 AFF</a></td></tr>
-<tr><td><b>DMIT LAX Pro TINY</b></td><td><b>$11.90/月</b></td><td>Premium/CN2 GIA口径，洛杉矶</td><td class="warn">库存未核实</td><td>国内访问</td><td><a class="btn" rel="sponsored nofollow" href="https://www.dmit.io/aff.php?aff=32996">官网 AFF</a></td></tr>
-<tr><td><b>DMIT T1.WEE</b></td><td>$36.90/年</td><td>Tier1国际线，无中国优化</td><td class="warn">库存未核实</td><td>海外/大流量</td><td><a class="btn" rel="sponsored nofollow" href="https://www.dmit.io/aff.php?aff=32996">官网 AFF</a></td></tr>
-<tr><td><b>搬瓦工 Basic</b></td><td>$52.99/6个月起</td><td>3核2GB/40GB/2TB，阿姆斯特丹</td><td class="ok">官网公开在售口径</td><td>欧洲机房</td><td><a class="btn" rel="sponsored nofollow" href="https://bandwagonhost.com/aff.php?aff=86747">官网 AFF</a></td></tr>
-<tr><td><b>HostDare CSSD1</b></td><td>$60.99/年</td><td>1核1GB/25GB NVMe，洛杉矶CN2 GIA</td><td class="warn">库存未核实</td><td>等补货再看</td><td><a class="btn" rel="sponsored nofollow" href="https://bill.hostdare.com/aff.php?aff=4922">查补货 AFF</a></td></tr>
-<tr><td><b>HostDare CSSD2</b></td><td>$115.99/年</td><td>CN2 GIA 年付备选</td><td class="warn">库存以官网为准</td><td>要CN2 GIA年付</td><td><a class="btn" rel="sponsored nofollow" href="https://bill.hostdare.com/aff.php?aff=4922">官网 AFF</a></td></tr>
-</tbody></table>
-<p class="note">为什么不把四家硬排第一名？线路和机房不同，排了就是误导。先定访客在哪，再看表。</p></section>
+<main class="grid" id="grid"></main>
+<p class="empty" id="empty">没有符合当前筛选条件的套餐，换个筛选试试。</p>
 
-<section><h2>下单前 30 秒核对（防翻车）</h2>
-<ul class="check"><li>机房/线路对不对（国内访问别买普通线）</li><li>计费周期：年付还是月付，总价多少</li><li>续费价是否同价（下单页/FAQ看清）</li><li>退款条款：特价款常不退，买前确认</li><li>库存：产品页有按钮 ≠ 有货，看下单页</li><li>重要数据别只放一台低价机，另做备份</li></ul></section>
-
-<section id="faq"><h2>常见问题</h2>
-<p><b>最便宜是哪家？</b> RackNerd $21.99/年标价最低，但普通线路、非托管。国内访问别只看便宜。</p>
-<p><b>搬瓦工 $39/年阿姆斯特丹是真的吗？</b> 截至核查未在官网公开页证实，官网 Basic $52.99/6个月起。</p>
-<p><b>HostDare CSSD1 有货吗？</b>纠错（2026-12-26）：$60.99/年，库存未核实；下单前以官网为准。</p>
-<p><b>通过推广链接买会更贵吗？</b> 不会，价格不受影响；我可能得佣金，你也可以直接去官网。</p>
-<p><b>核查方法？</b> 价格库存取商家官网公开页/下单页快照并标日期；查不到的标「未核实」，不编实测、不编库存。更新提醒：<a href="https://t.me/vpsradarcheck">Telegram @vpsradarcheck</a></p></section>
-
-<section class="tgbox"><h2>蹲补货？订阅 Telegram 频道</h2><p>搬瓦工 / DMIT / RackNerd / HostDare 四家深盯：补货、售罄、变价才发，每天一条今日现货三选一。无变化不刷屏。</p><p><a class="tgbtn" href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">✈️ 订阅 @vpsradarcheck</a></p></section>
 <footer>
-<p><b>推广披露（AFF）：</b>本页含搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家推广链接，均标注 AFF 并加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页为核查快照，不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。不保证任何套餐有货或适合你。</p>
-<p>VPS Radar · 最后更新 2026-12-28· <a href="https://github.com/myy520/vps-radar">GitHub 核查文章</a></p>
+  <p><b>推广披露（AFF）：</b>本页含搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家推广链接，均标注 AFF 并加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页为核查快照，不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。不保证任何套餐有货或适合你。</p>
+  <p><b>数据口径：</b>本页价格与状态为 2026-12-29 对商家公开页面的核查快照，不是实时库存；年价换算仅用于排序，实际付款以商家页面标示的原价与周期为准。下单前请到商家页面再次确认。</p>
+  <p>库存与价格变化播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a> · 项目仓库 <a href="https://github.com/myy520/vps-radar" target="_blank" rel="noopener">GitHub</a></p>
+  <p>最后更新：2026-12-29</p>
 </footer>
-</main>
-<div class="sticky"><span>RackNerd $21.99/年</span><a rel="sponsored nofollow" href="https://my.racknerd.com/aff.php?aff=23124">去官网 AFF →</a></div>
-</body></html>
+</div>
+
+<script>
+var PLANS = [
+  {"vendor":"racknerd","vendorName":"RackNerd","name":"1GB KVM","priceText":"$21.99","period":"年","yearly":21.99,"route":"intl","routeName":"普通国际（美国机房）","status":"orderable","statusName":"可下单字样","aff":"https://my.racknerd.com/aff.php?aff=23124"},
+  {"vendor":"dmit","vendorName":"DMIT","name":"洛杉矶 Premium TINY","priceText":"$11.90","period":"月","yearly":142.80,"route":"gia","routeName":"CN2 GIA 精品","status":"notsoldout","statusName":"未示售罄","aff":"https://www.dmit.io/aff.php?aff=32996"},
+  {"vendor":"dmit","vendorName":"DMIT","name":"洛杉矶 AS3 Pro TINY","priceText":"$129.90","period":"年","yearly":129.90,"route":"as3","routeName":"AS3","status":"notsoldout","statusName":"未示售罄","aff":"https://www.dmit.io/aff.php?aff=32996"},
+  {"vendor":"hostdare","vendorName":"HostDare","name":"CSSD1","priceText":"$60.99","period":"年","yearly":60.99,"route":"gia","routeName":"CN2 GIA","status":"unverified","statusName":"实际库存未核实","aff":"https://bill.hostdare.com/aff.php?aff=4922"},
+  {"vendor":"hostdare","vendorName":"HostDare","name":"CSSD2","priceText":"$115.99","period":"年","yearly":115.99,"route":"gia","routeName":"CN2 GIA","status":"unverified","statusName":"实际库存未核实","aff":"https://bill.hostdare.com/aff.php?aff=4922"},
+  {"vendor":"bandwagonhost","vendorName":"BandwagonHost（搬瓦工）","name":"Basic","priceText":"$52.99","period":"6 个月起","yearly":105.98,"route":"multi","routeName":"多机房","status":"orderentry","statusName":"有 Order 入口","aff":"https://bandwagonhost.com/aff.php?aff=86747"},
+  {"vendor":"bandwagonhost","vendorName":"BandwagonHost（搬瓦工）","name":"E-Commerce","priceText":"$89.99","period":"3 个月起","yearly":359.96,"route":"multi","routeName":"多机房","status":"orderentry","statusName":"有 Order 入口","aff":"https://bandwagonhost.com/aff.php?aff=86747"}
+];
+var SNAPSHOT = "快照 2026-12-29，以商家页为准";
+var grid = document.getElementById('grid');
+var emptyEl = document.getElementById('empty');
+var countEl = document.getElementById('count');
+var sel = {
+  vendor: document.getElementById('f-vendor'),
+  route: document.getElementById('f-route'),
+  status: document.getElementById('f-status'),
+  sort: document.getElementById('f-sort')
+};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function currentState(){
+  return {vendor: sel.vendor.value, route: sel.route.value, status: sel.status.value, sort: sel.sort.value};
+}
+function syncHash(st){
+  var parts = [];
+  if (st.vendor !== 'all') parts.push('vendor=' + st.vendor);
+  if (st.route !== 'all') parts.push('route=' + st.route);
+  if (st.status !== 'all') parts.push('status=' + st.status);
+  if (st.sort !== 'default') parts.push('sort=' + st.sort);
+  var h = parts.length ? '#filters=' + parts.join('&') : '#';
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+function applyHash(){
+  var m = /#filters=([^#]*)/.exec(location.hash || '');
+  if (!m) return;
+  var pairs = m[1].split('&');
+  for (var i = 0; i < pairs.length; i++){
+    var kv = pairs[i].split('=');
+    var key = decodeURIComponent(kv[0] || ''), val = decodeURIComponent(kv[1] || '');
+    if (sel[key] && val){
+      for (var j = 0; j < sel[key].options.length; j++){
+        if (sel[key].options[j].value === val){ sel[key].value = val; break; }
+      }
+    }
+  }
+}
+function render(){
+  var st = currentState();
+  var list = PLANS.filter(function(p){
+    return (st.vendor === 'all' || p.vendor === st.vendor) &&
+           (st.route === 'all' || p.route === st.route) &&
+           (st.status === 'all' || p.status === st.status);
+  });
+  if (st.sort === 'asc') list = list.slice().sort(function(a,b){return a.yearly - b.yearly;});
+  if (st.sort === 'desc') list = list.slice().sort(function(a,b){return b.yearly - a.yearly;});
+  grid.innerHTML = list.map(function(p){
+    var badgeCls = p.status === 'unverified' ? 'badge warn' : 'badge';
+    return '<article class="card">' +
+      '<span class="vendor">' + esc(p.vendorName) + '</span>' +
+      '<h2>' + esc(p.name) + '</h2>' +
+      '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
+      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b><br>状态：<span class="' + badgeCls + '">' + esc(p.statusName) + '</span><br>' + SNAPSHOT + '</div>' +
+      '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
+      '</article>';
+  }).join('');
+  emptyEl.style.display = list.length ? 'none' : 'block';
+  countEl.textContent = '显示 ' + list.length + ' / ' + PLANS.length + ' 条';
+  syncHash(st);
+}
+Object.keys(sel).forEach(function(k){ sel[k].addEventListener('change', render); });
+window.addEventListener('hashchange', function(){ applyHash(); render(); });
+applyHash();
+render();
+</script>
+</body>
+</html>
