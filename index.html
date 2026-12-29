@@ -71,10 +71,9 @@ footer a{color:var(--acc)}
   <label>状态
     <select id="f-status">
       <option value="all">全部状态</option>
-      <option value="orderable">可下单字样</option>
-      <option value="notsoldout">未示售罄</option>
-      <option value="orderentry">有 Order 入口</option>
-      <option value="unverified">实际库存未核实</option>
+      <option value="in_stock">有货</option>
+      <option value="out_of_stock">缺货</option>
+      <option value="unknown">待核查</option>
     </select>
   </label>
   <label>排序
@@ -105,13 +104,13 @@ footer a{color:var(--acc)}
 
 <script>
 var PLANS = [
-  {"vendor":"racknerd","vendorName":"RackNerd","name":"1GB KVM","priceText":"$21.99","period":"年","yearly":21.99,"route":"intl","routeName":"普通国际（美国机房）","status":"orderable","statusName":"可下单字样","aff":"https://my.racknerd.com/aff.php?aff=23124"},
-  {"vendor":"dmit","vendorName":"DMIT","name":"洛杉矶 Premium TINY","priceText":"$11.90","period":"月","yearly":142.80,"route":"gia","routeName":"CN2 GIA 精品","status":"notsoldout","statusName":"未示售罄","aff":"https://www.dmit.io/aff.php?aff=32996"},
-  {"vendor":"dmit","vendorName":"DMIT","name":"洛杉矶 AS3 Pro TINY","priceText":"$129.90","period":"年","yearly":129.90,"route":"as3","routeName":"AS3","status":"notsoldout","statusName":"未示售罄","aff":"https://www.dmit.io/aff.php?aff=32996"},
-  {"vendor":"hostdare","vendorName":"HostDare","name":"CSSD1","priceText":"$60.99","period":"年","yearly":60.99,"route":"gia","routeName":"CN2 GIA","status":"unverified","statusName":"实际库存未核实","aff":"https://bill.hostdare.com/aff.php?aff=4922"},
-  {"vendor":"hostdare","vendorName":"HostDare","name":"CSSD2","priceText":"$115.99","period":"年","yearly":115.99,"route":"gia","routeName":"CN2 GIA","status":"unverified","statusName":"实际库存未核实","aff":"https://bill.hostdare.com/aff.php?aff=4922"},
-  {"vendor":"bandwagonhost","vendorName":"BandwagonHost（搬瓦工）","name":"Basic","priceText":"$52.99","period":"6 个月起","yearly":105.98,"route":"multi","routeName":"多机房","status":"orderentry","statusName":"有 Order 入口","aff":"https://bandwagonhost.com/aff.php?aff=86747"},
-  {"vendor":"bandwagonhost","vendorName":"BandwagonHost（搬瓦工）","name":"E-Commerce","priceText":"$89.99","period":"3 个月起","yearly":359.96,"route":"multi","routeName":"多机房","status":"orderentry","statusName":"有 Order 入口","aff":"https://bandwagonhost.com/aff.php?aff=86747"}
+  {"vendor":"racknerd","vendorName":"RackNerd","name":"1GB KVM","priceText":"$21.99","period":"年","yearly":21.99,"route":"intl","routeName":"普通国际（美国机房）","aff":"https://my.racknerd.com/aff.php?aff=23124"},
+  {"vendor":"dmit","vendorName":"DMIT","name":"洛杉矶 Premium TINY","priceText":"$11.90","period":"月","yearly":142.80,"route":"gia","routeName":"CN2 GIA 精品","aff":"https://www.dmit.io/aff.php?aff=32996"},
+  {"vendor":"dmit","vendorName":"DMIT","name":"洛杉矶 AS3 Pro TINY","priceText":"$129.90","period":"年","yearly":129.90,"route":"as3","routeName":"AS3","aff":"https://www.dmit.io/aff.php?aff=32996"},
+  {"vendor":"hostdare","vendorName":"HostDare","name":"CSSD1","priceText":"$60.99","period":"年","yearly":60.99,"route":"gia","routeName":"CN2 GIA","aff":"https://bill.hostdare.com/aff.php?aff=4922"},
+  {"vendor":"hostdare","vendorName":"HostDare","name":"CSSD2","priceText":"$115.99","period":"年","yearly":115.99,"route":"gia","routeName":"CN2 GIA","aff":"https://bill.hostdare.com/aff.php?aff=4922"},
+  {"vendor":"bandwagonhost","vendorName":"BandwagonHost（搬瓦工）","name":"Basic","priceText":"$52.99","period":"6 个月起","yearly":105.98,"route":"multi","routeName":"多机房","aff":"https://bandwagonhost.com/aff.php?aff=86747"},
+  {"vendor":"bandwagonhost","vendorName":"BandwagonHost（搬瓦工）","name":"E-Commerce","priceText":"$89.99","period":"3 个月起","yearly":359.96,"route":"multi","routeName":"多机房","aff":"https://bandwagonhost.com/aff.php?aff=86747"}
 ];
 var SNAPSHOT = "快照 2026-12-29，以商家页为准";
 var grid = document.getElementById('grid');
@@ -155,17 +154,16 @@ function render(){
   var list = PLANS.filter(function(p){
     return (st.vendor === 'all' || p.vendor === st.vendor) &&
            (st.route === 'all' || p.route === st.route) &&
-           (st.status === 'all' || p.status === st.status);
+           (st.status === 'all' || (p.stock || 'unknown') === st.status);
   });
   if (st.sort === 'asc') list = list.slice().sort(function(a,b){return a.yearly - b.yearly;});
   if (st.sort === 'desc') list = list.slice().sort(function(a,b){return b.yearly - a.yearly;});
   grid.innerHTML = list.map(function(p){
-    var badgeCls = p.status === 'unverified' ? 'badge warn' : 'badge';
     return '<article class="card">' +
       '<span class="vendor">' + esc(p.vendorName) + '</span>' +
       '<h2>' + esc(p.name) + '</h2>' +
       '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
-      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b>' + (p.specs ? '<br>规格：<b>' + esc(p.specs) + '</b>' : '') + '<br>状态：<span class="' + badgeCls + '">' + esc(p.statusName) + '</span>' + stockLine(p) + '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : SNAPSHOT) + '</div>' +
+      '<div class="rows">线路：<b>' + esc(p.routeName) + '</b>' + (p.specs ? '<br>规格：<b>' + esc(p.specs) + '</b>' : '') + stockLine(p) + '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : SNAPSHOT) + '</div>' +
       '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
       '</article>';
   }).join('');
@@ -177,9 +175,9 @@ Object.keys(sel).forEach(function(k){ sel[k].addEventListener('change', render);
 window.addEventListener('hashchange', function(){ applyHash(); render(); });
 function stockLine(p){
   if (!p.stock) return '';
-  var label = p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '库存未核实');
+  var label = p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '待核查');
   var cls = p.stock === 'in_stock' ? 'badge' : 'badge warn';
-  return '<br>巡检库存：<span class="' + cls + '">' + label + '</span>';
+  return '<br>库存：<span class="' + cls + '">' + label + '</span>';
 }
 applyHash();
 render();
@@ -202,7 +200,7 @@ fetch('restock_log.json', {cache: 'no-store'}).then(function(r){
   var evs = (log.events || []).slice().reverse();
   if (evs.length){
     document.getElementById('restock').innerHTML = evs.map(function(e){
-      return '<li style="padding:5px 0;border-bottom:1px dashed var(--line)">🔔 ' + esc(e.time) + ' · ' + esc(e.vendor) + '「' + esc(e.plan) + '」补货（巡检由缺货/未核实变为有货）</li>';
+      return '<li style="padding:5px 0;border-bottom:1px dashed var(--line)">🔔 ' + esc(e.time) + ' · ' + esc(e.vendor) + '「' + esc(e.plan) + '」补货（巡检由缺货/待核查变为有货）</li>';
     }).join('');
   }
 }).catch(function(){});
