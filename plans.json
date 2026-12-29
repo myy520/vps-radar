@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 10:05",
+  "generated_at": "2026-12-29 11:26",
   "tz": "Asia/Shanghai",
   "source": "stock_check.py v2：搬瓦工官方目录全量 + RackNerd 官网全量 + DMIT/HostDare 浏览器实查数据合并",
   "plans": [
@@ -12,10 +12,10 @@
       "yearly": 99.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=45",
       "stock": "in_stock",
       "evidence": "官方目录：5/5 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "3 vCPU · 2GB 内存 · 40GB SSD · 流量 2000GB/月 · 1000Mbps"
     },
     {
@@ -27,10 +27,10 @@
       "yearly": 199.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=46",
       "stock": "in_stock",
       "evidence": "官方目录：5/5 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "4 vCPU · 4GB 内存 · 80GB SSD · 流量 3000GB/月 · 1000Mbps"
     },
     {
@@ -42,10 +42,10 @@
       "yearly": 399.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=47",
       "stock": "in_stock",
       "evidence": "官方目录：5/5 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "5 vCPU · 8GB 内存 · 160GB SSD · 流量 4000GB/月 · 1000Mbps"
     },
     {
@@ -57,10 +57,10 @@
       "yearly": 799.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=48",
       "stock": "in_stock",
       "evidence": "官方目录：5/5 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "6 vCPU · 16GB 内存 · 320GB SSD · 流量 5000GB/月 · 1000Mbps"
     },
     {
@@ -72,10 +72,10 @@
       "yearly": 1199.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=49",
       "stock": "in_stock",
       "evidence": "官方目录：5/5 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "7 vCPU · 24GB 内存 · 480GB SSD · 流量 6000GB/月 · 1000Mbps"
     },
     {
@@ -87,10 +87,10 @@
       "yearly": 299.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=88",
       "stock": "in_stock",
       "evidence": "官方目录：15/15 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "3 vCPU · 2GB 内存 · 40GB SSD · 流量 2000GB/月 · 2500Mbps"
     },
     {
@@ -102,10 +102,10 @@
       "yearly": 549.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=89",
       "stock": "in_stock",
       "evidence": "官方目录：15/15 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "4 vCPU · 4GB 内存 · 80GB SSD · 流量 3000GB/月 · 2500Mbps"
     },
     {
@@ -117,10 +117,10 @@
       "yearly": 879.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=90",
       "stock": "in_stock",
       "evidence": "官方目录：15/15 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "6 vCPU · 8GB 内存 · 160GB SSD · 流量 5000GB/月 · 5000Mbps"
     },
     {
@@ -132,10 +132,10 @@
       "yearly": 1599.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=91",
       "stock": "in_stock",
       "evidence": "官方目录：15/15 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "8 vCPU · 16GB 内存 · 320GB SSD · 流量 8000GB/月 · 5000Mbps"
     },
     {
@@ -147,10 +147,10 @@
       "yearly": 2759.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=92",
       "stock": "in_stock",
       "evidence": "官方目录：15/15 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "10 vCPU · 31.9121GB 内存 · 640GB SSD · 流量 10000GB/月 · 10000Mbps"
     },
     {
@@ -162,10 +162,10 @@
       "yearly": 5499.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=93",
       "stock": "in_stock",
       "evidence": "官方目录：15/15 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 12000GB/月 · 10000Mbps"
     },
     {
@@ -177,10 +177,10 @@
       "yearly": 899.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=95",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "2 vCPU · 2GB 内存 · 40GB SSD · 流量 500GB/月 · 1000Mbps"
     },
     {
@@ -192,10 +192,10 @@
       "yearly": 1559.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=96",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "4 vCPU · 4GB 内存 · 80GB SSD · 流量 1000GB/月 · 1000Mbps"
     },
     {
@@ -207,10 +207,10 @@
       "yearly": 2999.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=97",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "6 vCPU · 8GB 内存 · 160GB SSD · 流量 2000GB/月 · 1000Mbps"
     },
     {
@@ -222,10 +222,10 @@
       "yearly": 5899.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=98",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "8 vCPU · 16GB 内存 · 320GB SSD · 流量 4000GB/月 · 1000Mbps"
     },
     {
@@ -237,10 +237,10 @@
       "yearly": 899.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=108",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "2 vCPU · 2GB 内存 · 40GB SSD · 流量 500GB/月 · 1200Mbps"
     },
     {
@@ -252,10 +252,10 @@
       "yearly": 1559.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=109",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "4 vCPU · 4GB 内存 · 80GB SSD · 流量 1000GB/月 · 1200Mbps"
     },
     {
@@ -267,10 +267,10 @@
       "yearly": 2999.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=110",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "6 vCPU · 8GB 内存 · 160GB SSD · 流量 2000GB/月 · 1200Mbps"
     },
     {
@@ -282,10 +282,10 @@
       "yearly": 5899.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=111",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "8 vCPU · 16GB 内存 · 320GB SSD · 流量 4000GB/月 · 1200Mbps"
     },
     {
@@ -297,10 +297,10 @@
       "yearly": 9989.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=122",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "10 vCPU · 32GB 内存 · 640GB SSD · 流量 6000GB/月 · 1000Mbps"
     },
     {
@@ -312,10 +312,10 @@
       "yearly": 9989.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=123",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "10 vCPU · 32GB 内存 · 640GB SSD · 流量 6000GB/月 · 1200Mbps"
     },
     {
@@ -327,10 +327,10 @@
       "yearly": 18989.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=124",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 8000GB/月 · 1000Mbps"
     },
     {
@@ -342,10 +342,10 @@
       "yearly": 18989.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=125",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 8000GB/月 · 1200Mbps"
     },
     {
@@ -357,10 +357,10 @@
       "yearly": 499.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=134",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "2 vCPU · 2GB 内存 · 40GB SSD · 流量 500GB/月 · 1500Mbps"
     },
     {
@@ -372,10 +372,10 @@
       "yearly": 869.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=135",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "4 vCPU · 4GB 内存 · 80GB SSD · 流量 1000GB/月 · 1500Mbps"
     },
     {
@@ -387,10 +387,10 @@
       "yearly": 1665.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=136",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "6 vCPU · 8GB 内存 · 160GB SSD · 流量 2000GB/月 · 1500Mbps"
     },
     {
@@ -402,10 +402,10 @@
       "yearly": 3199.0,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=137",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "8 vCPU · 16GB 内存 · 320GB SSD · 流量 4000GB/月 · 1500Mbps"
     },
     {
@@ -417,10 +417,10 @@
       "yearly": 5549.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=138",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "10 vCPU · 32GB 内存 · 640GB SSD · 流量 6000GB/月 · 1500Mbps"
     },
     {
@@ -432,10 +432,10 @@
       "yearly": 10559.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=139",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 8000GB/月 · 1500Mbps"
     },
     {
@@ -447,10 +447,10 @@
       "yearly": 6790.0,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=160",
       "stock": "in_stock",
       "evidence": "官方目录：15/15 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 15000GB/月 · 10000Mbps"
     },
     {
@@ -462,10 +462,10 @@
       "yearly": 8999.0,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=161",
       "stock": "in_stock",
       "evidence": "官方目录：15/15 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 20000GB/月 · 10000Mbps"
     },
     {
@@ -477,10 +477,10 @@
       "yearly": 399.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=165",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "3 vCPU · 2.04297GB 内存 · 40GB SSD · 流量 2000GB/月 · 2500Mbps"
     },
     {
@@ -492,10 +492,10 @@
       "yearly": 699.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=166",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "4 vCPU · 4.04297GB 内存 · 80GB SSD · 流量 3000GB/月 · 2500Mbps"
     },
     {
@@ -507,10 +507,10 @@
       "yearly": 1099.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=167",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "6 vCPU · 8.0625GB 内存 · 160GB SSD · 流量 5000GB/月 · 5000Mbps"
     },
     {
@@ -522,10 +522,10 @@
       "yearly": 1999.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=168",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "8 vCPU · 16.125GB 内存 · 320GB SSD · 流量 8000GB/月 · 5000Mbps"
     },
     {
@@ -537,10 +537,10 @@
       "yearly": 3699.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=169",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "10 vCPU · 32.1621GB 内存 · 640GB SSD · 流量 10000GB/月 · 10000Mbps"
     },
     {
@@ -552,10 +552,10 @@
       "yearly": 6999.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=170",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 12000GB/月 · 10000Mbps"
     },
     {
@@ -567,10 +567,10 @@
       "yearly": 8799.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=171",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 15000GB/月 · 10000Mbps"
     },
     {
@@ -582,10 +582,10 @@
       "yearly": 11598.99,
       "route": "multi",
       "routeName": "多机房",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=172",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 20000GB/月 · 10000Mbps"
     },
     {
@@ -597,10 +597,10 @@
       "yearly": 499.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=173",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "2 vCPU · 2GB 内存 · 40GB SSD · 流量 500GB/月 · 1500Mbps"
     },
     {
@@ -612,10 +612,10 @@
       "yearly": 869.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=174",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "4 vCPU · 4GB 内存 · 80GB SSD · 流量 1000GB/月 · 1500Mbps"
     },
     {
@@ -627,10 +627,10 @@
       "yearly": 1665.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=175",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "6 vCPU · 8GB 内存 · 160GB SSD · 流量 2000GB/月 · 2500Mbps"
     },
     {
@@ -642,10 +642,10 @@
       "yearly": 3199.0,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=176",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "8 vCPU · 16GB 内存 · 320GB SSD · 流量 4000GB/月 · 2500Mbps"
     },
     {
@@ -657,10 +657,10 @@
       "yearly": 5549.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=177",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "10 vCPU · 32GB 内存 · 640GB SSD · 流量 6000GB/月 · 5000Mbps"
     },
     {
@@ -672,10 +672,10 @@
       "yearly": 10559.99,
       "route": "gia",
       "routeName": "CN2 GIA",
-      "aff": "https://bandwagonhost.com/aff.php?aff=86747",
+      "aff": "https://bandwagonhost.com/aff.php?aff=86747&pid=178",
       "stock": "in_stock",
       "evidence": "官方目录：1/1 个机房有货",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "12 vCPU · 64GB 内存 · 1280GB SSD · 流量 8000GB/月 · 5000Mbps"
     },
     {
@@ -687,10 +687,10 @@
       "yearly": 21.99,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=952",
       "stock": "in_stock",
       "evidence": "官网特价页在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "1 vCPU · 20GB SSD · 1GB 内存 · 流量 3TB/月 · 1Gbps"
     },
     {
@@ -702,10 +702,10 @@
       "yearly": 35.99,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=953",
       "stock": "in_stock",
       "evidence": "官网特价页在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "2 vCPU · 35GB SSD · 2GB 内存 · 流量 5TB/月 · 1Gbps"
     },
     {
@@ -717,10 +717,10 @@
       "yearly": 59.99,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=954",
       "stock": "in_stock",
       "evidence": "官网特价页在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "3 vCPU · 60GB SSD · 4GB 内存 · 流量 7TB/月 · 1Gbps"
     },
     {
@@ -732,10 +732,10 @@
       "yearly": 89.99,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=955",
       "stock": "in_stock",
       "evidence": "官网特价页在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "6 vCPU · 100GB SSD · 6GB 内存 · 流量 12TB/月 · 1Gbps"
     },
     {
@@ -747,10 +747,10 @@
       "yearly": 119.99,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=956",
       "stock": "in_stock",
       "evidence": "官网特价页在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "7 vCPU · 150GB SSD · 8GB 内存 · 流量 20TB/月 · 1Gbps"
     },
     {
@@ -762,10 +762,10 @@
       "yearly": 26.99,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=1",
       "stock": "in_stock",
       "evidence": "官网 KVM 页价格表在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "1 vCPU · 512MB 内存 · 30GB SSD · 流量 500GB/月 · 1Gbps"
     },
     {
@@ -777,10 +777,10 @@
       "yearly": 215.88,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=20",
       "stock": "in_stock",
       "evidence": "官网 KVM 页价格表在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "2 vCPU · 1GB 内存 · 50GB SSD · 流量 1TB/月 · 1Gbps"
     },
     {
@@ -792,10 +792,10 @@
       "yearly": 247.08,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=21",
       "stock": "in_stock",
       "evidence": "官网 KVM 页价格表在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "3 vCPU · 2GB 内存 · 75GB SSD · 流量 2TB/月 · 1Gbps"
     },
     {
@@ -807,10 +807,10 @@
       "yearly": 295.08,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=22",
       "stock": "in_stock",
       "evidence": "官网 KVM 页价格表在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "4 vCPU · 4GB 内存 · 130GB SSD · 流量 3TB/月 · 1Gbps"
     },
     {
@@ -822,10 +822,10 @@
       "yearly": 331.08,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=23",
       "stock": "in_stock",
       "evidence": "官网 KVM 页价格表在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "5 vCPU · 6GB 内存 · 170GB SSD · 流量 4TB/月 · 1Gbps"
     },
     {
@@ -837,10 +837,10 @@
       "yearly": 439.08,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=24",
       "stock": "in_stock",
       "evidence": "官网 KVM 页价格表在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "6 vCPU · 8GB 内存 · 220GB SSD · 流量 5TB/月 · 1Gbps"
     },
     {
@@ -852,10 +852,10 @@
       "yearly": 671.88,
       "route": "intl",
       "routeName": "普通国际（美国机房）",
-      "aff": "https://my.racknerd.com/aff.php?aff=23124",
+      "aff": "https://my.racknerd.com/aff.php?aff=23124&pid=25",
       "stock": "in_stock",
       "evidence": "官网 KVM 页价格表在列且含加购链接",
-      "checked_at": "2026-12-29 10:05",
+      "checked_at": "2026-12-29 11:26",
       "specs": "7 vCPU · 12GB 内存 · 300GB SSD · 流量 6TB/月 · 1Gbps"
     },
     {
@@ -1752,7 +1752,7 @@
       "yearly": 142.8,
       "route": "gia",
       "routeName": "CN2 GIA 精品 · Premium AS3",
-      "aff": "https://www.dmit.io/aff.php?aff=32996",
+      "aff": "https://www.dmit.io/aff.php?aff=32996&pid=253",
       "stock": "out_of_stock",
       "evidence": "官网订购页标注 Out of Stock（浏览器实查 2026-12-29 10:01）",
       "checked_at": "2026-12-29 10:01",
