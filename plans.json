@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 09:43",
+  "generated_at": "2026-12-29 09:53",
   "tz": "Asia/Shanghai",
   "source": "stock_check.py 每小时自动巡检商家公开页",
   "plans": [
@@ -29,27 +29,27 @@
       "route": "gia",
       "routeName": "CN2 GIA 精品",
       "aff": "https://www.dmit.io/aff.php?aff=32996",
-      "stock": "unknown",
-      "evidence": "抓取失败：https://www.dmit.io/ -> HTTPError: HTTP Error 403: Forbidden; https://www.d",
-      "checked_at": "2026-12-29 09:43",
+      "stock": "out_of_stock",
+      "evidence": "DMIT 订购页明确显示缺货、暂停下单（浏览器实查 09:53）",
+      "checked_at": "2026-12-29 09:53",
       "price_found": null,
-      "specs": ""
+      "specs": "1 vCore · 2GB 内存 · 20GB SSD · 流量 1000GB/月 · 1Gbps"
     },
     {
       "vendor": "dmit",
       "vendorName": "DMIT",
       "name": "洛杉矶 AS3 Pro TINY",
-      "priceText": "$129.90",
-      "period": "年",
-      "yearly": 129.9,
+      "priceText": "$11.90",
+      "period": "月",
+      "yearly": 142.8,
       "route": "as3",
       "routeName": "AS3",
       "aff": "https://www.dmit.io/aff.php?aff=32996",
-      "stock": "unknown",
-      "evidence": "抓取失败：https://www.dmit.io/ -> HTTPError: HTTP Error 403: Forbidden; https://www.d",
-      "checked_at": "2026-12-29 09:43",
+      "stock": "out_of_stock",
+      "evidence": "DMIT 订购配置器标注 Out of Stock（浏览器实查 09:53）",
+      "checked_at": "2026-12-29 09:53",
       "price_found": null,
-      "specs": ""
+      "specs": "1 vCore · 2GB 内存 · 20GB SSD · 流量 1000GB/月 · 1Gbps"
     },
     {
       "vendor": "hostdare",
@@ -61,11 +61,11 @@
       "route": "gia",
       "routeName": "CN2 GIA",
       "aff": "https://bill.hostdare.com/aff.php?aff=4922",
-      "stock": "unknown",
-      "evidence": "抓取失败：https://bill.hostdare.com/index.php?rp=/store -> HTTPError: HTTP Error 403:",
-      "checked_at": "2026-12-29 09:43",
+      "stock": "out_of_stock",
+      "evidence": "HostDare 商店页标注「0 可用」（浏览器实查 09:53）",
+      "checked_at": "2026-12-29 09:53",
       "price_found": null,
-      "specs": ""
+      "specs": "1 vCPU · 1GB 内存 · 25GB NVMe SSD · 流量 500GB/月 · 50Mbps"
     },
     {
       "vendor": "hostdare",
@@ -77,11 +77,11 @@
       "route": "gia",
       "routeName": "CN2 GIA",
       "aff": "https://bill.hostdare.com/aff.php?aff=4922",
-      "stock": "unknown",
-      "evidence": "抓取失败：https://bill.hostdare.com/index.php?rp=/store -> HTTPError: HTTP Error 403:",
-      "checked_at": "2026-12-29 09:43",
+      "stock": "out_of_stock",
+      "evidence": "HostDare 商店页标注「0 可用」（浏览器实查 09:53）",
+      "checked_at": "2026-12-29 09:53",
       "price_found": null,
-      "specs": ""
+      "specs": "2 vCPU · 2GB 内存 · 50GB NVMe SSD · 流量 1000GB/月 · 60Mbps"
     },
     {
       "vendor": "bandwagonhost",
