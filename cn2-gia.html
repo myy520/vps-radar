@@ -37,6 +37,11 @@ section.box p,section.box li{color:#c6d3e6;font-size:15px}
 ul.restock{list-style:none;padding:0;margin:8px 0}
 ul.restock li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+
+.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:20px 0}
+.pager button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 13px;cursor:pointer;font-size:14px}
+.pager button.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+.pager button:disabled{opacity:.35;cursor:default}
 </style>
 </head>
 <body>
@@ -56,6 +61,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-si
 </div>
 
 <main class="grid" id="grid"></main>
+<nav class="pager" id="pager"></nav>
 <p class="note" id="empty" style="display:none">暂无 CN2 GIA 套餐数据（plans.json 加载失败时会出现此提示）。</p>
 
 <section class="box">
@@ -115,7 +121,13 @@ fetch('plans.json', {cache: 'no-store'}).then(function(r){
   document.getElementById('st-out').textContent = plans.filter(function(p){ return p.stock === 'out_of_stock'; }).length;
   var u = document.getElementById('updated');
   if (u && data.generated_at) u.textContent = '最后更新：' + data.generated_at + ' · 每小时自动巡检，库存为巡检快照、以商家页为准';
-  document.getElementById('grid').innerHTML = plans.map(function(p){
+  var GIA_PAGE_SIZE = 60, giaPage = 1;
+  function drawGiaPage(){
+    var totalPages = Math.max(1, Math.ceil(plans.length / GIA_PAGE_SIZE));
+    if (giaPage > totalPages) giaPage = totalPages;
+    if (giaPage < 1) giaPage = 1;
+    var items = plans.slice((giaPage - 1) * GIA_PAGE_SIZE, giaPage * GIA_PAGE_SIZE);
+    document.getElementById('grid').innerHTML = items.map(function(p){
     return '<article class="card">' +
       '<span class="vendor">' + esc(p.vendorName) + '</span>' +
       '<h2>' + esc(p.name) + '</h2>' +
@@ -126,7 +138,33 @@ fetch('plans.json', {cache: 'no-store'}).then(function(r){
       '<br>' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准') : '') + '</div>' +
       '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
       '</article>';
-  }).join('');
+    }).join('');
+    var el = document.getElementById('pager');
+    if (totalPages <= 1){ el.innerHTML = ''; }
+    else {
+      var nums = [];
+      for (var i = 1; i <= totalPages; i++){
+        if (i === 1 || i === totalPages || Math.abs(i - giaPage) <= 2) nums.push(i);
+        else if (nums[nums.length - 1] !== '…') nums.push('…');
+      }
+      var h = '<button data-pg="prev"' + (giaPage === 1 ? ' disabled' : '') + '>上一页</button>';
+      nums.forEach(function(n){
+        if (n === '…') h += '<span>…</span>';
+        else h += '<button data-pg="' + n + '"' + (n === giaPage ? ' class="on"' : '') + '>' + n + '</button>';
+      });
+      h += '<button data-pg="next"' + (giaPage === totalPages ? ' disabled' : '') + '>下一页</button>';
+      el.innerHTML = h;
+    }
+  }
+  document.getElementById('pager').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    var v = b.getAttribute('data-pg');
+    if (v === 'prev') giaPage--; else if (v === 'next') giaPage++; else giaPage = parseInt(v, 10);
+    drawGiaPage();
+    document.getElementById('grid').scrollIntoView({block: 'start'});
+  });
+  drawGiaPage();
   if (!plans.length) document.getElementById('empty').style.display = 'block';
 }).catch(function(){
   document.getElementById('empty').style.display = 'block';
