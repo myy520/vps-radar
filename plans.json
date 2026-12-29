@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 09:15",
+  "generated_at": "2026-12-29 09:18",
   "tz": "Asia/Shanghai",
   "source": "stock_check.py 每小时自动巡检商家公开页",
   "plans": [
@@ -17,8 +17,9 @@
       "aff": "https://my.racknerd.com/aff.php?aff=23124",
       "stock": "in_stock",
       "evidence": "套餐价格在售页出现且页面含加购链接 https://my.racknerd.com/cart.php?a=add&pid=952",
-      "checked_at": "2026-12-29 09:15",
-      "price_found": null
+      "checked_at": "2026-12-29 09:18",
+      "price_found": null,
+      "specs": "1 vCPU · 1GB 内存 · 20GB SSD"
     },
     {
       "vendor": "dmit",
@@ -34,8 +35,9 @@
       "aff": "https://www.dmit.io/aff.php?aff=32996",
       "stock": "unknown",
       "evidence": "抓取失败：https://www.dmit.io/ -> HTTPError: HTTP Error 403: Forbidden; https://www.d",
-      "checked_at": "2026-12-29 09:15",
-      "price_found": null
+      "checked_at": "2026-12-29 09:18",
+      "price_found": null,
+      "specs": ""
     },
     {
       "vendor": "dmit",
@@ -51,8 +53,9 @@
       "aff": "https://www.dmit.io/aff.php?aff=32996",
       "stock": "unknown",
       "evidence": "抓取失败：https://www.dmit.io/ -> HTTPError: HTTP Error 403: Forbidden; https://www.d",
-      "checked_at": "2026-12-29 09:15",
-      "price_found": null
+      "checked_at": "2026-12-29 09:18",
+      "price_found": null,
+      "specs": ""
     },
     {
       "vendor": "hostdare",
@@ -68,8 +71,9 @@
       "aff": "https://bill.hostdare.com/aff.php?aff=4922",
       "stock": "unknown",
       "evidence": "抓取失败：https://bill.hostdare.com/index.php?rp=/store -> HTTPError: HTTP Error 403:",
-      "checked_at": "2026-12-29 09:15",
-      "price_found": null
+      "checked_at": "2026-12-29 09:18",
+      "price_found": null,
+      "specs": ""
     },
     {
       "vendor": "hostdare",
@@ -85,8 +89,9 @@
       "aff": "https://bill.hostdare.com/aff.php?aff=4922",
       "stock": "unknown",
       "evidence": "抓取失败：https://bill.hostdare.com/index.php?rp=/store -> HTTPError: HTTP Error 403:",
-      "checked_at": "2026-12-29 09:15",
-      "price_found": null
+      "checked_at": "2026-12-29 09:18",
+      "price_found": null,
+      "specs": ""
     },
     {
       "vendor": "bandwagonhost",
@@ -102,8 +107,9 @@
       "aff": "https://bandwagonhost.com/aff.php?aff=86747",
       "stock": "in_stock",
       "evidence": "官方目录 40G KVM - PROMO @ Amsterdam $52.99/semiannually available=true（共 5/5 个机房有货）",
-      "checked_at": "2026-12-29 09:15",
-      "price_found": null
+      "checked_at": "2026-12-29 09:18",
+      "price_found": null,
+      "specs": "3 vCPU · 2GB 内存 · 40GB SSD · 流量 2000GB/月"
     },
     {
       "vendor": "bandwagonhost",
@@ -119,8 +125,9 @@
       "aff": "https://bandwagonhost.com/aff.php?aff=86747",
       "stock": "in_stock",
       "evidence": "官方目录 SPECIAL 40G KVM PROMO V5 - CN2 GIA ECOMMERCE @ Los Angeles $89.99/quarterly",
-      "checked_at": "2026-12-29 09:15",
-      "price_found": null
+      "checked_at": "2026-12-29 09:18",
+      "price_found": null,
+      "specs": "3 vCPU · 2GB 内存 · 40GB SSD · 流量 2000GB/月"
     }
   ]
 }
