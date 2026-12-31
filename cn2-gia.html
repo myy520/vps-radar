@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CN2 GIA 线路 VPS 专题 — 库存巡检与挑选指南 · VPS 雷达</title>
 <link rel="canonical" href="https://myy520.github.io/vps-radar/cn2-gia.html">
-<meta name="description" content="VPS 雷达 CN2 GIA 专题：每小时自动巡检在列的 CN2 GIA 套餐库存（DMIT、HostDare 等），附 CN2 GIA 是什么、与 CN2 GT/普通 163 的区别、挑选要点与常见问题。含推广链接披露。">
+<meta name="description" content="VPS 雷达 CN2 GIA 专题：每小时自动巡检在列的 CN2 GIA 套餐库存（DMIT 等），附 CN2 GIA 是什么、与 CN2 GT/普通 163 的区别、挑选要点与常见问题。含推广链接披露。">
 <meta property="og:title" content="CN2 GIA 线路 VPS 专题 — 库存巡检与挑选指南 · VPS 雷达">
-<meta property="og:description" content="VPS 雷达 CN2 GIA 专题：每小时自动巡检在列的 CN2 GIA 套餐库存（DMIT、HostDare 等），附 CN2 GIA 是什么、与 CN2 GT/普通 163 的区别、挑选要点与常见问题。含推广链接披露。">
+<meta property="og:description" content="VPS 雷达 CN2 GIA 专题：每小时自动巡检在列的 CN2 GIA 套餐库存（DMIT 等），附 CN2 GIA 是什么、与 CN2 GT/普通 163 的区别、挑选要点与常见问题。含推广链接披露。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myy520.github.io/vps-radar/cn2-gia.html">
 <meta property="og:site_name" content="VPS 雷达">
@@ -145,9 +145,9 @@ footer a{color:var(--acc)}
 </section>
 
 <footer>
-  <p><b>推广披露（AFF）：</b>本页含 BandwagonHost（搬瓦工）、DMIT、HostDare 等商家推广链接，均加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。</p>
+  <p><b>推广披露（AFF）：</b>本页含 BandwagonHost（搬瓦工）、DMIT 等商家推广链接，均加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。</p>
   <p><b>数据口径：</b>库存与价格由脚本每小时自动巡检商家公开页面生成（plans.json），是巡检快照、不是秒级实时库存；年价换算仅用于排序。</p>
-  <p>商家与主题专题：<a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工套餐大全</a> · <a href="dmit.html">DMIT 洛杉矶库存与补货</a> · <a href="hostdare.html">HostDare 套餐大全</a> · <a href="racknerd.html">RackNerd 年付低价</a> · <a href="cheap-vps.html">便宜 VPS 年付合集</a></p>
+  <p>商家与主题专题：<a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工套餐大全</a> · <a href="dmit.html">DMIT 洛杉矶库存与补货</a> · <a href="racknerd.html">RackNerd 年付低价</a> · <a href="cheap-vps.html">便宜 VPS 年付合集</a></p>
   <p>库存与价格变化播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a> · <a href="./">全部套餐目录</a> · 项目仓库 <a href="https://github.com/myy520/vps-radar" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 </div>
@@ -155,7 +155,7 @@ footer a{color:var(--acc)}
 <script>
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function isStale(p){
-  if (!p || (p.vendor !== 'dmit' && p.vendor !== 'hostdare') || !p.checked_at) return false;
+  if (!p || p.vendor !== 'dmit' || !p.checked_at) return false;
   var t = new Date(String(p.checked_at).replace(' ', 'T') + '+08:00').getTime();
   return isFinite(t) && (Date.now() - t > 2 * 3600 * 1000);
 }

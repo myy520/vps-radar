@@ -104,7 +104,7 @@ footer a{color:var(--acc)}
   <h1>💸 RackNerd 套餐大全 · 年付低价</h1>
   <p class="sub">本页只收录 RackNerd 特价页与常规 KVM 页的套餐，主打年付低价，库存每小时自动巡检更新，是巡检快照、以商家页为准。</p>
   <p class="note">披露：本页按钮含推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
-  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
+  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
 </header>
 
 <div class="stats">
@@ -146,9 +146,9 @@ footer a{color:var(--acc)}
 </section>
 
 <footer>
-  <p><b>推广披露（AFF）：</b>本页含搬瓦工 BandwagonHost、DMIT、RackNerd、HostDare 四家推广链接，均加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页为巡检快照，不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。不保证任何套餐有货或适合你。</p>
+  <p><b>推广披露（AFF）：</b>本页含搬瓦工 BandwagonHost、DMIT、RackNerd 三家推广链接，均加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页为巡检快照，不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。不保证任何套餐有货或适合你。</p>
   <p><b>数据口径：</b>本页价格与状态由脚本每小时自动巡检商家公开页面生成（plans.json），是巡检快照、不是秒级实时库存；年价换算仅用于排序与筛选，实际付款以商家页面标示的原价与周期为准。下单前请到商家页面再次确认。</p>
-  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="hostdare.html">HostDare</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
+  <p class="topics">专题导航：<a href="./">全部套餐目录</a> · <a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工</a> · <a href="dmit.html">DMIT</a> · <a href="racknerd.html">RackNerd</a> · <a href="cheap-vps.html">便宜年付合集</a></p>
   <p>库存与价格变化播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a> · 项目仓库 <a href="https://github.com/myy520/vps-radar" target="_blank" rel="noopener">GitHub</a></p>
 </footer>
 </div>
@@ -156,7 +156,7 @@ footer a{color:var(--acc)}
 <script>
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function isStale(p){
-  if (!p || (p.vendor !== 'dmit' && p.vendor !== 'hostdare') || !p.checked_at) return false;
+  if (!p || p.vendor !== 'dmit' || !p.checked_at) return false;
   var t = new Date(String(p.checked_at).replace(' ', 'T') + '+08:00').getTime();
   return isFinite(t) && (Date.now() - t > 2 * 3600 * 1000);
 }

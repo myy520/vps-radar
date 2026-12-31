@@ -1,6 +1,6 @@
 # HostDare CN2 GIA CSSD1：$60.99/年，当前缺货（2026-12-22 核查）
 
-> **推广披露（AFF）：** 本文包含 HostDare 推广链接。你通过本文链接购买时，我可能获得佣金；这不会增加你的购买价格。是否购买请以官网结算页的价格、库存与条款为准。
+> 本站已下架该商家套餐，本文仅作历史核查记录保留，不再提供购买链接。
 
 ## 结论先说
 
@@ -65,8 +65,5 @@ HostDare 洛杉矶 CN2 GIA 线路的入门款 **CSSD1 为 $60.99 USD/年**，但
 
 ## 链接
 
-- HostDare 推广链接（AFF）：https://bill.hostdare.com/aff.php?aff=4922
-- 官网套餐分类页：https://bill.hostdare.com/store/premium-china-optimized-nvme-kvm
 - Telegram 频道：https://t.me/vpsradarcheck
 
-> 再次披露：上方 HostDare 链接为推广链接（AFF），通过它购买我可能获得佣金，你的购买价格不受影响。价格与库存为 2026-12-22 核查结果，之后可能变化，请以官网为准。
