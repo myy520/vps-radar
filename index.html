@@ -264,7 +264,7 @@ function updateStats(){
 function isStale(p){
   if (!p || p.vendor !== 'dmit' || !p.checked_at) return false;
   var t = new Date(String(p.checked_at).replace(' ', 'T') + '+08:00').getTime();
-  return isFinite(t) && (Date.now() - t > 2 * 3600 * 1000);
+  return isFinite(t) && (Date.now() - t > 26 * 3600 * 1000);
 }
 function stockLine(p){
   if (!p.stock) return '';
