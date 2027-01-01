@@ -102,6 +102,24 @@ footer p{margin:5px 0}
  .count{margin-left:0;width:100%}
  select{flex:1}
 }
+
+/* Swiss polish: mono labels, hairlines, tabular nums, focus, motion */
+:root{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.eyebrow,.live,.chips .lab,.meta,.disc,.updated{font-family:var(--mono);letter-spacing:.06em}
+.stat b,.cprice,.feat .price{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+h1{font-weight:650}
+.card{border-radius:14px;box-shadow:inset 0 1px 0 #ffffff08}
+.card h3{font-size:17px;letter-spacing:-.01em;word-break:break-all}
+.specs{border-top:1px solid var(--line);padding-top:10px;line-height:1.7}
+.chip{min-height:36px}.chip:focus-visible,.buy:focus-visible,.btn:focus-visible,select:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
+.search:focus-within{border-color:var(--grn);box-shadow:0 0 0 3px #2ee59d22}
+.toolbar{box-shadow:0 18px 40px -24px #000}
+.feat{position:relative;overflow:hidden}
+.feat:after{content:"";position:absolute;inset:auto -30% -55% auto;width:260px;height:260px;border:1px solid #2ee59d33;border-radius:50%;box-shadow:0 0 0 36px #2ee59d0d,0 0 0 72px #2ee59d08;pointer-events:none}
+.grid .card{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:860px){.stats{display:grid;grid-template-columns:repeat(3,1fr)}.feat .price{font-size:38px}h1{font-size:34px}}
 </style>
 </head>
 <body>
@@ -125,7 +143,6 @@ footer p{margin:5px 0}
 <div class="stat"><b id="st-total">–</b><span>监控套餐</span></div>
 <div class="stat"><b class="g" id="st-in">–</b><span>有货可买</span></div>
 <div class="stat"><b id="st-out">–</b><span>缺货蹲补货</span></div>
-<div class="stat"><b class="a" id="st-unk">–</b><span>待核查</span></div>
 </div>
 <p class="updated" id="updated">数据加载中…</p>
 </div>
@@ -187,7 +204,7 @@ footer p{margin:5px 0}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const STOCK={in_stock:['有货','b-in'],out_of_stock:['缺货','b-out'],unknown:['待核查','b-unk']};
+const STOCK={in_stock:['有货','b-in'],out_of_stock:['缺货','b-out'],unknown:['缺货蹲补货','b-out']};
 let plans=[],shown=24;
 const F={vendor:'all',stock:'all',route:'all',q:'',sort:'default'};
 
@@ -212,7 +229,7 @@ function chips(el,items,key){
 function syncChips(){
   const vendors=[['all','全部商家'],...[...new Map(plans.map(p=>[p.vendor,p.vendorName])).entries()]];
   chips($('#chips-vendor'),vendors,'vendor');
-  chips($('#chips-stock'),[['all','全部状态'],['in_stock','只看有货'],['out_of_stock','缺货'],['unknown','待核查']],'stock');
+  chips($('#chips-stock'),[['all','全部状态'],['in_stock','只看有货'],['out_of_stock','缺货']],'stock');
   const routes=[['all','全部线路'],...[...new Set(plans.map(p=>routeGroup(p.routeName)))].map(r=>[r,r])];
   chips($('#chips-route'),routes,'route');
   const c=$('#count');$('#chips-route').appendChild(c);
@@ -223,7 +240,7 @@ function filtered(){
     (F.stock==='all'||p.stock===F.stock)&&
     (F.route==='all'||routeGroup(p.routeName)===F.route)&&
     (!F.q||(p.name+' '+p.vendorName+' '+p.routeName+' '+(p.specs||'')).toLowerCase().includes(F.q)));
-  const rank={in_stock:0,unknown:1,out_of_stock:2};
+  const rank={in_stock:0,unknown:2,out_of_stock:2};
   const yr=p=>p.yearly??1e9;
   if(F.sort==='price-asc')list.sort((a,b)=>yr(a)-yr(b));
   else if(F.sort==='price-desc')list.sort((a,b)=>yr(b)-yr(a));
@@ -235,7 +252,7 @@ function card(p){
   const [label,cls]=STOCK[p.stock]||STOCK.unknown;
   const buy=p.stock==='in_stock'
     ?`<a class="buy" href="${esc(p.aff)}" target="_blank" rel="noopener sponsored">去下单（推广链接）→</a>`
-    :`<a class="buy wait" href="${esc(p.aff)}" target="_blank" rel="noopener sponsored">${p.stock==='unknown'?'去官网确认':'缺货 · 去官网蹲补货'}</a>`;
+    :`<a class="buy wait" href="${esc(p.aff)}" target="_blank" rel="noopener sponsored">${'缺货 · 去官网蹲补货'}</a>`;
   return `<article class="card${p.stock==='out_of_stock'?' out':''}">
     <div class="crow"><span class="vendor">${esc(p.vendorName)}</span><span class="badge ${cls}">${label}</span></div>
     <h3>${esc(p.name)}</h3>
@@ -263,8 +280,7 @@ fetch('plans.json').then(r=>r.json()).then(d=>{
   const n=s=>plans.filter(p=>p.stock===s).length;
   $('#st-total').textContent=plans.length;
   $('#st-in').textContent=n('in_stock');
-  $('#st-out').textContent=n('out_of_stock');
-  $('#st-unk').textContent=n('unknown');
+  $('#st-out').textContent=n('out_of_stock')+n('unknown');
   $('#updated').textContent=`最近一次数据变化：${d.generated_at||'—'}（北京时间）· 每 15 分钟巡检，有变化才更新`;
   syncChips();render();
 }).catch(()=>{
