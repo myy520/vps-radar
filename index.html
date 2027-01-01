@@ -1,365 +1,276 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VPS 雷达 — VPS 套餐库存与价格导航</title>
-<link rel="canonical" href="https://myy520.github.io/vps-radar/">
 <meta name="description" content="便宜 VPS 先看有货的：RackNerd 1GB $21.99/年有货，搬瓦工 Basic $52.99/6个月起，DMIT 洛杉矶 TINY $11.90/月缺货盯补货。价格库存每日核查，推广链接有披露。">
 <meta property="og:title" content="VPS 雷达 — VPS 套餐库存与价格导航">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myy520.github.io/vps-radar/">
 <meta property="og:site_name" content="VPS 雷达">
 <meta property="og:description" content="便宜 VPS 先看有货的：RackNerd 1GB $21.99/年有货，搬瓦工 Basic $52.99/6个月起，DMIT 洛杉矶 TINY $11.90/月缺货盯补货。价格库存每日核查，推广链接有披露。">
+<link rel="canonical" href="https://myy520.github.io/vps-radar/">
 <style>
-:root{--bg:#0b1220;--card:#182741;--line:#3a5a8c;--txt:#f4f8ff;--mut:#c9d9f2;--acc:#6cb5ff;--ok:#3ecf8e;--warn:#ffb454;--out:#ff9d8a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.6}
-a{color:var(--acc)}a:visited{color:var(--acc)}a:hover{color:#9fd0ff}
-.topbar{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1200px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-size:17px;font-weight:700;color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
-.brand:visited{color:var(--txt)}
-.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:var(--mut)}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 8px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
-.topnav{display:flex;gap:20px;font-size:14px}
-.topnav a{text-decoration:none}
-.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 48px}
-.hero h1{font-size:30px;font-weight:700;margin:6px 0 8px}
-.hero .sub{color:var(--mut);margin:0 0 12px;font-size:15px}
-.hero .meta,.cap-line{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--mut);margin:0 8px 8px 0}
-.note{color:var(--mut);font-size:13px}
-.topics{font-size:13px;color:var(--mut);margin:10px 0}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;display:inline-flex;align-items:baseline;gap:8px}
-.stat b{font-size:19px;font-weight:700}
-.stat span{color:var(--mut);font-size:13px}
-.filters{position:sticky;top:56px;z-index:50;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0;box-shadow:0 10px 28px rgba(0,0,0,.35)}
-.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:4px}
-.filters select,.filters input{background:#0e1830;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
-.filters select{appearance:none;-webkit-appearance:none;padding-right:32px;min-width:132px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236cb5ff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-.filters .f-search{flex:1 1 220px}
-.filters .f-search input{width:100%}
-.toggle{display:inline-flex;align-items:center;gap:7px;background:#0e1830;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer}
-.toggle .dot{width:8px;height:8px;border-radius:50%;background:#5b6b84}
-.toggle.on{border-color:var(--ok);color:var(--ok);background:rgba(62,207,142,.13)}
-.toggle.on .dot{background:var(--ok)}
-.count{margin-left:auto;font-size:13px;color:var(--mut);padding-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:7px;transition:transform .15s ease,border-color .15s ease}
-.card:hover{transform:translateY(-2px);border-color:var(--acc)}
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.vendor{font-size:12px;font-weight:600;color:var(--acc);background:rgba(108,179,255,.12);border:1px solid rgba(108,179,255,.35);border-radius:999px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stock{font-size:12px;display:inline-flex;align-items:center;gap:6px;border:1px solid;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.stock .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-.st-in{color:var(--ok);background:rgba(62,207,142,.12);border-color:rgba(62,207,142,.45)}
-.st-out{color:var(--out);background:rgba(255,120,100,.10);border-color:rgba(255,120,100,.35)}
-.st-unk{color:var(--warn);background:rgba(255,180,84,.12);border-color:rgba(255,180,84,.45)}
-.card h2{font-size:17px;font-weight:600;margin:0;line-height:1.45}
-.price{font-size:24px;font-weight:800;color:#fff}
-.price small{font-size:13px;color:var(--mut);font-weight:400}
-.rows{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
-.row{display:flex;gap:8px}
-.row .k{color:var(--mut);flex:0 0 auto}
-.row b{color:var(--txt);font-weight:500}
-.checked{color:var(--mut);font-size:12px}
-.btn{margin-top:auto;display:block;text-align:center;background:linear-gradient(180deg,#5aa2ff,#3b82f6);color:#fff;font-weight:600;text-decoration:none;border-radius:10px;padding:10px 14px}
-.btn:visited{color:#fff}
-.btn:hover{filter:brightness(1.12);color:#fff}
-.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:22px 0}
-.pager button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;font-size:14px}
-.pager button:hover{border-color:var(--acc)}
-.pager button.on{background:linear-gradient(180deg,#5aa2ff,#3b82f6);color:#fff;border-color:transparent;font-weight:600}
-.pager button:disabled{opacity:.35;cursor:default}
-.pager span{color:var(--mut)}
-.empty{color:var(--mut);text-align:center;padding:44px 0;font-size:17px;display:none}
-section.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:22px 0}
-section.box h2{margin-top:0;font-size:20px}
-section.box h3{margin-bottom:4px;font-size:16px}
-section.box p,section.box li{color:#c6d3e6;font-size:15px}
-ul.restock{list-style:none;padding:0;margin:8px 0}
-ul.restock li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
-#restock{list-style:none;padding:0;margin:0;font-size:14px;color:var(--mut)}
-footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;line-height:1.8;color:var(--mut)}
-footer a{color:var(--acc)}
-@media (max-width:640px){
-.topnav a.nav-hide{display:none}
-.hero h1{font-size:24px}
-.filters{flex-direction:column;align-items:stretch}
-.filters select{width:100%}
-.filters .f-search{flex:none}
-.count{margin-left:0;padding-bottom:0}
-.grid{grid-template-columns:1fr}
-.stat{padding:6px 13px}
+:root{--bg:#070b14;--bg2:#0b1220;--card:#0e1626;--card2:#111c30;--line:#1c2a44;--txt:#e8eef7;--mut:#8fa3bf;--dim:#5f738f;--grn:#2ee59d;--grn2:#12b76a;--amb:#f5b544;--red:#f26d6d;--blu:#4da3ff;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 520px at 75% -10%,#12325e55,transparent 60%),radial-gradient(800px 420px at 0% 0%,#0d3b2e44,transparent 55%),var(--bg);color:var(--txt);font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blu);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:#070b14d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font-weight:800;font-size:18px;color:var(--txt);display:flex;align-items:center;gap:9px}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--grn),#0e7c86);display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;inset:7px;border:2px solid #04240f;border-radius:50%;border-top-color:transparent;transform:rotate(40deg)}
+.live{color:var(--mut);font-size:13px;display:flex;align-items:center;gap:6px}
+.live b{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 #2ee59d66;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+nav{margin-left:auto;display:flex;gap:20px;font-size:14px}
+nav a{color:var(--mut)}nav a:hover{color:var(--txt);text-decoration:none}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding:52px 0 34px;align-items:center}
+.eyebrow{color:var(--grn);font-size:13px;font-weight:700;letter-spacing:.14em}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.15;margin:12px 0 14px;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--grn),#57c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:17px;max-width:34em}
+.stats{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:104px}
+.stat b{font-size:24px;display:block;line-height:1.2}
+.stat span{color:var(--dim);font-size:12.5px;white-space:nowrap}
+.stat .g{color:var(--grn)}.stat .a{color:var(--amb)}
+.updated{color:var(--dim);font-size:13px;margin-top:16px}
+.feat{background:linear-gradient(160deg,#0d2b1e,#0e1626 62%);border:1px solid #1e5c3f;border-radius:20px;padding:26px;box-shadow:0 24px 60px -24px #000c}
+.feat .tag{display:inline-block;background:#2ee59d1f;color:var(--grn);border:1px solid #2ee59d55;font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:99px}
+.feat h2{font-size:24px;margin:14px 0 4px}
+.feat .price{font-size:44px;font-weight:800;line-height:1.1}
+.feat .price small{font-size:16px;color:var(--mut);font-weight:500}
+.feat .spec{color:var(--mut);margin:10px 0 20px}
+.btn{display:block;text-align:center;background:linear-gradient(180deg,#3bf0a8,#17c47e);color:#03240f;font-weight:800;font-size:17px;padding:15px;border-radius:13px;transition:.15s}
+.btn:hover{transform:translateY(-1px);text-decoration:none;box-shadow:0 12px 28px -10px #2ee59d88}
+.disc{color:var(--dim);font-size:12.5px;margin-top:12px;text-align:center}
+.toolbar{position:sticky;top:58px;z-index:40;background:#070b14e6;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:16px;margin:8px 0 22px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:9px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-size:15px;height:46px;min-width:0}
+.search input::placeholder{color:var(--dim)}
+select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:12px;height:46px;padding:0 12px;font-size:14.5px;outline:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center}
+.chips .lab{color:var(--dim);font-size:13px;margin-right:2px}
+.chip{background:var(--bg2);border:1px solid var(--line);color:var(--mut);padding:6px 15px;border-radius:99px;font-size:14px;cursor:pointer;transition:.13s;font-family:inherit}
+.chip:hover{color:var(--txt);border-color:#33507e}
+.chip.on{background:var(--grn);border-color:var(--grn);color:#03240f;font-weight:700}
+.count{color:var(--dim);font-size:13.5px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px;padding-bottom:14px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:19px;display:flex;flex-direction:column;transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:#2c4a7d;box-shadow:0 18px 36px -20px #000}
+.card.out{opacity:.62}.card.out:hover{opacity:.85}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vendor{white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--blu);background:#4da3ff18;border:1px solid #4da3ff33;padding:2px 10px;border-radius:99px}
+.badge{white-space:nowrap;font-size:12.5px;font-weight:700;padding:2px 11px;border-radius:99px;display:inline-flex;align-items:center;gap:6px}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-in{color:var(--grn);background:#2ee59d16;border:1px solid #2ee59d44}
+.b-out{color:var(--red);background:#f26d6d12;border:1px solid #f26d6d33}
+.b-unk{color:var(--amb);background:#f5b54412;border:1px solid #f5b54433}
+.card h3{font-size:18.5px;margin:13px 0 2px;line-height:1.35}
+.cprice{font-size:31px;font-weight:800;margin:6px 0 2px}
+.cprice small{font-size:14px;color:var(--mut);font-weight:500}
+.route{color:var(--grn);font-size:13.5px;font-weight:600}
+.specs{color:var(--mut);font-size:13.5px;margin:7px 0 4px;flex:1}
+.meta{color:var(--dim);font-size:12px;margin:8px 0 14px}
+.buy{display:block;text-align:center;padding:12px;border-radius:11px;font-weight:700;font-size:15px;background:#2ee59d1a;color:var(--grn);border:1px solid #2ee59d55;transition:.13s}
+.buy:hover{background:var(--grn);color:#03240f;text-decoration:none}
+.buy.wait{background:transparent;color:var(--mut);border-color:var(--line)}
+.buy.wait:hover{color:var(--txt);border-color:#33507e}
+.skel{height:238px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(100deg,var(--card) 40%,var(--card2) 50%,var(--card) 60%);background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:64px 0;font-size:16px}
+.more{display:block;margin:8px auto 30px;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:13px 42px;border-radius:12px;font-size:15px;cursor:pointer;font-family:inherit}
+.more:hover{border-color:#33507e}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:26px 0 8px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 19px}
+.lcard h4{font-size:15px;margin-bottom:9px}
+.lcard a{display:block;color:var(--mut);font-size:14px;padding:3.5px 0}
+.lcard a:hover{color:var(--grn);text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 44px;color:var(--dim);font-size:13px}
+footer p{margin:5px 0}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;padding:34px 0 24px;gap:22px}
+ nav a:not(:last-child){display:none}
+ .toolbar{top:58px}
+ .grid{grid-template-columns:1fr}
+ .stat{flex:1;min-width:0;text-align:center}
+ .count{margin-left:0;width:100%}
+ select{flex:1}
 }
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-in"><a class="brand" href="./">VPS 雷达<span class="live"><span class="pulse"></span>库存巡检中</span></a><nav class="topnav"><a class="nav-hide" href="cn2-gia.html">CN2 GIA 专题</a><a class="nav-hide" href="guide-buy-first-vps.html">教程与测评</a><a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">Telegram 频道</a></nav></div></div>
-<div class="wrap">
-<header class="hero">
-  <h1>📡 VPS 雷达</h1>
-  <p class="sub">可筛选的 VPS 套餐目录：三家商家的全量在售套餐，库存由脚本自动巡检商家公开页更新，不搞假数据。</p>
-  <div style="background:#123524;border:1px solid #3ecf8e;border-radius:12px;padding:16px 18px;margin:14px 0">
-    <div style="font-size:13px;color:#3ecf8e;font-weight:700">先看有货的 · 便宜年付</div>
-    <div style="font-size:22px;font-weight:800;margin:4px 0">RackNerd 1GB KVM — $21.99/年 · 有货</div>
-    <p style="margin:4px 0;color:#c9d9f2">1 vCPU / 1GB 内存 / 20GB SSD / 3TB 月流量，轻量建站与学习够用。价格库存每日核查，下单前以官网为准。</p>
-    <p style="margin:10px 0 2px"><a href="https://www.racknerd.com/aff.php?aff=23124" target="_blank" rel="sponsored nofollow noopener" style="background:#3ecf8e;color:#06281a;font-weight:800;padding:10px 18px;border-radius:8px;text-decoration:none;display:inline-block">去 RackNerd 下单（推广链接 AFF）</a></p>
-    <p style="margin:6px 0 0;font-size:13px;color:#c9d9f2">披露：通过推广链接购买我可能得佣金，你的价格不变。</p>
-  </div>
-  <p class="meta" id="stats">共 – 条套餐</p>
-  <p class="meta" id="updated">最近一次数据变化：加载中… · 每 15 分钟巡检，有变化才更新</p>
-  <p class="note">披露：本页按钮含三家推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。详见页脚。</p>
-  <p class="note">专题页：<a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工套餐大全</a> · <a href="dmit.html">DMIT 洛杉矶库存与补货</a> · <a href="racknerd.html">RackNerd 年付低价</a> · <a href="cheap-vps.html">便宜 VPS 年付合集</a></p>
-  <p class="note">教程与测评：<a href="guide-buy-first-vps.html">新手买 VPS 全流程</a> · <a href="setup-first-hour.html">VPS 安全初始化</a> · <a href="setup-1panel.html">1Panel 面板安装</a> · <a href="setup-docker-services.html">Docker 搭服务</a> · <a href="setup-wordpress.html">WordPress 建站</a> · <a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a> · <a href="guide-vps-benchmark.html">VPS 到手测评清单</a> · <a href="review-dmit.html">DMIT 选购测评</a> · <a href="review-bandwagonhost.html">搬瓦工选购测评</a></p>
-</header>
+<header><div class="wrap hbar">
+<a class="logo" href="./"><i></i>VPS 雷达</a>
+<span class="live"><b></b>库存巡检中</span>
+<nav>
+<a href="cn2-gia.html">CN2 GIA 专题</a>
+<a href="guide-buy-first-vps.html">新手教程</a>
+<a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">Telegram 频道</a>
+</nav>
+</div></header>
 
-<div class="filters" id="filters">
-  <label class="f-search">搜索
-    <input id="f-q" type="search" placeholder="套餐名 / 商家">
-  </label>
-  <label>商家
-    <select id="f-vendor">
-      <option value="all">全部商家</option>
-      <option value="bandwagonhost">BandwagonHost（搬瓦工）</option>
-      <option value="dmit">DMIT</option>
-      <option value="racknerd">RackNerd</option>
-    </select>
-  </label>
-  <label>线路
-    <select id="f-route">
-      <option value="all">全部线路</option>
-      <option value="gia">CN2 GIA</option>
-      <option value="as3">AS3</option>
-      <option value="intl">普通国际</option>
-      <option value="multi">多机房</option>
-    </select>
-  </label>
-  <label>状态
-    <select id="f-status">
-      <option value="all">全部状态</option>
-      <option value="in_stock">有货</option>
-      <option value="out_of_stock">缺货</option>
-      <option value="unknown">待核查</option>
-    </select>
-  </label>
-  <label>排序
-    <select id="f-sort">
-      <option value="default">默认（有货在前 · 年价升序）</option>
-      <option value="asc">年价换算 ↑ 便宜在前</option>
-      <option value="desc">年价换算 ↓ 贵在前</option>
-    </select>
-  </label>
-  <button type="button" id="instock-toggle" class="toggle" aria-pressed="false"><span class="dot"></span>只看有货</button>
-  <button type="button" id="clear-filters" class="toggle">清空筛选</button>
-  <span class="count" id="count"></span>
+<main class="wrap">
+<section class="hero">
+<div>
+<div class="eyebrow">三家商家 · 全量套餐 · 自动巡检</div>
+<h1>便宜 VPS，<br>先看<em>有货的</em>。</h1>
+<p class="sub">搬瓦工、DMIT、RackNerd 全部套餐的价格与库存，脚本自动巡检商家公开页更新。不搞假数据，缺货就标缺货。</p>
+<div class="stats">
+<div class="stat"><b id="st-total">–</b><span>监控套餐</span></div>
+<div class="stat"><b class="g" id="st-in">–</b><span>有货可买</span></div>
+<div class="stat"><b id="st-out">–</b><span>缺货蹲补货</span></div>
+<div class="stat"><b class="a" id="st-unk">–</b><span>待核查</span></div>
 </div>
-
-<main class="grid" id="grid"></main>
-<nav class="pager" id="pager"></nav>
-<p class="empty" id="empty">没有符合当前筛选条件的套餐，换个筛选试试。</p>
-
-<section class="box">
-  <h2>📦 最近补货</h2>
-  <ul id="restock"><li>暂无补货记录，巡检积累中</li></ul>
+<p class="updated" id="updated">数据加载中…</p>
+</div>
+<aside class="feat">
+<span class="tag">先看有货的 · 便宜年付</span>
+<h2>RackNerd 1GB KVM</h2>
+<div class="price">$21.99<small> / 年 · 有货</small></div>
+<p class="spec">1 vCPU / 1GB 内存 / 20GB SSD / 3TB 月流量，轻量建站与学习够用。价格库存每日核查，下单前以官网为准。</p>
+<a class="btn" href="https://www.racknerd.com/aff.php?aff=23124" target="_blank" rel="noopener sponsored">去 RackNerd 下单 →</a>
+<p class="disc">推广链接（AFF）披露：通过链接购买我可能得佣金，你的价格不变。</p>
+</aside>
 </section>
 
-<footer>
-  <p><b>推广披露（AFF）：</b>本页含搬瓦工 BandwagonHost、DMIT、RackNerd 三家推广链接，均标注 AFF 并加 rel="sponsored nofollow"。通过链接购买我可能获得商家佣金，不增加你的价格。本页为核查快照，不构成购买建议，价格/配置/库存/退款以商家官网下单页为准。不保证任何套餐有货或适合你。</p>
-  <p><b>数据口径：</b>本页价格与状态由脚本每小时自动巡检商家公开页面生成，是巡检快照、不是秒级实时库存；年价换算仅用于排序，实际付款以商家页面标示的原价与周期为准。下单前请到商家页面再次确认。</p>
-  <p>商家与主题专题：<a href="cn2-gia.html">CN2 GIA 专题</a> · <a href="bandwagonhost.html">搬瓦工套餐大全</a> · <a href="dmit.html">DMIT 洛杉矶库存与补货</a> · <a href="racknerd.html">RackNerd 年付低价</a> · <a href="cheap-vps.html">便宜 VPS 年付合集</a></p>
-  <p>库存与价格变化播报：Telegram 频道 <a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">@vpsradarcheck</a> · 项目仓库 <a href="https://github.com/myy520/vps-radar" target="_blank" rel="noopener">GitHub</a></p>
-  <p>最近一次数据变化：<span id="foot-updated">—</span></p>
-</footer>
+<section class="toolbar" id="catalog">
+<div class="searchrow">
+<label class="search">🔍<input id="q" type="search" placeholder="搜套餐名 / 商家 / 线路，如 TINY、CN2、限量"></label>
+<select id="sort" aria-label="排序">
+<option value="default">排序：有货在前 · 年价升序</option>
+<option value="price-asc">价格从低到高</option>
+<option value="price-desc">价格从高到低</option>
+<option value="name">按名称</option>
+</select>
 </div>
+<div class="chips" id="chips-vendor"><span class="lab">商家</span></div>
+<div class="chips" id="chips-stock"><span class="lab">库存</span></div>
+<div class="chips" id="chips-route"><span class="lab">线路</span><span class="count" id="count"></span></div>
+</section>
+
+<section class="grid" id="grid">
+<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+</section>
+<button class="more" id="more" hidden>加载更多</button>
+
+<section class="links">
+<div class="lcard"><h4>专题页</h4>
+<a href="cn2-gia.html">CN2 GIA 专题</a><a href="bandwagonhost.html">搬瓦工套餐大全</a>
+<a href="dmit.html">DMIT 洛杉矶库存与补货</a><a href="racknerd.html">RackNerd 年付低价</a>
+<a href="cheap-vps.html">便宜 VPS 年付合集</a></div>
+<div class="lcard"><h4>教程</h4>
+<a href="guide-buy-first-vps.html">新手买 VPS 全流程</a><a href="setup-first-hour.html">VPS 安全初始化</a>
+<a href="setup-1panel.html">1Panel 面板安装</a><a href="setup-docker-services.html">Docker 搭服务</a>
+<a href="setup-wordpress.html">WordPress 建站</a><a href="guide-cn2-gia-test.html">CN2 GIA 分辨与自测</a></div>
+<div class="lcard"><h4>测评</h4>
+<a href="guide-vps-benchmark.html">VPS 到手测评清单</a><a href="review-dmit.html">DMIT 选购测评</a>
+<a href="review-bandwagonhost.html">搬瓦工选购测评</a></div>
+<div class="lcard"><h4>补货提醒</h4>
+<a href="https://t.me/vpsradarcheck" target="_blank" rel="noopener">Telegram 频道 @vpsradarcheck</a>
+<a href="https://github.com/myy520/vps-radar" target="_blank" rel="noopener">GitHub 仓库</a></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>披露：本页按钮含三家推广链接（AFF），你通过链接购买我可能得佣金，你的价格不变；也可直接去官网买。</p>
+<p>库存与价格由脚本自动巡检商家公开页更新，下单前以商家官网为准。限量套餐可能需要邀请码，有货不等于能买。</p>
+<p>VPS 雷达 · 数据每 15 分钟巡检，有变化才更新</p>
+</div></footer>
 
 <script>
-var PLANS = [];
-var PAGE_SIZE = 24;
-var curPage = 1;
-var grid = document.getElementById('grid');
-var emptyEl = document.getElementById('empty');
-var countEl = document.getElementById('count');
-var sel = {
-  vendor: document.getElementById('f-vendor'),
-  route: document.getElementById('f-route'),
-  status: document.getElementById('f-status'),
-  sort: document.getElementById('f-sort'),
-  q: document.getElementById('f-q')
-};
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function currentState(){
-  return {vendor: sel.vendor.value, route: sel.route.value, status: sel.status.value, sort: sel.sort.value, q: sel.q.value.trim()};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STOCK={in_stock:['有货','b-in'],out_of_stock:['缺货','b-out'],unknown:['待核查','b-unk']};
+let plans=[],shown=24;
+const F={vendor:'all',stock:'all',route:'all',q:'',sort:'default'};
+
+function routeGroup(r){
+  r=r||'';
+  if(/CN2 GIA-E|限量/.test(r))return 'CN2 GIA 限量';
+  if(/CN2 GIA/.test(r))return 'CN2 GIA';
+  if(/Eyeball|CMIN2/.test(r))return '三网优化';
+  if(/Tier 1/.test(r))return 'Tier 1';
+  if(/普通国际|国际线路/.test(r))return '普通国际';
+  return '其他线路';
 }
-function syncHash(st){
-  var parts = [];
-  if (st.vendor !== 'all') parts.push('vendor=' + st.vendor);
-  if (st.route !== 'all') parts.push('route=' + st.route);
-  if (st.status !== 'all') parts.push('status=' + st.status);
-  if (st.sort !== 'default') parts.push('sort=' + st.sort);
-  if (st.q) parts.push('q=' + encodeURIComponent(st.q));
-  if (curPage > 1) parts.push('page=' + curPage);
-  var h = parts.length ? '#filters=' + parts.join('&') : '#';
-  if (location.hash !== h) history.replaceState(null, '', h);
+function chips(el,items,key){
+  el.querySelectorAll('.chip').forEach(c=>c.remove());
+  items.forEach(([v,label])=>{
+    const b=document.createElement('button');
+    b.className='chip'+(F[key]===v?' on':'');b.textContent=label;
+    b.onclick=()=>{F[key]=v;shown=24;render();syncChips();};
+    el.appendChild(b);
+  });
 }
-function applyHash(){
-  var m = /#filters=([^#]*)/.exec(location.hash || '');
-  if (!m) return;
-  var pairs = m[1].split('&');
-  for (var i = 0; i < pairs.length; i++){
-    var kv = pairs[i].split('=');
-    var key = decodeURIComponent(kv[0] || ''), val = decodeURIComponent(kv[1] || '');
-    if (key === 'q'){ sel.q.value = val; continue; }
-    if (key === 'page'){ var pn = parseInt(val, 10); if (pn > 0) curPage = pn; continue; }
-    if (sel[key] && val){
-      for (var j = 0; j < sel[key].options.length; j++){
-        if (sel[key].options[j].value === val){ sel[key].value = val; break; }
-      }
-    }
-  }
+function syncChips(){
+  const vendors=[['all','全部商家'],...[...new Map(plans.map(p=>[p.vendor,p.vendorName])).entries()]];
+  chips($('#chips-vendor'),vendors,'vendor');
+  chips($('#chips-stock'),[['all','全部状态'],['in_stock','只看有货'],['out_of_stock','缺货'],['unknown','待核查']],'stock');
+  const routes=[['all','全部线路'],...[...new Set(plans.map(p=>routeGroup(p.routeName)))].map(r=>[r,r])];
+  chips($('#chips-route'),routes,'route');
+  const c=$('#count');$('#chips-route').appendChild(c);
+}
+function filtered(){
+  let list=plans.filter(p=>
+    (F.vendor==='all'||p.vendor===F.vendor)&&
+    (F.stock==='all'||p.stock===F.stock)&&
+    (F.route==='all'||routeGroup(p.routeName)===F.route)&&
+    (!F.q||(p.name+' '+p.vendorName+' '+p.routeName+' '+(p.specs||'')).toLowerCase().includes(F.q)));
+  const rank={in_stock:0,unknown:1,out_of_stock:2};
+  const yr=p=>p.yearly??1e9;
+  if(F.sort==='price-asc')list.sort((a,b)=>yr(a)-yr(b));
+  else if(F.sort==='price-desc')list.sort((a,b)=>yr(b)-yr(a));
+  else if(F.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>rank[a.stock]-rank[b.stock]||yr(a)-yr(b));
+  return list;
+}
+function card(p){
+  const [label,cls]=STOCK[p.stock]||STOCK.unknown;
+  const buy=p.stock==='in_stock'
+    ?`<a class="buy" href="${esc(p.aff)}" target="_blank" rel="noopener sponsored">去下单（推广链接）→</a>`
+    :`<a class="buy wait" href="${esc(p.aff)}" target="_blank" rel="noopener sponsored">${p.stock==='unknown'?'去官网确认':'缺货 · 去官网蹲补货'}</a>`;
+  return `<article class="card${p.stock==='out_of_stock'?' out':''}">
+    <div class="crow"><span class="vendor">${esc(p.vendorName)}</span><span class="badge ${cls}">${label}</span></div>
+    <h3>${esc(p.name)}</h3>
+    <div class="cprice">${esc(p.priceText)}<small> / ${esc(p.period)}</small></div>
+    <div class="route">${esc(p.routeName)}</div>
+    <p class="specs">${esc(p.specs||'')}</p>
+    <p class="meta">巡检 ${esc(p.checked_at||'—')} · 以商家页为准</p>
+    ${buy}</article>`;
 }
 function render(){
-  var st = currentState();
-  var q = st.q.toLowerCase();
-  var list = PLANS.filter(function(p){
-    return (st.vendor === 'all' || p.vendor === st.vendor) &&
-           (st.route === 'all' || p.route === st.route) &&
-           (st.status === 'all' || (p.stock || 'unknown') === st.status) &&
-           (q === '' || (p.name + ' ' + p.vendorName).toLowerCase().indexOf(q) >= 0);
-  });
-  if (st.sort === 'asc') list = list.slice().sort(function(a,b){return a.yearly - b.yearly;});
-  else if (st.sort === 'desc') list = list.slice().sort(function(a,b){return b.yearly - a.yearly;});
-  else list = list.slice().sort(function(a,b){
-    var rank = function(p){ return p.stock === 'in_stock' ? 0 : (p.stock === 'out_of_stock' ? 2 : 1); };
-    return (rank(a) - rank(b)) || (a.yearly - b.yearly);
-  });
-  var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  if (curPage > totalPages) curPage = totalPages;
-  if (curPage < 1) curPage = 1;
-  var pageItems = list.slice((curPage - 1) * PAGE_SIZE, curPage * PAGE_SIZE);
-  grid.innerHTML = pageItems.map(function(p){
-    return '<article class="card">' +
-      '<div class="card-top"><span class="vendor">' + esc(p.vendorName) + '</span>' + stockLine(p) + '</div>' +
-      '<h2>' + esc(p.name) + '</h2>' +
-      '<div class="price">' + esc(p.priceText) + ' <small>/ ' + esc(p.period) + '（原价原周期）</small></div>' +
-      '<div class="rows"><div class="row"><span class="k">线路</span><b>' + esc(p.routeName) + '</b></div>' + (p.specs ? '<div class="row"><span class="k">规格</span><b>' + esc(p.specs) + '</b></div>' : '') + '<div class="checked">' + (p.checked_at ? ('巡检 ' + esc(p.checked_at) + '，以商家页为准' + (isStale(p) ? '（数据待刷新）' : '')) : '') + '</div></div>' +
-      '<a class="btn" href="' + esc(p.aff) + '" target="_blank" rel="sponsored nofollow noopener">前往商家 →</a>' +
-      '</article>';
-  }).join('');
-  emptyEl.style.display = list.length ? 'none' : 'block';
-  countEl.textContent = '第 ' + curPage + ' / ' + totalPages + ' 页 · 筛选出 ' + list.length + ' 条（全部 ' + PLANS.length + ' 条）';
-  renderPager(totalPages);
-  syncHash(st);
+  const list=filtered();
+  $('#count').textContent=`筛选出 ${list.length} 条（全部 ${plans.length} 条）`;
+  $('#grid').innerHTML=list.length?list.slice(0,shown).map(card).join('')
+    :'<div class="empty">没有符合条件的套餐，换个筛选试试。</div>';
+  const more=$('#more');
+  more.hidden=list.length<=shown;
+  more.textContent=`加载更多（还剩 ${list.length-shown} 条）`;
 }
-['vendor','route','status','sort'].forEach(function(k){ sel[k].addEventListener('change', function(){ curPage = 1; render(); }); });
-sel.q.addEventListener('input', function(){ curPage = 1; render(); });
-window.addEventListener('hashchange', function(){ applyHash(); render(); });
-function updateStats(){
-  var el = document.getElementById('stats');
-  if (!el) return;
-  var n = function(s){ return PLANS.filter(function(p){ return (p.stock || 'unknown') === s; }).length; };
-  el.textContent = '监控 ' + PLANS.length + ' 条套餐 · 有货 ' + n('in_stock') + ' · 缺货 ' + n('out_of_stock') + ' · 待核查 ' + n('unknown');
-}
-function isStale(p){
-  if (!p || p.vendor !== 'dmit' || !p.checked_at) return false;
-  var t = new Date(String(p.checked_at).replace(' ', 'T') + '+08:00').getTime();
-  return isFinite(t) && (Date.now() - t > 26 * 3600 * 1000);
-}
-function stockLine(p){
-  if (!p.stock) return '';
-  var stale = isStale(p);
-  var label = stale ? '待核查' : (p.stock === 'in_stock' ? '有货' : (p.stock === 'out_of_stock' ? '缺货' : '待核查'));
-  var cls = stale ? 'stock st-unk' : (p.stock === 'in_stock' ? 'stock st-in' : (p.stock === 'out_of_stock' ? 'stock st-out' : 'stock st-unk'));
-  return '<span class="' + cls + '"><span class="dot"></span>' + label + '</span>';
-}
-function renderPager(totalPages){
-  var el = document.getElementById('pager');
-  if (!el) return;
-  if (totalPages <= 1){ el.innerHTML = ''; return; }
-  var nums = [];
-  for (var i = 1; i <= totalPages; i++){
-    if (i === 1 || i === totalPages || Math.abs(i - curPage) <= 2) nums.push(i);
-    else if (nums[nums.length - 1] !== '…') nums.push('…');
-  }
-  var h = '<button data-pg="prev"' + (curPage === 1 ? ' disabled' : '') + '>上一页</button>';
-  nums.forEach(function(n){
-    if (n === '…') h += '<span>…</span>';
-    else h += '<button data-pg="' + n + '"' + (n === curPage ? ' class="on"' : '') + '>' + n + '</button>';
-  });
-  h += '<button data-pg="next"' + (curPage === totalPages ? ' disabled' : '') + '>下一页</button>';
-  el.innerHTML = h;
-}
-document.getElementById('pager').addEventListener('click', function(e){
-  var b = e.target.closest('button');
-  if (!b || b.disabled) return;
-  var v = b.getAttribute('data-pg');
-  if (v === 'prev') curPage--; else if (v === 'next') curPage++; else curPage = parseInt(v, 10);
-  render();
-  document.getElementById('grid').scrollIntoView({block: 'start'});
+$('#more').onclick=()=>{shown+=24;render();};
+$('#q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();shown=24;render();});
+$('#sort').addEventListener('change',e=>{F.sort=e.target.value;shown=24;render();});
+
+fetch('plans.json').then(r=>r.json()).then(d=>{
+  plans=d.plans||[];
+  const n=s=>plans.filter(p=>p.stock===s).length;
+  $('#st-total').textContent=plans.length;
+  $('#st-in').textContent=n('in_stock');
+  $('#st-out').textContent=n('out_of_stock');
+  $('#st-unk').textContent=n('unknown');
+  $('#updated').textContent=`最近一次数据变化：${d.generated_at||'—'}（北京时间）· 每 15 分钟巡检，有变化才更新`;
+  syncChips();render();
+}).catch(()=>{
+  $('#grid').innerHTML='<div class="empty">数据加载失败，请刷新页面。</div>';
+  $('#updated').textContent='数据加载失败';
 });
-applyHash();
-render();
-updateStats();
-fetch('plans.json', {cache: 'no-store'}).then(function(r){
-  if (!r.ok) throw new Error('plans.json ' + r.status);
-  return r.json();
-}).then(function(data){
-  if (data && data.plans && data.plans.length){
-    PLANS = data.plans;
-    var u = document.getElementById('updated');
-    if (u && data.generated_at) u.textContent = '最近一次数据变化：' + data.generated_at + ' · 每 15 分钟巡检，有变化才更新';
-    var fu = document.getElementById('foot-updated');
-    if (fu && data.generated_at) fu.textContent = data.generated_at;
-    applyHash();
-    render();
-    updateStats();
-  }
-}).catch(function(){ emptyEl.textContent = '实时数据加载失败，请稍后刷新'; emptyEl.style.display = 'block'; });
-fetch('restock_log.json', {cache: 'no-store'}).then(function(r){
-  if (!r.ok) throw new Error(r.status);
-  return r.json();
-}).then(function(log){
-  var evs = (log.events || []).slice().reverse();
-  if (evs.length){
-    document.getElementById('restock').innerHTML = evs.map(function(e){
-      return '<li style="padding:5px 0;border-bottom:1px dashed var(--line)">🔔 ' + esc(e.time) + ' · ' + esc(e.vendor) + '「' + esc(e.plan) + '」补货（巡检由缺货/待核查变为有货）</li>';
-    }).join('');
-  }
-}).catch(function(){});
-</script>
-<script>
-(function(){
-  var t = document.getElementById('instock-toggle');
-  var st = document.getElementById('f-status');
-  if (!t || !st) return;
-  function sync(){ var on = st.value === 'in_stock'; t.setAttribute('aria-pressed', on ? 'true' : 'false'); t.classList.toggle('on', on); }
-  t.addEventListener('click', function(){
-    st.value = (st.value === 'in_stock') ? 'all' : 'in_stock';
-    st.dispatchEvent(new Event('change'));
-    sync();
-  });
-  st.addEventListener('change', sync);
-  sync();
-})();
-</script>
-<script>
-(function(){
-  var b = document.getElementById('clear-filters');
-  if (!b) return;
-  b.addEventListener('click', function(){
-    var v = document.getElementById('f-vendor'), r = document.getElementById('f-route'),
-        st = document.getElementById('f-status'), o = document.getElementById('f-sort'),
-        q = document.getElementById('f-q');
-    if (v) v.value = 'all';
-    if (r) r.value = 'all';
-    if (st) st.value = 'all';
-    if (o) o.value = 'default';
-    if (q) q.value = '';
-    curPage = 1;
-    if (st) st.dispatchEvent(new Event('change')); else render();
-  });
-})();
 </script>
 </body>
 </html>
