@@ -53,8 +53,7 @@ Telegram 频道：https://t.me/vpsradarcheck
 
 > **推广披露（AFF）：** 上述文章与文案包含推广链接。你通过推广链接购买时，我可能获得佣金；这不会增加你的购买价格。价格与库存以商家官网下单页为准。
 
-- 2026-12-22：新增 RackNerd 与 HostDare 核查文章、Telegram 文案，并在 README 收录。
-- 2026-12-26 纠错：删除 HostDare 错误月付价格；正确为 $60.99/年，库存未核实。
+- HostDare 已于 2026-12-31 下架，警告页见在线站点 hostdare.html，不再推广。
 
 选 DMIT 还是搬瓦工，核心还是看你的使用场景：要欧洲机房选前者，要洛杉矶等线路看后者，先想清楚用途，再比价格，不要反过来。
 
@@ -77,12 +76,12 @@ VPS Radar verifies real VPS prices and stock before you buy, and checks unconfir
 - Live page: https://myy520.github.io/vps-radar/
 - Telegram: https://t.me/vpsradarcheck
 
-## Stock check (checked Dec 25, 2026; corrected Dec 26, 2026)
-
-- RackNerd: $21.99/yr
-- DMIT CN2 GIA: $11.90/mo
-
-> **Affiliate disclosure:** This README and the linked pages contain affiliate links. I may earn a commission if you buy through them, at no extra cost to you. Prices, stock, specs and renewal prices can change; always confirm on the provider's checkout page before ordering.
+## Stock check (checked Jan 1, 2027)
+- RackNerd 1GB KVM: $21.99/yr, in stock
+- BandwagonHost Basic: from $52.99/6 months, in stock; E-Commerce from $89.99/3 months
+- DMIT Los Angeles Premium TINY: $11.90/mo, out of stock (restock watch on)
+- HostDare: delisted Dec 31, 2026 after a dispute — see the warning page on the live site. We no longer promote it.
+> Affiliate disclosure: links on this page may earn a commission at no extra cost to you. Prices and stock change; confirm on the provider checkout page.
 
 ---
 
